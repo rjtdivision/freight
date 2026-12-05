@@ -56,6 +56,7 @@ nav{display:flex;background:var(--surface);border-top:1px solid var(--line)}
 nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 2px 12px;border:0;background:none;color:var(--muted);font:600 11px inherit;font-family:inherit;cursor:pointer;border-top:3px solid transparent}
 nav button svg{width:24px;height:24px}
 nav button.on{color:var(--cyan);border-top-color:var(--cyan)}
+nav button{white-space:nowrap}@media(max-width:420px){nav button{font-size:10px}}
 nav button:focus-visible,#themeBtn:focus-visible{outline:2px solid var(--cyan);outline-offset:-2px}
 header{order:1}main{order:2}nav{order:3}
 main{background:radial-gradient(circle at 15% 12%,rgba(0,190,230,.38),transparent 45%),radial-gradient(circle at 88% 88%,rgba(40,80,210,.38),transparent 50%)}
@@ -393,7 +394,8 @@ header .t{min-width:0;overflow:hidden}
 .mcard:active{transform:scale(.985)}
 .mh{display:flex;align-items:center;gap:8px;padding:5px 10px;background:linear-gradient(135deg,#0A1F4D,#0F3F82);color:#fff;border-bottom:3px solid #00C2E8}
 .mn{width:20px;height:20px;border-radius:50%;background:#00C2E8;color:#04122E;font-size:10px;font-weight:800;display:grid;place-items:center;flex:none}
-.mr{flex:1;min-width:0;display:flex;align-items:center;gap:6px;font-size:13px;font-weight:800;letter-spacing:.05em;overflow:hidden;white-space:nowrap}
+.mr{flex:1;min-width:0;display:flex;align-items:center;flex-wrap:wrap;gap:3px 6px;font-size:13px;font-weight:800;letter-spacing:.05em}.mr span,.mr i{white-space:nowrap}
+.mc{font-size:10.5px;font-weight:800;letter-spacing:.04em;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:7px;padding:1px 6px;white-space:nowrap}
 .mr i{font-style:normal;color:#7FE3F7}
 .mw{flex:none;text-align:center;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:8px;padding:1px 7px;font-size:12px;font-weight:800;line-height:1.1}
 .mw small{display:block;font-size:6.5px;letter-spacing:.12em;color:#9FDCEB}
@@ -652,6 +654,7 @@ var icons={
  INWARD:'<path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16"/>',
  OUTWARD:'<path d="M12 15V3m0 0L7 8m5-5l5 5M4 19h16"/>',
  FIGURES:'<path d="M4 20V10m6 10V4m6 16v-7m4 7H2"/>',
+ 'EDIT DATA':'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/>',
  ADMIN:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>'
 };
 var nav=document.getElementById("nav"),title=document.getElementById("title");
@@ -676,7 +679,7 @@ function render(s){
  var ks=Object.keys(icons);
  nav.querySelectorAll('button').forEach(function(b,i){b.classList.toggle('on',ks[i]===s.t)});
  title.textContent=s.t;show(s.t);
- if(s.s==='upload')showUpload();else if(s.s==='fh')showFreeHours();else if(s.s==='sp')showStationProfile();else if(s.s==='cc')showCommodityClass();else if(s.s==='tally')showTally();else if(s.s==='plc')showPlacement();else if(s.s==='wtr')showWtr();else if(s.s==='db')showDelivery();else if(s.t==='INWARD'&&/^m[0-4]$/.test(s.s))showMemo(+s.s.slice(1));else if(s.s==='al'&&isAdm())showActLog();else if(s.s==='ud'&&isAdm())showUserList();else if(s.s==='dr'&&isAdm())showDemRate();else if(s.s==='sc'&&isAdm())showShuntRate();else if(s.s==='en'&&isAdm())showEntries();else if(s.s==='uf'&&isAdm())showUploadFigures();else if(s.t==='FIGURES'&&s.s==='ap')showApPeriodical();else if(s.t==='FIGURES'&&s.s==='as')showAdvStmt();
+ if(s.t==='EDIT DATA'||(s.t==='ADMIN'&&s.s==='ed'&&isAdm()))showEditData();else if(s.s==='upload')showUpload();else if(s.s==='fh')showFreeHours();else if(s.s==='sp')showStationProfile();else if(s.s==='cc')showCommodityClass();else if(s.s==='tally')showTally();else if(s.s==='plc')showPlacement();else if(s.s==='wtr')showWtr();else if(s.s==='db')showDelivery();else if(s.t==='INWARD'&&/^m[0-4]$/.test(s.s))showMemo(+s.s.slice(1));else if(s.s==='al'&&isAdm())showActLog();else if(s.s==='ud'&&isAdm())showUserList();else if(s.s==='dr'&&isAdm())showDemRate();else if(s.s==='sc'&&isAdm())showShuntRate();else if(s.s==='en'&&isAdm())showEntries();else if(s.s==='uf'&&isAdm())showUploadFigures();else if(s.t==='FIGURES'&&s.s==='ap')showApPeriodical();else if(s.t==='FIGURES'&&s.s==='as')showAdvStmt();
  else if(s.s==='result'){if(UW.rows.length&&UW.station)processWgn(UW.station);else showUpload()}
  NP=false;updateBack();
 }
@@ -1055,8 +1058,8 @@ function bindTally(){
   var entry={RR_NUMBER:rn,RR_DATE:dt,CHARGE_WEIGHT:cw===''?'':+cw,FREIGHT:fr===''?'':+fr,GST:gs===''?'':+gs,TOTAL:total,LOCAL_FOREIGN:lf,DELIVERY_NO:dn,CLASS:$('cls').value,STATUS:st,TALLY_AT:p(nw.getDate())+'/'+p(nw.getMonth()+1)+'/'+nw.getFullYear()+' '+p(nw.getHours())+':'+p(nw.getMinutes())+':'+p(nw.getSeconds())};
   if(!/^https:\/\//.test(RAKE_API)){msg('INWARD_NO SHEET NOT CONNECTED',true);return}
   msg('');
-  tcBox([['RAKE ID',rid],['RR NUMBER',dv(rn)],['RR DATE',dv(dt)],['CHARGE WEIGHT (CWT)',dv(cw)],['FREIGHT (EXCL. G.S.T.)',dv(fr)],['G.S.T.',dv(gs)],['TOTAL',String(total)],['LOCAL / FOREIGN',lf],['STATION TO',(TL.rake&&TL.rake.STATION_TO)||'--'],['DELIVERY NO.',dn],['CLASS','130A'],['STATUS',dv(st)]],function(done){
-   fetch(RAKE_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:TL.orig?'updateTally':'saveTally',origDn:TL.orig||'',rakeId:rid,entry:entry})})
+  tcBox([['RAKE ID',rid],['RR NUMBER',dv(rn)],['RR DATE',dv(dt)],['CHARGE WEIGHT (CWT)',dv(cw)],['FREIGHT (EXCL. G.S.T.)',dv(fr)],['G.S.T.',dv(gs)],['TOTAL',String(total)],['LOCAL / FOREIGN',lf],['STATION TO',(TL.rake&&TL.rake.STATION_TO)||'--'],['DELIVERY NO.',dn],['CLASS',$('cls').value||'--'],['STATUS',dv(st)]],function(done){
+   fetch(RAKE_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:TL.orig?'updateTally':'saveTally',edit:!!TL.edit,origDn:TL.orig||'',rakeId:rid,entry:entry})})
    .then(function(r){return r.json()}).then(function(j){
     if(j&&j.dn){TL.dn=j.dn;upd()}
     if(!j||!j.ok)throw new Error('SRV:'+((j&&j.error)||'failed'));
@@ -1166,7 +1169,7 @@ function plLines(st){
   return {found:j.found,lines:(j.found&&j.data)?plArr(j.data.INWARD_LINES):[]};
  });
 }
-function plTable(box,d,lines,warn,rid){
+function plTable(box,d,lines,warn,rid,edit){
  var w=plWagons(d),pv=plSaved(d),
   q=function(x){return esc(x==null||x===''?'--':x)},
   lo=lines.length?'<option value="" selected disabled>LINE</option>'+lines.map(function(l){return '<option>'+esc(l)+'</option>'}).join(''):'<option value="" selected disabled>NONE</option>',
@@ -1254,7 +1257,7 @@ function plTable(box,d,lines,warn,rid){
  bs.onclick=function(){
   if(!rid){msg('RAKE NOT SELECTED',true);return}
   var NOTIN='YOU HAVE NOT COMPLETED INWARD TALLY DATA. PLEASE FILL IT FIRST AND THEN SUBMIT THIS BUTTON TO CHANGE STATUS OF RAKE.';
-  if(!(String(d.STATUS||'').trim().toUpperCase()==='PLACED'||plInward(d))){msg('');plPop('INWARD TALLY PENDING',NOTIN,function(){go({t:'INWARD',s:'tally'})});return}
+  if(!edit&&!(String(d.STATUS||'').trim().toUpperCase()==='PLACED'||plInward(d))){msg('');plPop('INWARD TALLY PENDING',NOTIN,function(){go({t:'INWARD',s:'tally'})});return}
   if(!/^https:\/\//.test(RAKE_API)){msg('INWARD_NO SHEET NOT CONNECTED',true);return}
   var out=[],n=now(),i,tr,a,b,l,e;
   for(i=0;i<tb.rows.length;i++){
@@ -1267,13 +1270,14 @@ function plTable(box,d,lines,warn,rid){
    out.push({NO:String(w[i].NO==null?'':w[i].NO),DATE:a.value,TIME:b.value,LINE:l.value});
   }
   bs.disabled=bc.disabled=true;msg('SAVING...');
-  fetch(RAKE_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'savePlacement',rakeId:rid,placement:out})})
+  fetch(RAKE_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'savePlacement',rakeId:rid,placement:out,edit:!!edit})})
   .then(function(r){return r.json()}).then(function(j){
    if(j&&j.notInward){bs.disabled=bc.disabled=false;msg('');plPop('INWARD TALLY PENDING',NOTIN,function(){go({t:'INWARD',s:'tally'})});return}
    if(!j||!j.ok)throw new Error('SRV:'+((j&&j.error)||'failed'));
    if(!j.saved)throw new Error('SRV:SCRIPT IS OUTDATED - DEPLOY THE NEW VERSION IN APPS SCRIPT');
-   out.forEach(function(p,i){var x=w[i];if(x){x.PLACEMENT_DATE=p.DATE;x.PLACEMENT_TIME=p.TIME;x.LINE=p.LINE}});delete d.PLACEMENT;d.STATUS='PLACED';
-   bs.disabled=bc.disabled=false;msg('SAVED - PLACEMENT OF '+out.length+' WAGON(S) - STATUS: PLACED');
+   out.forEach(function(p,i){var x=w[i];if(x){x.PLACEMENT_DATE=p.DATE;x.PLACEMENT_TIME=p.TIME;x.LINE=p.LINE}});delete d.PLACEMENT;if(!edit)d.STATUS='PLACED';
+   bs.disabled=bc.disabled=false;var ul={};out.forEach(function(p){ul[String(p.LINE).trim().toUpperCase()]=1});
+   msg('SAVED - PLACEMENT OF '+out.length+' WAGON(S)'+(edit?' - STATUS NOT CHANGED':' - STATUS: PLACED')+(Object.keys(ul).length<2?' | ONE LINE ONLY - NO SHUNTING CHARGE':''));
   }).catch(function(x){var m=String(x&&x.message||'');bs.disabled=bc.disabled=false;msg(m.indexOf('SRV:')===0?'NOT SAVED - '+m.slice(4).toUpperCase().slice(0,80):'NOT SAVED - CHECK INTERNET AND TRY AGAIN',true)});
  };
 }
@@ -1456,7 +1460,7 @@ function wtrFree(pl,d,ty,wh){
  wtrDem();
 }
 var WTS='';
-function wtrBind(d,rid,M){
+function wtrBind(d,rid,M,edit){
  var $=function(x){return document.getElementById(x)},
   rd=$('wtRd'),rp=$('wtRp'),rt=$('wtRt'),det=$('wtDet'),bs=$('wtSub'),pl=wtrFirstPlacement(d),
   tm=/^([01]\d|2[0-3]):[0-5]\d$/,dm=/^\d{2}\/\d{2}\/\d{4}$/,
@@ -1507,12 +1511,12 @@ function wtrBind(d,rid,M){
   var R=me.res;
   if(!R){M('DEMURRAGE NOT CALCULATED - WAIT FOR FREE TIME / RATES TO LOAD (CHECK STATION PROFILE AND FREE HOURS)',true);return}
   bs.disabled=true;M('SAVING...');
-  fetch(RAKE_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'saveRelease',rakeId:rid,releaseDate:rd.value,releaseTime:rt.value,calc:{TOTAL_DETENTION:R.total,NIGHT_INCENTIVE:R.night,NET_DETENTION:R.net,DEMURRAGE_HRS:R.hrs}})})
+  fetch(RAKE_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'saveRelease',rakeId:rid,edit:!!edit,releaseDate:rd.value,releaseTime:rt.value,calc:{TOTAL_DETENTION:R.total,NIGHT_INCENTIVE:R.night,NET_DETENTION:R.net,DEMURRAGE_HRS:R.hrs}})})
   .then(function(r){return r.json()}).then(function(j){
    if(!j||!j.ok)throw new Error('SRV:'+((j&&j.error)||'failed'));
    if(!j.saved||j.amount==null)throw new Error('SRV:SCRIPT IS OUTDATED - DEPLOY THE NEW VERSION IN APPS SCRIPT');
-   d.RELEASE_DATE=rd.value;d.RELEASE_TIME=rt.value;d.NET_DETENTION=R.net;d.DEMURRAGE_HRS=R.hrs;d.DEMURRAGE_AMOUNT=j.amount;d.STATUS='RELEASED';
-   bs.disabled=false;M('SAVED - DEMURRAGE Rs. '+fmtRs(j.amount)+' - STATUS: RELEASED');sokPop('SUBMITTED SUCCESSFULLY','DEMURRAGE Rs. '+fmtRs(j.amount)+' SAVED TO GOOGLE SHEET. STATUS: RELEASED.',function(){var c=SF[C];if(c&&c.s==='wtr')showWtr()});
+   d.RELEASE_DATE=rd.value;d.RELEASE_TIME=rt.value;d.NET_DETENTION=R.net;d.DEMURRAGE_HRS=R.hrs;d.DEMURRAGE_AMOUNT=j.amount;if(!edit)d.STATUS='RELEASED';
+   bs.disabled=false;M('SAVED - DEMURRAGE Rs. '+fmtRs(j.amount)+(edit?' - STATUS NOT CHANGED':' - STATUS: RELEASED'));sokPop(edit?'UPDATED SUCCESSFULLY':'SUBMITTED SUCCESSFULLY','DEMURRAGE Rs. '+fmtRs(j.amount)+' SAVED TO GOOGLE SHEET.'+(edit?' STATUS NOT CHANGED.':' STATUS: RELEASED.'),function(){var c=SF[C];if(c&&c.s==='wtr')showWtr()});
   }).catch(function(x){var m=String(x&&x.message||'');bs.disabled=false;M(m.indexOf('SRV:')===0?'NOT SAVED - '+m.slice(4).toUpperCase().slice(0,80):'NOT SAVED - CHECK INTERNET AND TRY AGAIN',true)});
  };
 }
@@ -1639,7 +1643,7 @@ function enDel(id,done){
   enPost({action:'adminDelete',rakeId:id}).then(function(){enClose();done()}).catch(function(e){m.className='umsg err';m.textContent=spErr(e);b.disabled=c.disabled=false});
  };
 }
-function enEdit(id,status,done){
+function enEdit(id,status,done,lock){
  var o=enModal('<h3>LOADING...</h3>');
  fetch(RAKE_API+'?action=get&id='+encodeURIComponent(id)+'&t='+Date.now()).then(function(r){return r.json()}).then(function(j){
   if(!j||!j.ok||!j.data)throw new Error('x');
@@ -1659,7 +1663,7 @@ function enEdit(id,status,done){
    +'<div class=fld><div class=stl>NO. OF WAGONS (LOCKED)</div><input class=gina type=text readonly value="'+enq(d.NO_OF_WAGONS==null?'':d.NO_OF_WAGONS)+'"></div>'
    +fi('INVOICE_NO','INVOICE NO.',80)+fi('INVOICE_DATE','INVOICE DATE (DD/MM/YYYY)',10)+fi('ACTUAL_WEIGHT_TONNE','ACTUAL WEIGHT (T)',12)+fi('CONSIGNER','CONSIGNER',80)+fi('CONSIGNEE','CONSIGNEE',80)
    +fi('COMMODITY_CODE','COMMODITY CODE')+fi('WHARFAGE_AMOUNT','WHARFAGE AMOUNT',12)+fi('FREE_HOURS','FREE HOURS',6)+fi('TYPE_OF_LOADING','TYPE OF LOADING')
-   +'<div class=fld><div class=stl>STATUS</div><select class=gin id=enst>'+sts.map(function(s){return '<option'+(s===status?' selected':'')+'>'+s+'</option>'}).join('')+'</select></div>'
+   +'<div class=fld><div class=stl>STATUS'+(lock?' (LOCKED)':'')+'</div><select class=gin id=enst'+(lock?' disabled':'')+'>'+sts.map(function(s){return '<option'+(s===status?' selected':'')+'>'+s+'</option>'}).join('')+'</select></div>'
    +'<h4>RR / TALLY ENTRIES ('+(d.TALLY||[]).length+')</h4>'+(T||'<div class=umsg>NO RR ENTRY</div>')
    +'<div id=enm2 class=umsg></div><div class=urow><button type=button class=gbtn id=enx>CANCEL</button><button type=submit class="gbtn pri" id=ens>SAVE</button></div></form>',480);
   o.onclick=function(e){
@@ -1690,7 +1694,7 @@ function enEdit(id,status,done){
    });
    if(bad){msg(bad,true);return}
    var b=g('ens'),c=g('enx');b.disabled=c.disabled=true;msg('SAVING...');
-   enPost({action:'adminSave',rakeId:id,fields:fields,status:g('enst').value,tally:tally}).then(function(r){enClose();done(r.summary)})
+   enPost({action:'adminSave',keepStatus:!!lock,rakeId:id,fields:fields,status:g('enst').value,tally:tally}).then(function(r){enClose();done(r.summary)})
    .catch(function(e){msg('NOT SAVED - '+spErr(e),true);b.disabled=c.disabled=false});
   };
  }).catch(function(){var o2=document.getElementById('tcf');if(o2&&!o2.hidden){enModal('<h3>COULD NOT LOAD</h3><p>CHECK INTERNET AND TRY AGAIN</p><div class=urow><button type=button class="gbtn pri" id=enx2>OK</button></div>');document.getElementById('enx2').onclick=enClose}});
@@ -2025,6 +2029,84 @@ function ufDup(p,ow){
  document.getElementById('udx').onclick=enClose;
  document.getElementById('udok').onclick=function(){enClose();ow()};
 }
+// ---- EDIT DATA (users: own station | admin: all stations) ----
+var EDT=0;
+function showEditData(){
+ var gl=document.getElementById('glist'),$=function(x){return document.getElementById(x)},tok=++EDT,items=[],cur='',tab='';
+ var lay=function(on){gl.classList.toggle('wide',on);gl.classList.toggle('pl',on);document.querySelector('main').classList.toggle('top',on)};
+ lay(false);TL={edit:true};
+ gl.innerHTML='<h3>EDIT DATA</h3><div class=gpanel><div class=stl>SEARCH (RAKE ID / INVOICE / RR NO.)</div><input id=edq class=gin type=text maxlength=30 autocomplete=off disabled><div class=stl>SELECT RAKE ID</div><select id=rkSel class=gin disabled><option value="" selected disabled>LOADING...</option></select><div id=edm class=umsg></div><div id=edInfo class=wcw></div><div id=edTabs class=rg style="display:none"></div><div id=edBox class=wcw></div></div>';
+ gl.hidden=false;document.querySelector('.card').hidden=true;
+ var live=function(id){var s=$('rkSel');return tok===EDT&&s&&s.value===id};
+ var M=function(t,e){var m=$('edm');if(m&&tok===EDT){m.textContent=t;m.className='umsg'+(e?' err':'')}};
+ var sel=$('rkSel'),q=$('edq');
+ if(!/^https:\/\//.test(RAKE_API)){sel.innerHTML='<option value="" selected disabled>NOT AVAILABLE</option>';M('INWARD_NO SHEET NOT CONNECTED',true);return}
+ var tabs=function(){
+  var h=$('edTabs'),a=[['TL','INWARD TALLY / RR'],['PL','PLACEMENT'],['RL','RELEASE'],['SH','SHUNTING']];
+  if(isAdm())a.push(['RK','RAKE DETAILS']);
+  h.style.display='';
+  h.innerHTML=a.map(function(t){return '<button type=button class="gbtn'+(t[0]===tab?' pri':'')+'" data-k='+t[0]+'>'+t[1]+'</button>'}).join('');
+ };
+ var body=function(){
+  var id=cur,tb=tab,box=$('edBox'),info=$('edInfo');
+  box.innerHTML='';info.innerHTML='';M('');lay(tb==='PL');
+  if(!tb||!id)return;
+  if(tb==='TL'){box.innerHTML='<div id=tmsg class=umsg></div><div id=rkInfo></div><div id=tlist></div><div id=tform class=wcw></div>';loadRake(id);return}
+  M('LOADING RAKE...');
+  fetch(RAKE_API+'?action=get&id='+encodeURIComponent(id)+'&t='+Date.now()).then(function(r){return r.json()}).then(function(k){
+   if(!live(id)||tab!==tb)return;
+   if(!k||!k.ok||!k.data)throw new Error('x');
+   var d=k.data,sts=String(d.STATUS||'').trim().toUpperCase();
+   if(!isAdm()&&String(d.STATION_TO||'').trim().toUpperCase()!==String(USER&&USER.station||'').trim().toUpperCase()){M('THIS RAKE BELONGS TO ANOTHER STATION',true);return}
+   M('');
+   if(tb==='PL'){
+    info.innerHTML=rakeInfo(d);
+    if(!plWagons(d).length){box.innerHTML='<div class="umsg err">NO WAGON DATA FOUND FOR THIS RAKE</div>';return}
+    var st=String(d.STATION_TO||'').trim().toUpperCase();
+    if(sts!=='PLACED'&&sts!=='RELEASED'&&sts!=='DELIVERED'){box.innerHTML='<div class="umsg err">PLACEMENT NOT SUBMITTED YET - USE INWARD > PLACEMENT PARTICULARS</div>';return}
+    if(sts==='RELEASED'||sts==='DELIVERED')M('NOTE: THIS RAKE IS '+sts+'. AFTER CHANGING PLACEMENT, SAVE RELEASE AGAIN (RELEASE TAB) TO RECALCULATE DEMURRAGE. STATUS WILL NOT CHANGE.');
+    box.innerHTML='<div class=umsg>LOADING INWARD LINES OF '+esc(st)+'...</div>';
+    plLines(st).then(function(r){
+     if(!live(id)||tab!==tb)return;
+     plTable(box,d,r.lines,!r.found?'STATION PROFILE NOT FOUND FOR '+st:!r.lines.length?'NO INWARD LINES DEFINED FOR '+st:'',id,true);
+    }).catch(function(e){if(live(id)&&tab===tb)plTable(box,d,[],'INWARD LINES NOT LOADED - '+spErr(e),id,true)});
+   }else if(tb==='RL'){
+    if(!plWagons(d).length||wtrFirstPlacement(d).ms===null){info.innerHTML=rakeInfo(d);box.innerHTML='<div class="umsg err">PLACEMENT NOT DONE - FILL PLACEMENT FIRST</div>';return}
+    if(sts!=='RELEASED'&&sts!=='DELIVERED'){info.innerHTML=rakeInfo(d);box.innerHTML='<div class="umsg err">RELEASE NOT SUBMITTED YET - USE INWARD > W.T.R.</div>';return}
+    M('STATUS WILL NOT CHANGE ('+sts+')');
+    info.innerHTML=rakeInfo(d,1);box.innerHTML=wtrPanel(d);wtrBind(d,id,M,true);
+   }else if(tb==='SH'){
+    info.innerHTML=rakeInfo(d);
+    if(smNA(d)){box.innerHTML='<div class="umsg err">'+esc(smNAmsg(d))+'</div>';return}
+    box.innerHTML='<button type=button class="gbtn pri" id=edsb>ENTER / CHANGE SHUNTING DATE &amp; TIME</button>';
+    $('edsb').onclick=function(){smAsk(id,function(){var n=SMV[id]||{};M('SAVED - SHUNTING '+(n.ro||'--')+' HRS'+(n.charge!=null?' = Rs. '+fmtRs(n.charge):''))})};
+   }else if(tb==='RK'){
+    info.innerHTML=rakeInfo(d);
+    box.innerHTML='<button type=button class="gbtn pri" id=edrk>OPEN RAKE / INVOICE FORM</button>';
+    $('edrk').onclick=function(){enEdit(id,d.STATUS,function(){body();M('SAVED - '+id+' (STATUS NOT CHANGED)')},true)};
+   }
+  }).catch(function(){if(live(id)&&tab===tb)M('COULD NOT LOAD RAKE - TRY AGAIN',true)});
+ };
+ var draw=function(){
+  var f=q.value.trim().toUpperCase(),a=items.filter(function(x){
+   if(!f)return true;
+   return [x.id,x.from,x.to,x.inv,x.cnsg,x.cnsr].concat((x.rrs||[]).map(function(r){return r[0]})).join(' ').toUpperCase().indexOf(f)>-1;
+  }),has=a.some(function(x){return x.id===cur});
+  sel.innerHTML='<option value=""'+(has?'':' selected')+' disabled>'+(a.length?'SELECT RAKE ID ('+a.length+')':'NO RAKE FOUND')+'</option>'
+   +a.map(function(x){return '<option value="'+enq(x.id)+'"'+(x.id===cur?' selected':'')+'>'+esc(x.id+' | '+(x.from||'')+'-'+(x.to||'')+' | '+(x.inv||''))+'</option>'}).join('');
+  sel.disabled=!a.length;
+ };
+ q.oninput=draw;
+ sel.onchange=function(){cur=this.value;tab='';$('edBox').innerHTML='';$('edInfo').innerHTML='';tabs();M('SELECT WHAT YOU WANT TO EDIT')};
+ $('edTabs').onclick=function(e){var b=e.target.closest&&e.target.closest('button[data-k]');if(!b||!cur)return;tab=b.getAttribute('data-k');tabs();body()};
+ M('LOADING RAKES...');
+ fetch(RAKE_API+'?action=recent&limit=500&station='+encodeURIComponent(isAdm()?'':String(USER&&USER.station||''))+'&t='+Date.now()).then(function(r){return r.json()}).then(function(j){
+  if(tok!==EDT||!$('rkSel'))return;
+  if(!j||!j.ok)throw new Error('SRV:'+((j&&j.error)||'failed'));
+  if(!Array.isArray(j.items))throw new Error('SRV:SCRIPT IS OUTDATED - DEPLOY THE NEW VERSION IN APPS SCRIPT');
+  items=j.items.slice().reverse();q.disabled=false;draw();M(items.length?'':'NO RAKE FOUND');
+ }).catch(function(e){var m=String(e&&e.message||'');sel.innerHTML='<option value="" selected disabled>NOT AVAILABLE</option>';M(m.indexOf('SRV:')===0?m.slice(4).toUpperCase().slice(0,80):'COULD NOT LOAD - CHECK INTERNET AND TRY AGAIN',true)});
+}
 function showEntries(){
  var gl=document.getElementById('glist'),$=function(x){return document.getElementById(x)};
  gl.classList.add('wide');document.querySelector('main').classList.remove('top');
@@ -2148,9 +2230,10 @@ function showMemo(n){
  var q=function(v){return v===''||v==null?'--':esc(v)};
  var card=function(x,i){
   var rr=x.rrs||[],no=rr.map(function(r){return q(r[0])}).join('<br>')||'--',dt=rr.map(function(r){return q(r[1])}).join('<br>')||'--';
-  return '<div class=mcard data-id="'+enq(x.id)+'" data-f="'+esc(String(x.from||'').trim().toUpperCase())+'" data-c="'+esc(String(x.cnsg||'').trim().toUpperCase())+'"><div class=mh><span class=mn>'+(i+1)+'</span><div class=mr><span>'+q(x.from)+'</span><i>&#10140;</i><span>'+q(x.to)+'</span></div><span class=mw>'+q(x.w)+'<small>WGN.</small></span></div>'
+  return '<div class=mcard data-id="'+enq(x.id)+'" data-f="'+esc(String(x.from||'').trim().toUpperCase())+'" data-c="'+esc(String(x.cnsg||'').trim().toUpperCase())+'"><div class=mh><div class=mr><span>'+q(x.from)+'</span><i>&#10140;</i><span>'+q(x.to)+'</span><b class="mc mdt" style="display:none"></b><b class=mc>INV. NO. : '+q(x.inv)+'</b><b class=mc>R.R. NO. : '+(rr.map(function(r){return String(r[0]||'').trim()}).filter(Boolean).map(esc).join(', ')||'--')+'</b></div><span class=mw>'+q(x.w)+'<small>WGN.</small></span></div>'
    +'<div class=mg><div><b>RR NO.</b><span>'+no+'</span></div><div><b>RR DATE</b><span>'+dt+'</span></div><div><b>INV NO.</b><span>'+q(x.inv)+'</span></div></div>'
    +(n===2?'<div class="mg m4"><div><b>DEMM. HRS.</b><span class=dh>...</span></div><div><b>DEMM. AMOUNT</b><span class=da>...</span></div><div><b>PLACEMENT</b><span class=pd>...</span></div><div><b>RELEASE</b><span class=rd>...</span></div></div>':(n===1?'<div class=mg style="grid-template-columns:1fr"><div><b>PLACEMENT</b><span class=pd>...</span></div><span class=rd style="display:none"></span></div>':n===0?'<div class=mg style="display:none"><span class=pd></span><span class=rd></span></div>':'<div class=mg style="grid-template-columns:1fr 1fr"><div><b>PLACEMENT</b><span class=pd>...</span></div><div><b>RELEASE</b><span class=rd>...</span></div></div>'))
+   +(n===4?'<div class=smn style="display:none;font-size:11px;font-weight:800;letter-spacing:.06em;color:#c0392b;text-align:center;padding:2px 0"></div>':'')
    +'<div class=mg><div><b>COMMODITY</b><span style="color:var(--ct)">'+q(x.cmdt)+'</span></div><div><b>CONSIGNER</b><span>'+q(x.cnsr)+'</span></div><div><b>CONSIGNEE</b><span>'+q(x.cnsg)+'</span></div></div></div>';
  };
  var cardW=function(x,i){return card(x,i)};
@@ -2185,16 +2268,21 @@ function showMemo(n){
    return billData(items[i].id).then(function(r){
     var c=cs[i];if(!c||tok!==MMT)return;
     var pl=wtrFirstPlacement(r.d);
+    var dch=c.querySelector('.mdt');if(dch){if(pl.date&&pl.time){dch.textContent=dtTxt(pl.date).replace(/\//g,'-');dch.style.display=''}else dch.style.display='none'}
     c.querySelector('.pd').textContent=dtTxt(pl.date,pl.time);c.querySelector('.rd').textContent=dtTxt(r.d.RELEASE_DATE,r.d.RELEASE_TIME);c.dataset.rk=rdKey(r.d.RELEASE_DATE)||'x';applyF();
+    if(n===4){var na=smNA(r.d),sn=c.querySelector('.smn');c.dataset.na=na?'1':'';c.style.opacity=na?'.55':'';if(sn){sn.style.display=na?'':'none';sn.textContent=na?smNAmsg(r.d):''}}
     if(c.querySelector('.dh')){c.querySelector('.dh').textContent=r.bk?'--':String(r.d.DEMURRAGE_HRS)+':00 HRS.';
     c.querySelector('.da').textContent=r.bk?'--':'Rs. '+fmtRs(Number(r.d.DEMURRAGE_AMOUNT)||0)+'/-'}
    }).catch(function(){var c=cs[i];if(c&&tok===MMT){if(c.querySelector('.dh')){c.querySelector('.dh').textContent='--';c.querySelector('.da').textContent='--'}c.querySelector('.pd').textContent='--';c.querySelector('.rd').textContent='--';c.dataset.rk='x';applyF()}}).then(run);
   };
   run();run();run();
  };
+ var smGo=function(id,ok){
+  billData(id).then(function(r){if(tok!==MMT)return;if(smNA(r.d)){M(smNAmsg(r.d),true);return}M('');ok()}).catch(function(){M('COULD NOT LOAD RAKE - TRY AGAIN',true)});
+ };
  var act=function(a,id,btn){
   if(n>4){toast();return}
-  if(n===4&&!btn.__sm&&a!=='eml'&&a!=='wa'){smAsk(id,function(){btn.__sm=1;act(a,id,btn);btn.__sm=0});return}
+  if(n===4&&!btn.__sm&&a!=='eml'&&a!=='wa'){smGo(id,function(){smAsk(id,function(){btn.__sm=1;act(a,id,btn);btn.__sm=0})});return}
   var kd=n===0?'wnp':n===1?'plm':n===3?'rm':n===4?'sm':'';
   if(a==='eml'||a==='wa'){toast();return}
   if(a==='prv'){billOpen(id,false,kd);return}
@@ -2232,7 +2320,7 @@ function showMemo(n){
   }).catch(function(e){M(spErr(e),true)}).then(function(){var b=$('mmr');if(b)b.disabled=false});
  };
  $('mmr').onclick=load;
- $('mmt').onclick=function(e){var ib=e.target.closest&&e.target.closest('button[data-a]');if(ib){act(ib.getAttribute('data-a'),ib.getAttribute('data-id'),ib);return}var c=e.target.closest&&e.target.closest('.mcard');if(!c)return;var cid=c.getAttribute('data-id');if(n===4)smAsk(cid,function(){billOpen(cid,false,'sm')});else billOpen(cid,false,n===0?'wnp':n===1?'plm':n===3?'rm':'')};
+ $('mmt').onclick=function(e){var ib=e.target.closest&&e.target.closest('button[data-a]');if(ib){act(ib.getAttribute('data-a'),ib.getAttribute('data-id'),ib);return}var c=e.target.closest&&e.target.closest('.mcard');if(!c)return;var cid=c.getAttribute('data-id');if(n===4)smGo(cid,function(){smAsk(cid,function(){billOpen(cid,false,'sm')})});else billOpen(cid,false,n===0?'wnp':n===1?'plm':n===3?'rm':'')};
  load();
 }
 var BL={fit:true};
@@ -2481,6 +2569,15 @@ function smMs(ds,ts){
  var y=+m[3],mo=+m[2],dd=+m[1],dt=new Date(y,mo-1,dd,+h[1],+h[2]);
  if(dt.getFullYear()!==y||dt.getMonth()!==mo-1||dt.getDate()!==dd)return null;return dt.getTime();
 }
+function smLineSet(d){
+ var m={},k=function(v){return String(v==null?'':v).trim().toUpperCase().replace(/\s+/g,' ')};
+ plSaved(d).forEach(function(x){var l=k(x&&x.LINE);if(l)m[l]=1});
+ plWagons(d).forEach(function(x){var l=k(x&&x.LINE);if(l)m[l]=1});
+ return Object.keys(m);
+}
+// whole rake placed on ONE line => no shunting charge
+function smNA(d){return smLineSet(d).length<2}
+function smNAmsg(d){var a=smLineSet(d);return a.length?'SHUNTING CHARGE NOT APPLICABLE - WHOLE RAKE PLACED ON ONE LINE ('+a[0]+')':'PLACEMENT NOT DONE - LINE NOT FOUND FOR THIS RAKE'}
 function smDur(t){
  if(!t)return null;var a=smMs(t.cd,t.ct),b=smMs(t.ed,t.et);if(a===null||b===null||b<a)return null;
  var mi=Math.round((b-a)/60000),p=function(n){return String(n).padStart(2,'0')};
@@ -2863,7 +2960,7 @@ function show(k){
  var card=document.querySelector(".card"),gl=document.getElementById("glist");
  gl.classList.remove("wide","pl");document.querySelector("main").classList.remove("top");
  if(k==="ADMIN"){
-  var ai=[['FREE HOURS','<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>','fh'],['STATION PROFILE','<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>','sp'],['COMMODITY CLASS','<path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 12l9 4 9-4"/><path d="M3 17l9 4 9-4"/>','cc'],['ACTIVITY LOG','<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h6M9 16h6"/>','al'],['USER DETAILS','<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5c2 .7 3.5 2.6 3.5 5.5"/>','ud'],['DEMURRAGE RATE','<path d="M6 3h12M6 8h12M9 8c5 0 5 7 0 7H6l8 6"/>','dr'],['SHUNTING CHARGE','<path d="M4 8h14m0 0l-4-4m4 4l-4 4M20 16H6m0 0l4-4m-4 4l4 4"/>','sc'],['EDIT / DELETE ENTRIES','<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/>','en'],['UPLOAD FIGURES','<path d="M12 16V4m0 0l-4 4m4-4l4 4M4 20h16"/>','uf']];
+  var ai=[['FREE HOURS','<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>','fh'],['STATION PROFILE','<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>','sp'],['COMMODITY CLASS','<path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 12l9 4 9-4"/><path d="M3 17l9 4 9-4"/>','cc'],['ACTIVITY LOG','<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h6M9 16h6"/>','al'],['USER DETAILS','<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5c2 .7 3.5 2.6 3.5 5.5"/>','ud'],['DEMURRAGE RATE','<path d="M6 3h12M6 8h12M9 8c5 0 5 7 0 7H6l8 6"/>','dr'],['SHUNTING CHARGE','<path d="M4 8h14m0 0l-4-4m4 4l-4 4M20 16H6m0 0l4-4m-4 4l4 4"/>','sc'],['EDIT / DELETE ENTRIES','<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/>','en'],['EDIT DATA','<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/>','ed'],['UPLOAD FIGURES','<path d="M12 16V4m0 0l-4 4m4-4l4 4M4 20h16"/>','uf']];
   gl.innerHTML='<h3>ADMIN</h3>'+ai.map(function(i){return '<button class="gbtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+i[1]+'</svg><span>'+i[0]+'</span></button>'}).join("");
   gl.querySelectorAll(".gbtn").forEach(function(g,k){g.onclick=function(){go({t:'ADMIN',s:ai[k][2]})}});
   gl.hidden=false;card.hidden=true;return;
@@ -2963,7 +3060,7 @@ function authInit(){
 }
 function enterApp(u){
  USER=u||USER;
- var nb=nav.querySelectorAll('button');if(nb.length)nb[nb.length-1].style.display=isAdm()?'':'none';$a('auth').hidden=true;$a('app').hidden=false;
+ var nb=nav.querySelectorAll('button');if(nb.length)nb[nb.length-1].style.display=isAdm()?'':'none';if(nb.length>1)nb[nb.length-2].style.display=isAdm()?'none':'';$a('auth').hidden=true;$a('app').hidden=false;
  var d=document.querySelector('#date .d2');
  if(d){if(!d.dataset.day)d.dataset.day=d.textContent;d.textContent=d.dataset.day+(isAdm()?' | ALL STATIONS':USER&&USER.station?' | '+USER.station:'')}
  var ui=$a('uid');
@@ -3108,7 +3205,7 @@ function cpOpen(){
 
 // ---- ACTIVITY LOG (client side) ----
 var _fetch=window.fetch.bind(window);
-var SUBN={ap:'AP - PERIODICAL',as:'ADVANCE STATEMENT',fh:'FREE HOURS',sp:'STATION PROFILE',cc:'COMMODITY CLASS',al:'ACTIVITY LOG',ud:'USER DETAILS',dr:'DEMURRAGE RATE',sc:'SHUNTING CHARGE',db:'DELIVERY BOOK',m0:'WAGON NO. PRINT',m1:'PLACEMENT MEMO',m2:'DEMMURAGE BILL',m3:'RELEASE MEMO',m4:'SHUNTING CHARGE MEMO',en:'EDIT / DELETE ENTRIES',uf:'UPLOAD FIGURES',upload:'UPLOAD WGN NO.',tally:'INWARD TALLY',plc:'PLACEMENT PARTICULARS',wtr:'W.T.R.',result:'WGN RESULT'};
+var SUBN={ap:'AP - PERIODICAL',as:'ADVANCE STATEMENT',fh:'FREE HOURS',sp:'STATION PROFILE',cc:'COMMODITY CLASS',al:'ACTIVITY LOG',ud:'USER DETAILS',dr:'DEMURRAGE RATE',sc:'SHUNTING CHARGE',db:'DELIVERY BOOK',m0:'WAGON NO. PRINT',m1:'PLACEMENT MEMO',m2:'DEMMURAGE BILL',m3:'RELEASE MEMO',m4:'SHUNTING CHARGE MEMO',en:'EDIT / DELETE ENTRIES',ed:'EDIT DATA',uf:'UPLOAD FIGURES',upload:'UPLOAD WGN NO.',tally:'INWARD TALLY',plc:'PLACEMENT PARTICULARS',wtr:'W.T.R.',result:'WGN RESULT'};
 function logAct(ev,detail){
  if(!AU.sess)return;
  try{_fetch(AUTH_API,{method:'POST',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'logActivity',sess:AU.sess,ip:AU.ip,event:ev,detail:String(detail||'').slice(0,300)})}).catch(function(){})}catch(e){}
