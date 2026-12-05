@@ -3124,10 +3124,7 @@ function show(k){
   gl.hidden=false;card.hidden=true;return;
  }
  if(k==="OUTWARD"){
-  var outItems=inwardItems.slice(0,4).map(function(i,n){return n===1?['OUTWARD TALLY',i[1]]:i});
-  gl.innerHTML='<h3>OUTWARD</h3>'+outItems.map(function(i){return '<button class="gbtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="'+i[1]+'"/></svg><span>'+i[0]+'</span></button>'}).join("");
-  gl.querySelectorAll(".gbtn").forEach(function(g){g.onclick=toast});
-  gl.insertAdjacentHTML('beforeend',memoBar());gl.querySelectorAll('.mbtn').forEach(function(b){b.onclick=toast});
+  gl.innerHTML='<h3>OUTWARD</h3><div class=gpanel style="text-align:center;padding:40px 16px;font-weight:800;font-size:16px;letter-spacing:.14em">UNDER PROGRESS</div>';
   gl.hidden=false;card.hidden=true;return;
  }
  if(k==="INWARD"){
