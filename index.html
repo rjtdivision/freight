@@ -82,7 +82,24 @@ main.top{align-items:start}
 .urow .gbtn{justify-content:center;padding:14px}
 .gbtn.pri{background:var(--cyan);color:#06122E;border-color:var(--cyan)}
 .uinfo{display:flex;flex-direction:column;gap:2px;font-size:13px;word-break:break-all}
-.uins{border:1px solid var(--cyan);border-left-width:4px;border-radius:10px;padding:8px 10px;margin-bottom:10px;background:rgba(0,190,230,.08);font-size:12px;line-height:1.45;text-transform:none;letter-spacing:0}.uins p{margin:4px 0 0}.uins .hi{font-size:13px}.uins .uih{font-weight:800;font-size:11px;letter-spacing:.08em}.uins.alt{border-left-color:#F5A623;margin-top:0}.pbox{display:block;width:100%;min-height:170px;resize:vertical;box-sizing:border-box;padding:10px 12px;border:2px dashed var(--cyan);border-radius:12px;background:rgba(0,190,230,.07);color:inherit;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;line-height:1.5;text-transform:none;letter-spacing:0;white-space:pre;overflow:auto;outline:none}.pbox:focus{border-style:solid}.pcnt{margin:6px 2px 0;font-size:12px;font-weight:800;letter-spacing:.06em}.dropb{width:100%;background:rgba(0,190,230,.07);color:inherit;font-family:inherit}
+.uins{border:1px solid var(--cyan);border-left-width:4px;border-radius:10px;padding:8px 10px;margin-bottom:10px;background:rgba(0,190,230,.08);font-size:12px;line-height:1.45;text-transform:none;letter-spacing:0}.uins p{margin:4px 0 0}.uins .hi{font-size:13px}.uins .uih{font-weight:800;font-size:11px;letter-spacing:.08em}.uins.alt{border-left-color:#F5A623;margin-top:0}
+/* compact UPLOAD WGN NO. page - everything on one screen */
+#glist .upc{display:flex;flex-direction:column;gap:5px}
+#glist .upc .gpanel{padding:7px 8px;gap:5px;border-radius:14px}
+#glist .upc .uins{margin:0;padding:5px 8px;font-size:10.5px;line-height:1.3;border-radius:8px}
+#glist .upc .uins p{margin:2px 0 0}#glist .upc .uins .hi{font-size:11px}
+#glist .upc .uins .uih{font-size:9.5px;letter-spacing:.06em}
+#glist .upc .drop{flex-direction:row;justify-content:center;gap:10px;padding:9px 12px;min-height:0;border-radius:12px;font-size:12px}
+#glist .upc .drop svg{width:22px;height:22px}
+#glist .upc .orsep{margin:0;font-size:10.5px;letter-spacing:.04em}
+#glist .upc .orsep span{max-width:none}
+#glist .upc .pbox{min-height:0;height:84px;padding:6px 8px;font-size:12px;line-height:1.35;border-radius:10px;resize:none}
+#glist .upc .umsg{margin:0;font-size:10.5px;min-height:0}#glist .upc .umsg:empty{display:none}
+#glist .upc .urow{gap:8px;margin:0;align-items:center}
+#glist .upc .urow .gbtn{height:36px;min-height:0;padding:0 12px;font-size:12px;border-radius:10px}
+#glist .upc .pcnt{margin:0;flex:1;font-size:11px;white-space:nowrap}
+#glist .upc .stl{font-size:10px;margin:0}#glist .upc #stwrap .gin,#glist .upc #stwrap .gina{padding:6px 10px;font-size:13px}
+.orsep{display:flex;align-items:center;gap:10px;margin:2px 0 12px;color:#E5303A;font-weight:800;font-size:12px;letter-spacing:.08em;text-align:center;line-height:1.35}.orsep:before,.orsep:after{content:'';flex:1;height:2px;border-radius:2px;background:#E5303A;opacity:.55}.orsep span{flex:none;max-width:78%}.pbox{display:block;width:100%;min-height:170px;resize:vertical;box-sizing:border-box;padding:10px 12px;border:2px dashed var(--cyan);border-radius:12px;background:rgba(0,190,230,.07);color:inherit;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;line-height:1.5;text-transform:none;letter-spacing:0;white-space:pre;overflow:auto;outline:none}.pbox:focus{border-style:solid}.pcnt{margin:6px 2px 0;font-size:12px;font-weight:800;letter-spacing:.06em}.dropb{width:100%;background:rgba(0,190,230,.07);color:inherit;font-family:inherit}
 .uinfo span{color:var(--muted);font-size:12px}
 .tw{overflow:auto;max-height:55vh;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
 .tw table{border-collapse:collapse;width:100%;font-size:13px}
@@ -241,6 +258,7 @@ select.gin:disabled{cursor:not-allowed}
 #tcf .sum td:first-child{font-size:10px}
 .lcol{display:flex;flex-direction:column;gap:8px}
 .lrow{display:flex;gap:8px}.lrow .gin{flex:1;min-width:0}
+.ccd{flex:none;min-width:46px;padding:0 8px;border:1px solid #E5484D;border-radius:10px;background:rgba(229,72,77,.08);color:#E5484D;display:grid;place-items:center;cursor:pointer;font-family:inherit}.ccd svg{width:20px;height:20px}.ccd b{font-size:10px;letter-spacing:.06em;font-weight:800}.ccd.arm{background:#E5484D;color:#fff}.ccd:disabled{opacity:.5}
 .lbtn{width:50px;flex:none;border:1.5px solid var(--ct);border-radius:10px;background:transparent;color:var(--ct);font-family:inherit;font-size:26px;font-weight:800;line-height:1;cursor:pointer}
 .lbtn:active{transform:scale(.94)}
 .lbtn:disabled{opacity:.4;cursor:not-allowed}
@@ -592,8 +610,17 @@ header .t{min-width:0;overflow:hidden}
 #dlp .di{width:44px;height:44px;margin:0 auto 8px;color:#0A6FD8}#dlp .di svg{width:100%;height:100%}
 #dlp h3{margin:0 0 6px;font-size:15px;letter-spacing:.06em}
 #dlp .dlf{font-size:12px;opacity:.75;word-break:break-word;margin-bottom:14px}
-#dlp .dlbar{height:10px;border-radius:6px;background:var(--line,#dde3ea);overflow:hidden}
-#dlp .dlbar i{display:block;height:100%;width:0;border-radius:6px;background:linear-gradient(90deg,#00C2E8,#0A6FD8);transition:width .25s}
+#dlp .dltrk{position:relative;padding-top:38px}
+#dlp .dltr{position:absolute;top:0;left:0;width:120px;height:36px;transition:left .3s linear}
+#dlp .dltr svg{width:100%;height:100%;display:block;overflow:visible}
+#dlp .dltr .sm circle{fill:#9AA7B5;opacity:0;animation:dlsm 1.1s ease-out infinite}#dlp .dltr .sm circle:nth-child(2){animation-delay:.45s}
+#dlp .dltr .wh circle{fill:#2B2F3A;stroke:#9AA7B5;stroke-width:1.5}
+#dlp .dltr{animation:dlbob .5s ease-in-out infinite alternate}#dlp .dltr.arr{animation:none}#dlp .dltr.arr .sm circle{animation:none}
+@keyframes dlsm{0%{opacity:.8;transform:translate(0,0) scale(.6)}100%{opacity:0;transform:translate(-14px,-16px) scale(1.7)}}
+@keyframes dlbob{from{margin-top:0}to{margin-top:1.5px}}
+#dlp .dlbar{position:relative;height:8px;border-radius:2px;background:repeating-linear-gradient(90deg,#8a6a4a 0 3px,transparent 3px 11px),var(--line,#dde3ea);background-blend-mode:normal;border-top:2px solid #9AA7B5;border-bottom:2px solid #9AA7B5;overflow:hidden}
+#dlp .dlbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#00C2E8,#0A6FD8);transition:width .3s linear;opacity:.85}
+#dlp .dlstn{display:flex;justify-content:space-between;margin-top:4px;font-size:9.5px;font-weight:800;letter-spacing:.12em;opacity:.65}
 #dlp .dlpc{font-size:26px;font-weight:800;margin:10px 0 2px;color:var(--ct,#0A6FD8)}
 #dlp p{margin:0;font-size:12px;letter-spacing:.05em;opacity:.8}
 #dlA{margin-top:12px}#dlA button{padding:8px 18px;margin:0 4px;border-radius:8px;border:0;font-weight:700;cursor:pointer;background:#0A6FD8;color:#fff}#dlA #dlX{background:#8a94a3}
@@ -981,18 +1008,22 @@ function renderCSV(f,txt){
 function showUpload(){
  var gl=document.getElementById('glist');
  gl.classList.add('wide');document.querySelector('main').classList.add('top');
- gl.innerHTML='<h3>UPLOAD WGN NO.</h3><div class="gpanel"><div class="uins"><div class="uih">&#9888; INSTRUCTION / निर्देश</div><p>Upload here the <b>Vehicle Guidance</b> file of the rake, downloaded from <b>Loads on Run</b> in the <b>FOIS Web Portal</b>.</p><p class="hi">FOIS Web Portal के <b>Loads on Run</b> में से रेक की जो <b>Vehicle Guidance</b> फ़ाइल आपने डाउनलोड की है, उसे यहाँ अपलोड करें।</p></div><label class="drop" for="csvIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0l-4 4m4-4l4 4M4 20h16"/></svg><span id="fname">CHOOSE .CSV FILE</span></label><input type="file" id="csvIn" class="vh" accept=".csv,text/csv"><div id=stwrap></div><div id="umsg" class="umsg"></div><div class="urow" id=urow hidden><button type="button" class="gbtn" id="ubk">BACK</button><button type="button" class="gbtn pri" id="usb">SUBMIT</button></div></div><div class="gpanel"><div class="uins alt"><div class="uih">OR / या &nbsp;-&nbsp; PASTE WAGON LIST / वैगन लिस्ट पेस्ट करें</div><p>Copy <b>RLY, TYPE and WAGON NO.</b> (3 columns) from Excel and paste in the box below, one wagon per line. Other details will be entered manually.</p><p class="hi">Excel से <b>RLY, TYPE और WAGON NO.</b> (3 कॉलम) कॉपी करके नीचे बॉक्स में पेस्ट करें, एक लाइन में एक वैगन। बाकी विवरण आप मैन्युअल रूप से भरेंगे।</p></div><textarea id="pasteBox" class="pbox" spellcheck="false" autocapitalize="characters" placeholder="SC&#9;BCNAM1&#9;30099764385&#10;NF&#9;BCNAM1&#9;30059962257&#10;NE&#9;BCNAHSM1&#9;31042419307"></textarea><div id="pcnt" class="pcnt">WAGONS : 0</div><div id="xmsg" class="umsg"></div><div class="urow"><button type="button" class="gbtn" id="pclr">CLEAR</button><button type="button" class="gbtn pri" id="psub">SUBMIT</button></div></div><div id="ures"></div>';
+ gl.innerHTML='<h3>UPLOAD WGN NO.</h3><div class="upc"><div class="gpanel"><div class="uins"><div class="uih">&#9888; INSTRUCTION / निर्देश</div><p>Upload here the <b>Vehicle Guidance</b> file of the rake, downloaded from <b>Loads on Run</b> in the <b>FOIS Web Portal</b>.</p><p class="hi">FOIS Web Portal के <b>Loads on Run</b> में से रेक की जो <b>Vehicle Guidance</b> फ़ाइल आपने डाउनलोड की है, उसे यहाँ अपलोड करें।</p></div><label class="drop" for="csvIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0l-4 4m4-4l4 4M4 20h16"/></svg><span id="fname">CHOOSE .CSV FILE</span></label><input type="file" id="csvIn" class="vh" accept=".csv,text/csv"><div id=stwrap></div><div id="umsg" class="umsg"></div><div class="urow" id=urow hidden><button type="button" class="gbtn" id="ubk">BACK</button><button type="button" class="gbtn pri" id="usb">SUBMIT</button></div></div><div class="orsep"><span>OR / या &nbsp;-&nbsp; PASTE WAGON LIST / वैगन लिस्ट पेस्ट करें</span></div><div class="gpanel"><div class="uins alt"><p style="margin-top:0">Copy <b>RLY, TYPE and WAGON NO.</b> (3 columns) from Excel and paste in the box below, one wagon per line. Other details will be entered manually.</p><p class="hi">Excel से <b>RLY, TYPE और WAGON NO.</b> (3 कॉलम) कॉपी करके नीचे बॉक्स में पेस्ट करें, एक लाइन में एक वैगन। बाकी विवरण आप मैन्युअल रूप से भरेंगे।</p></div><textarea id="pasteBox" class="pbox" spellcheck="false" autocapitalize="characters" placeholder="SC&#9;BCNAM1&#9;30099764385&#10;NF&#9;BCNAM1&#9;30059962257&#10;NE&#9;BCNAHSM1&#9;31042419307"></textarea><div id="xmsg" class="umsg"></div><div class="urow"><span id="pcnt" class="pcnt">WAGONS : 0</span><button type="button" class="gbtn" id="pclr">CLEAR</button><button type="button" class="gbtn pri" id="psub">SUBMIT</button></div></div><div id="ures"></div></div>';
  var inp=document.getElementById('csvIn');
  var pb=document.getElementById('pasteBox'),pc=document.getElementById('pcnt'),px=document.getElementById('xmsg');
- pb.oninput=function(){var n=pb.value.split(/\r?\n/).filter(function(l){return l.trim()}).length;pc.textContent='WAGONS : '+n;px.textContent=''};
+ var resetCsv=function(){inp.value='';document.getElementById('fname').textContent='CHOOSE .CSV FILE';document.getElementById('stwrap').innerHTML='';UW.rows=[];UW.manual=null;document.getElementById('urow').hidden=true;umsg('');document.getElementById('ures').innerHTML=''};
+ var clearPaste=function(){pb.value='';pc.textContent='WAGONS : 0';px.textContent='';px.className='umsg'};
+ pb.oninput=function(){var n=pb.value.split(/\r?\n/).filter(function(l){return l.trim()}).length;pc.textContent='WAGONS : '+n;px.textContent='';px.className='umsg';
+  if(inp.files&&inp.files[0]&&pb.value.trim()){var v=pb.value;resetCsv();pb.value=v;pc.textContent='WAGONS : '+n;px.textContent='CSV FILE REMOVED - ONLY ONE OF CSV OR PASTE IS ALLOWED';px.className='umsg'}};
  document.getElementById('pclr').onclick=function(){pb.value='';pc.textContent='WAGONS : 0';px.textContent=''};
- document.getElementById('psub').onclick=function(){var r=parsePaste(pb.value);if(r.err){px.textContent=r.err;px.className='umsg err';return}px.textContent='';UW.rows=[];UW.station='';UW.manual={w:r.w,f:null};processManual()};
- inp.onchange=function(){var f=inp.files[0];document.getElementById('fname').textContent=f?f.name:'CHOOSE .CSV FILE';umsg('');document.getElementById('ures').innerHTML='';loadStations(f)};
+ document.getElementById('psub').onclick=function(){if(inp.files&&inp.files[0])resetCsv();var r=parsePaste(pb.value);if(r.err){px.textContent=r.err;px.className='umsg err';return}px.textContent='';UW.rows=[];UW.station='';UW.manual={w:r.w,f:null};processManual()};
+ inp.onchange=function(){var f=inp.files[0];document.getElementById('fname').textContent=f?f.name:'CHOOSE .CSV FILE';umsg('');document.getElementById('ures').innerHTML='';var had=pb.value.trim();if(f&&had){clearPaste();px.textContent='PASTED WAGON LIST CLEARED - CSV FILE SELECTED';px.className='umsg'}loadStations(f)};
  document.getElementById('ubk').onclick=function(){show('INWARD');updateBack()};
  document.getElementById('usb').onclick=function(){
   var f=inp.files[0];
   if(!f){umsg('PLEASE SELECT A .CSV FILE',true);return}
   if(!/[.]csv$/i.test(f.name)){umsg('ONLY .CSV FILE IS ALLOWED',true);return}
+  if(pb.value.trim())clearPaste();
   var r=new FileReader();
   r.onload=function(){var s=document.getElementById('stIn');if(!s||!s.value){umsg('NO STATION CODE FOUND IN FILE',true);return}processWgn(s.value)};
   r.onerror=function(){umsg('COULD NOT READ THE FILE',true)};
@@ -2625,25 +2656,41 @@ function billName(d,kd){
 }
 function billPdf(r,kd){return arPdf(r,[kd||''])}
 function dlOpen(nm){var o=document.getElementById('dlp');if(!o){o=document.createElement('div');o.id='dlp';document.body.appendChild(o)}
- o.innerHTML='<div class=dc role=alertdialog aria-modal=true aria-live=polite><div class=di><svg viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2.4 stroke-linecap=round stroke-linejoin=round><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"></path></svg></div><h3 id=dlT>DOWNLOADING PDF</h3><div class=dlf></div><div class=dlbar><i id=dlI></i></div><div class=dlpc id=dlP>0%</div><p id=dlM>PLEASE WAIT...</p><div id=dlA><button type=button id=dlX>CANCEL</button></div></div>';
+ o.innerHTML='<div class=dc role=alertdialog aria-modal=true aria-live=polite><div class=di><svg viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2.4 stroke-linecap=round stroke-linejoin=round><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"></path></svg></div><h3 id=dlT>DOWNLOADING PDF</h3><div class=dlf></div><div class=dltrk><div class=dltr id=dlTr><svg viewBox="0 0 150 44" aria-hidden="true"><g class=sm><circle cx="139" cy="9" r="3"/><circle cx="145" cy="3" r="2.2"/></g><rect x="2" y="12" width="30" height="20" rx="3" fill="#F5A623"/><rect x="5" y="16" width="24" height="7" rx="1" fill="#fff" opacity=".85"/><rect x="36" y="12" width="30" height="20" rx="3" fill="#0A6FD8"/><rect x="39" y="16" width="24" height="7" rx="1" fill="#fff" opacity=".85"/><rect x="70" y="12" width="30" height="20" rx="3" fill="#00B4DB"/><rect x="73" y="16" width="24" height="7" rx="1" fill="#fff" opacity=".85"/><path d="M104 14h22v18h-22z" fill="#E5484D"/><rect x="104" y="9" width="14" height="8" rx="2" fill="#B8323A"/><path d="M126 20h14l6 6v6h-20z" fill="#C53840"/><rect x="134" y="8" width="6" height="10" rx="1" fill="#2B2F3A"/><rect x="108" y="19" width="8" height="6" rx="1" fill="#CFF4FF"/><path d="M32 24h4M66 24h4M100 24h4" stroke="#555" stroke-width="2"/><g class=wh><circle cx="14" cy="35" r="5"/><circle cx="24" cy="35" r="5"/><circle cx="46" cy="35" r="5"/><circle cx="56" cy="35" r="5"/><circle cx="80" cy="35" r="5"/><circle cx="90" cy="35" r="5"/><circle cx="112" cy="35" r="5"/><circle cx="122" cy="35" r="5"/><circle cx="136" cy="35" r="5"/></g></svg></div><div class=dlbar><i id=dlI></i></div><div class=dlstn><span>START</span><span id=dlSt>STATION</span></div></div><div class=dlpc id=dlP>0%</div><p id=dlM>PLEASE WAIT...</p><div id=dlA><button type=button id=dlX>CANCEL</button></div></div>';
  o.querySelector('.dlf').textContent=nm+'.pdf';o.hidden=false}
-function dlSet(p,t){if(p==null){var m0=document.getElementById('dlM');if(m0&&t)m0.textContent=t;return}var i=document.getElementById('dlI'),a=document.getElementById('dlP'),m=document.getElementById('dlM');p=Math.max(0,Math.min(100,Math.round(p)));if(i)i.style.width=p+'%';if(a)a.textContent=p+'%';if(m&&t)m.textContent=t}
+function dlSet(p,t){if(p==null){var m0=document.getElementById('dlM');if(m0&&t)m0.textContent=t;return}var i=document.getElementById('dlI'),a=document.getElementById('dlP'),m=document.getElementById('dlM');p=Math.max(0,Math.min(100,Math.round(p)));if(i)i.style.width=p+'%';if(a)a.textContent=p+'%';var tr=document.getElementById('dlTr');if(tr){tr.style.left='calc((100% - 120px) * '+(p/100)+')';tr.classList.toggle('arr',p>=100)}if(m&&t)m.textContent=t}
 function dlClose(ms){setTimeout(function(){var o=document.getElementById('dlp');if(o){o.hidden=true;o.innerHTML=''}},ms||0)}
 function dlAnchor(blob,nm){var u=URL.createObjectURL(blob),el=document.createElement('a');el.href=u;el.download=nm+'.pdf';document.body.appendChild(el);el.click();el.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);return 'PDF DOWNLOADED'}
 // file is created only now, after the PDF is 100% built, and written in one go
 function dlWrite(blob,nm){
  if(!window.showSaveFilePicker)return Promise.resolve(dlAnchor(blob,nm));
  var put=function(){return pickSave(nm).then(function(h){return h.createWritable().then(function(w){return w.write(blob).then(function(){return w.close()})})}).then(function(){return 'PDF SAVED'})};
- return put().catch(function(e){
-  var n=e&&e.name;
-  if(n==='AbortError')throw e;
-  return dlAnchor(blob,nm);
+ return new Promise(function(res,rej){
+  var A=document.getElementById('dlA'),dc=document.querySelector('#dlp .dc');
+  if(A)A.innerHTML='<button type=button id=dlX2>CANCEL</button>';
+  var X=document.getElementById('dlX2');
+  if(X)X.onclick=function(){if(dc)dc.onclick=null;var e=new Error('cancel');e.name='AbortError';rej(e)};
+  var go=function(){
+   if(dc){dc.onclick=null;dc.style.cursor=''}
+   dlSet(100,'CHOOSE WHERE TO SAVE THE PDF...');
+   put().then(res,function(e){
+    var n=e&&e.name;
+    if(n==='AbortError'||n==='SecurityError'||n==='NotAllowedError'){
+     // browser allows the save window only right after a tap; if it was blocked or closed, a tap on this box opens it again
+     dlSet(100,n==='AbortError'?'SAVE CANCELLED - TAP ON THIS BOX TO CHOOSE LOCATION AGAIN':'TAP ON THIS BOX TO CHOOSE SAVE LOCATION');
+     if(dc){dc.style.cursor='pointer';dc.onclick=function(ev){if(ev.target.closest&&ev.target.closest('#dlA'))return;go()}}
+     return;
+    }
+    res(dlAnchor(blob,nm));
+   });
+  };
+  go();
  });
 }
 function pdfFlow(r,kds,nm){dlOpen(nm);var cx=false,X=document.getElementById('dlX');
  if(X)X.onclick=function(){cx=true;X.disabled=true;dlSet(null,'CANCELLING...')};
  var prog=function(p,t){if(cx){var e=new Error('cancel');e.name='AbortError';throw e}dlSet(p,t)};
- return arPdf(r,kds,prog).then(function(blob){if(cx){var e=new Error('cancel');e.name='AbortError';throw e}var A=document.getElementById('dlA');if(A)A.innerHTML='';dlSet(100,'DOWNLOAD COMPLETE - CHOOSE SAVE LOCATION');return dlWrite(blob,nm)}).then(function(res){dlSet(100,'DOWNLOAD COMPLETE');dlClose(900);return res},function(e){dlClose(0);throw e})}
+ return arPdf(r,kds,prog).then(function(blob){if(cx){var e=new Error('cancel');e.name='AbortError';throw e}var A=document.getElementById('dlA');if(A)A.innerHTML='';dlSet(100,'PDF READY');return dlWrite(blob,nm)}).then(function(res){dlSet(100,'DOWNLOAD COMPLETE');dlClose(900);return res},function(e){dlClose(0);throw e})}
 // every pixel becomes pure black or pure white
 function monoCanvas(c){
  var g=c.getContext('2d'),im=g.getImageData(0,0,c.width,c.height),p=im.data,i,v;
@@ -3094,16 +3141,30 @@ function showCommodityClass(){
  gl.innerHTML='<h3>COMMODITY CLASS</h3><div class=gpanel><div id=ccm class=umsg></div><div id=ccl class=lcol></div><div class=urow><button type=button class="gbtn pri" id=ccs disabled>SAVE</button></div></div>';
  gl.hidden=false;document.querySelector('.card').hidden=true;
  var $=function(x){return document.getElementById(x)},M=function(t,e){var m=$('ccm');if(m){m.textContent=t;m.className='umsg'+(e?' err':'')}};
- var rows={},cnt=0;
+ var rows={},cnt=0,gone={};
  var CLR=/^[A-Z0-9 \/.\-()&_]{1,20}$/;
  var upd=function(){var b=$('ccs');if(!b)return;var n=0;Object.keys(rows).forEach(function(k){var v=rows[k].inp.value.trim();if(v&&v!==rows[k].orig)n++});b.disabled=!n};
  var add=function(code,cls){
-  var l=$('ccl');if(!l||rows[code])return;
+  var l=$('ccl');if(!l||rows[code]||gone[code])return;
   var r=document.createElement('div');r.className='lrow';
   var a=document.createElement('input');a.className='gina';a.readOnly=true;a.value=code;a.style.flex='1';a.style.minWidth='0';
   var b=document.createElement('input');b.className='gin';b.type='text';b.maxLength=20;b.autocomplete='off';b.setAttribute('autocapitalize','characters');b.placeholder='CLASS';b.value=cls||'';b.style.flex='1';
   b.oninput=function(){this.value=this.value.toUpperCase().replace(/[^A-Z0-9 \/.\-()&_]/g,'');upd()};
-  r.appendChild(a);r.appendChild(b);l.appendChild(r);rows[code]={inp:b,orig:cls||''};
+  var d=document.createElement('button');d.type='button';d.className='ccd';d.title='DELETE';d.setAttribute('aria-label','DELETE '+code);
+  d.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>';
+  var tm=0;
+  d.onclick=function(){
+   if(!d.classList.contains('arm')){d.classList.add('arm');d.innerHTML='<b>SURE?</b>';M('TAP AGAIN TO DELETE '+code);clearTimeout(tm);tm=setTimeout(function(){d.classList.remove('arm');d.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>'},4000);return}
+   clearTimeout(tm);
+   var gotit=function(t){gone[code]=1;delete rows[code];if(r.parentNode)r.parentNode.removeChild(r);M(t);upd()};
+   if(!rows[code].orig){gotit('REMOVED '+code+' FROM LIST (NOT SAVED IN SHEET)');return}
+   d.disabled=true;M('DELETING '+code+'...');
+   fetch(COMMODITY_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'delete',items:[{code:code}]})}).then(function(x){return x.json()}).then(function(j){
+    if(!j||!j.ok)throw new Error('SRV:'+((j&&j.error)||'SCRIPT IS OUTDATED - ADD DELETE ACTION IN APPS SCRIPT'));
+    gotit('DELETED '+code+' FROM GOOGLE SHEET');
+   }).catch(function(e){d.disabled=false;d.classList.remove('arm');d.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>';M('NOT DELETED - '+ccErr(e),true)});
+  };
+  r.appendChild(a);r.appendChild(b);r.appendChild(d);l.appendChild(r);rows[code]={inp:b,orig:cls||''};
  };
  if(!ccOk()){M('COMMODITY SHEET NOT CONNECTED',true);return}
  if(!/^https:\/\//.test(RAKE_API)){M('INWARD_NO SHEET NOT CONNECTED',true);return}
@@ -3577,7 +3638,7 @@ function actDetail(u,b){
  if(b.origDn)p.push('DELIVERY '+b.origDn);
  if(b.data&&b.data.STATION_CODE)p.push('STATION '+b.data.STATION_CODE);
  if(b.items&&b.items.length){
-  if(u===COMMODITY_API)p.push(b.items.map(function(x){return x.code+'='+x.cls}).join(', '));
+  if(u===COMMODITY_API)p.push(b.items.map(function(x){return x.code+(x.cls!=null?'='+x.cls:'')}).join(', '));
   else p.push(b.items.map(function(x){return x.key}).join(', '));
  }
  if(b.releaseDate)p.push('RELEASE '+b.releaseDate+' '+(b.releaseTime||''));
