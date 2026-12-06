@@ -2503,13 +2503,14 @@ function showMemo(n){
     var c=cs[i];if(!c||tok!==MMT)return;
     var pl=wtrFirstPlacement(r.d);
     var dch=c.querySelector('.mdt');if(dch){if(pl.date&&pl.time){dch.textContent=dtTxt(pl.date).replace(/\//g,'-');dch.style.display=''}else dch.style.display='none'}
-    c.querySelector('.pd').textContent=dtTxt(pl.date,pl.time);c.querySelector('.rd').textContent=dtTxt(r.d.RELEASE_DATE,r.d.RELEASE_TIME);c.dataset.rk=rdKey(r.d.RELEASE_DATE)||'x';applyF();
+    c.querySelector('.pd').textContent=dtTxt(pl.date,pl.time);c.querySelector('.rd').textContent=dtTxt(r.d.RELEASE_DATE,r.d.RELEASE_TIME);c.dataset.rk=rdKey(r.d.RELEASE_DATE)||'x';c.dataset.pk=(rdKey(pl.date)||'')+String(pl.time||'').replace(/[^0-9]/g,'').padStart(4,'0');applyF();
     if(n===4){var na=smNA(r.d),sn=c.querySelector('.smn');c.dataset.na=na?'1':'';c.style.opacity=na?'.55':'';if(sn){sn.style.display=na?'':'none';sn.textContent=na?smNAmsg(r.d):''}}
     if(c.querySelector('.dh')){c.querySelector('.dh').textContent=r.bk?'--':String(r.d.DEMURRAGE_HRS)+':00 HRS.';
     c.querySelector('.da').textContent=r.bk?'--':'Rs. '+fmtRs(Number(r.d.DEMURRAGE_AMOUNT)||0)+'/-'}
-   }).catch(function(){var c=cs[i];if(c&&tok===MMT){if(c.querySelector('.dh')){c.querySelector('.dh').textContent='--';c.querySelector('.da').textContent='--'}c.querySelector('.pd').textContent='--';c.querySelector('.rd').textContent='--';c.dataset.rk='x';applyF()}}).then(run);
+   }).catch(function(){var c=cs[i];if(c&&tok===MMT){if(c.querySelector('.dh')){c.querySelector('.dh').textContent='--';c.querySelector('.da').textContent='--'}c.querySelector('.pd').textContent='--';c.querySelector('.rd').textContent='--';c.dataset.rk='x';c.dataset.pk='';applyF()}}).then(run);
   };
-  run();run();run();
+  var srt=function(){var t=$('mmt');if(!t||tok!==MMT)return;var a=Array.prototype.slice.call(t.querySelectorAll('.mcard'));a.sort(function(x,y){var kx=x.dataset.pk||'',ky=y.dataset.pk||'';return kx<ky?1:kx>ky?-1:0});a.forEach(function(el){t.appendChild(el)})};
+  Promise.all([run(),run(),run()]).then(srt);
  };
  var smGo=function(id,ok){
   billData(id).then(function(r){if(tok!==MMT)return;if(smNA(r.d)){M(smNAmsg(r.d),true);return}M('');ok()}).catch(function(){M('COULD NOT LOAD RAKE - TRY AGAIN',true)});
