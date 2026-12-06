@@ -397,8 +397,9 @@ header .t{min-width:0;overflow:hidden}
 .mr{flex:1;min-width:0;display:flex;align-items:center;flex-wrap:wrap;gap:3px 6px;font-size:13px;font-weight:800;letter-spacing:.05em}.mr span,.mr i{white-space:nowrap}
 .mc{font-size:10.5px;font-weight:800;letter-spacing:.04em;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:7px;padding:1px 6px;white-space:nowrap}
 .mr i{font-style:normal;color:#7FE3F7}
-.mw{flex:none;text-align:center;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:8px;padding:1px 7px;font-size:12px;font-weight:800;line-height:1.1}
-.mw small{display:block;font-size:6.5px;letter-spacing:.12em;color:#9FDCEB}
+.mr{flex-wrap:nowrap;align-items:center;gap:8px}.mr .mdt{flex:none;background:#00C2E8;color:#0A1F4D;border-radius:7px;padding:4px 6px;font-size:11px;font-weight:900;letter-spacing:.03em;white-space:nowrap;box-shadow:0 0 0 1px rgba(255,255,255,.5)}.mst{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:2px}.mss{display:flex;align-items:center;gap:5px;font-size:17px;font-weight:900;letter-spacing:.05em}.mtap{font-size:8px;font-weight:700;letter-spacing:.04em;color:#9FDCEB;line-height:1.2;white-space:nowrap;text-align:left}
+.mw{flex:none;text-align:center;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:10px;padding:3px 10px 4px;min-width:50px;font-size:24px;font-weight:900;line-height:1;letter-spacing:.02em}
+.mw small{display:block;font-size:10px;font-weight:800;margin-top:2px;letter-spacing:.1em;color:#BFEFFA}
 .mg{display:grid;grid-template-columns:1fr 1fr 1fr;border-bottom:1px solid var(--line)}.mg:last-child{border-bottom:0}.mg.m4{grid-template-columns:repeat(4,1fr)}@media(max-width:520px){.mg.m4{grid-template-columns:1fr 1fr}.mg.m4>div:nth-child(2){border-right:0}.mg.m4>div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
 .mg>div{padding:4px 8px;border-right:1px solid var(--line);min-width:0}
 .mg>div:last-child{border-right:0}
@@ -976,6 +977,19 @@ function vDate(s){
  if(y<2000||t.getFullYear()!==y||t.getMonth()!==mo-1||t.getDate()!==d)return 'INVALID RR DATE';
  var n=new Date();n.setHours(0,0,0,0);if(t>n)return 'FUTURE DATE NOT ALLOWED';return '';
 }
+// admin sees every rake; a station user sees only rakes whose STATION TO is their own station
+function rakeList(status){
+ var get=function(q){return fetch(RAKE_API+q+'&t='+Date.now()).then(function(r){return r.json()})};
+ if(isAdm())return get('?action=list&status='+status);
+ var st=String(USER&&USER.station||'').trim().toUpperCase();
+ if(!st)return Promise.resolve({ok:true,filtered:true,ids:[]});
+ return get('?action=recent&limit=500&station='+encodeURIComponent(st)).then(function(j){
+  if(!j||!j.ok||!Array.isArray(j.items))return {ok:false,error:(j&&j.error)||'failed'};
+  var want=status.split(',');
+  var ids=j.items.filter(function(x){return String(x.to||'').trim().toUpperCase()===st&&want.indexOf(String(x.status||'').trim().toUpperCase())>-1}).map(function(x){return x.id});
+  return {ok:true,filtered:true,ids:ids.reverse()};
+ });
+}
 function rakeInfo(d,fb){
  var c=function(l,v,f){return '<div'+(f?' class='+(f===1?'f':f):'')+'><b>'+l+'</b>'+esc(v==null||v===''?'--':v)+'</div>'};
  var box=fb?'<div class=fbox><b>FREE TIME UPTO</b><div id=wtFd class=fd>LOADING...</div></div>':'';
@@ -1128,7 +1142,7 @@ function showTally(){
  var fail=function(t){var m=document.getElementById('tmsg');if(m){m.textContent=t;m.className='umsg err'}};
  var sel=document.getElementById('rkSel');
  if(!/^https:\/\//.test(RAKE_API)){sel.innerHTML='<option value="" selected disabled>NOT AVAILABLE</option>';fail('INWARD_NO SHEET NOT CONNECTED');return}
- fetch(RAKE_API+'?action=list&status=PENDING&t='+Date.now()).then(function(r){return r.json()}).then(function(j){
+ rakeList('PENDING').then(function(j){
   if(!j||!j.ok)throw new Error('SRV:'+((j&&j.error)||'failed'));
   if(!Array.isArray(j.ids)||j.filtered!==true)throw new Error('SRV:OUTDATED');
   var q=document.getElementById('rkSel');if(!q)return;
@@ -1356,7 +1370,7 @@ function showPlacement(){
   }).catch(function(e){if(live())plTable(box,d,[],'INWARD LINES NOT LOADED - '+spErr(e),id)});
  };
 M('LOADING RAKES...');
- fetch(RAKE_API+'?action=list&status=PENDING,INWARD&t='+Date.now()).then(function(r){return r.json()}).then(function(j){
+ rakeList('PENDING,INWARD').then(function(j){
   if(!j||!j.ok)throw new Error('SRV:'+((j&&j.error)||'failed'));
   if(!Array.isArray(j.ids)||j.filtered!==true)throw new Error('SRV:SCRIPT IS OUTDATED - DEPLOY THE NEW VERSION IN APPS SCRIPT');
   // Rakes with status PENDING or INWARD (PLACED rakes are not listed) (PENDING and INWARD) - data loads only when a rake is selected
@@ -1575,7 +1589,7 @@ function showWtr(){
    cache[id]=k.data;var s=$('wtSel');if(tok===WTT&&s&&s.value===id){M('');show(k.data)}
   }).catch(function(){var s=$('wtSel');if(tok===WTT&&s&&s.value===id)M('COULD NOT LOAD RAKE - TRY AGAIN',true)});
  };
- fetch(RAKE_API+'?action=list&status=PLACED&t='+Date.now()).then(function(r){return r.json()}).then(function(j){
+ rakeList('PLACED').then(function(j){
   if(!j||!j.ok)throw new Error('SRV:'+((j&&j.error)||'failed'));
   if(!Array.isArray(j.ids)||j.filtered!==true)throw new Error('SRV:SCRIPT IS OUTDATED - DEPLOY THE NEW VERSION IN APPS SCRIPT');
   var ids=j.ids.slice().reverse(),s=$('wtSel');if(tok!==WTT||!s)return;
@@ -2247,7 +2261,7 @@ function showDelivery(){
    var s=$('dbSel');if(tok===DBT&&s&&s.value===id){M('');show(k.data)}
   }).catch(function(){var s=$('dbSel');if(tok===DBT&&s&&s.value===id)M('COULD NOT LOAD RAKE - TRY AGAIN',true)});
  };
- fetch(RAKE_API+'?action=list&status=RELEASED&t='+Date.now()).then(function(r){return r.json()}).then(function(j){
+ rakeList('RELEASED').then(function(j){
   if(!j||!j.ok)throw new Error('SRV:'+((j&&j.error)||'failed'));
   if(!Array.isArray(j.ids)||j.filtered!==true)throw new Error('SRV:SCRIPT IS OUTDATED - DEPLOY THE NEW VERSION IN APPS SCRIPT');
   var ids=j.ids.slice().reverse(),s=$('dbSel');if(tok!==DBT||!s)return;
@@ -2266,7 +2280,7 @@ function showMemo(n){
  var q=function(v){return v===''||v==null?'--':esc(v)};
  var card=function(x,i){
   var rr=x.rrs||[],no=rr.map(function(r){return q(r[0])}).join('<br>')||'--',dt=rr.map(function(r){return q(r[1])}).join('<br>')||'--';
-  return '<div class=mcard data-id="'+enq(x.id)+'" data-f="'+esc(String(x.from||'').trim().toUpperCase())+'" data-c="'+esc(String(x.cnsg||'').trim().toUpperCase())+'"><div class=mh><div class=mr><span>'+q(x.from)+'</span><i>&#10140;</i><span>'+q(x.to)+'</span><b class="mc mdt" style="display:none"></b><b class=mc>INV. NO. : '+q(x.inv)+'</b><b class=mc>R.R. NO. : '+(rr.map(function(r){return String(r[0]||'').trim()}).filter(Boolean).map(esc).join(', ')||'--')+'</b></div><span class=mw>'+q(x.w)+'<small>WGN.</small></span></div>'
+  return '<div class=mcard data-id="'+enq(x.id)+'" data-f="'+esc(String(x.from||'').trim().toUpperCase())+'" data-c="'+esc(String(x.cnsg||'').trim().toUpperCase())+'"><div class=mh><div class=mr><b class="mdt" style="display:none"></b><div class=mst><div class=mss><span>'+q(x.from)+'</span><i>&#10140;</i><span>'+q(x.to)+'</span></div><div class=mtap>[ TAP HERE TO OPEN REPORT ]</div></div></div><span class=mw>'+q(x.w)+'<small>WGN.</small></span></div>'
    +'<div class=mg><div><b>RR NO.</b><span>'+no+'</span></div><div><b>RR DATE</b><span>'+dt+'</span></div><div><b>INV NO.</b><span>'+q(x.inv)+'</span></div></div>'
    +(n===2?'<div class="mg m4"><div><b>DEMM. HRS.</b><span class=dh>...</span></div><div><b>DEMM. AMOUNT</b><span class=da>...</span></div><div><b>PLACEMENT</b><span class=pd>...</span></div><div><b>RELEASE</b><span class=rd>...</span></div></div>':(n===1?'<div class=mg style="grid-template-columns:1fr"><div><b>PLACEMENT</b><span class=pd>...</span></div><span class=rd style="display:none"></span></div>':n===0?'<div class=mg style="display:none"><span class=pd></span><span class=rd></span></div>':'<div class=mg style="grid-template-columns:1fr 1fr"><div><b>PLACEMENT</b><span class=pd>...</span></div><div><b>RELEASE</b><span class=rd>...</span></div></div>'))
    +(n===4?'<div class=smn style="display:none;font-size:11px;font-weight:800;letter-spacing:.06em;color:#c0392b;text-align:center;padding:2px 0"></div>':'')
