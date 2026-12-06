@@ -572,6 +572,48 @@ header .t{min-width:0;overflow:hidden}
 .apt th{font-size:12px}
 .apt input{width:100%;min-width:54px;padding:5px;font-size:13px;text-align:center;letter-spacing:0;color:#000;background:#fff;border:1px solid #555;border-radius:4px;font-family:inherit;font-weight:700}
 .apt .tr td{font-weight:800}
+.apt tr.ifc{cursor:pointer}.apt tr.ifc:hover td{background:#e6f7fb}.apt small{font-weight:700;font-size:10px}.infw{width:100%;overflow:visible}
+.inf{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;background:#fff;color:#0b1f44;font-weight:700;font-size:clamp(8px,2.15vw,13px);text-align:center;border:2px solid #0b2a5b;border-radius:10px;overflow:hidden;font-variant-numeric:tabular-nums}
+.inf th,.inf td{padding:clamp(4px,1.1vw,8px) clamp(1px,.5vw,5px);border-bottom:1px solid #6f87a8;border-right:1px solid #6f87a8;word-break:break-word;line-height:1.2}
+.inf th:last-child,.inf td:last-child{border-right:0}
+.inf thead th{background:linear-gradient(180deg,#12356f,#0b2a5b);color:#fff;font-size:.86em;letter-spacing:.03em;border-right:1px solid #2b4f8f;border-bottom:1px solid #2b4f8f}
+.inf thead th.ihd{font-size:1.25em;letter-spacing:.14em;padding:10px 6px;border-bottom:2px solid #00b4e6}
+.inf thead th.ihd span{display:block;font-size:.62em;letter-spacing:.08em;color:#7fdcf5;margin-top:3px}
+.inf tbody tr:nth-child(even) td{background:#f4f8fd}
+.inf td.l{text-align:left;padding-left:clamp(3px,1vw,9px);font-weight:800}
+.inf td.l small{display:block;font-size:.78em;font-weight:700;color:#4a6285;margin-top:1px}
+.inf tr.ifc{cursor:pointer}.inf tr.ifc:hover td{background:#dff5fc}
+.inf tfoot td{background:#0b2a5b;color:#fff;font-weight:800;border-right:1px solid #5f7fb5;border-bottom:0;padding:clamp(5px,1.3vw,9px) clamp(1px,.5vw,5px)}
+.inf tfoot tr.ift{cursor:pointer}.inf tfoot tr.ift:hover td{background:#12356f}
+@media (max-width:640px){
+.inf,.inf thead,.inf tbody,.inf tfoot,.inf tr,.inf th,.inf td{display:block}
+.inf{border:0;background:transparent;border-radius:0;font-size:13px;overflow:visible}
+.inf colgroup,.inf thead tr:nth-child(n+2){display:none}
+.inf thead th.ihd{border:0;border-radius:12px;padding:12px 8px;font-size:15px;margin-bottom:8px}
+.inf tbody tr,.inf tfoot tr{display:grid;grid-template-columns:repeat(3,1fr);gap:0;background:#fff;border:1.5px solid #6f87a8;border-radius:12px;margin:0 0 8px;padding:0;overflow:hidden}
+.inf tbody tr:nth-child(even) td{background:transparent}
+.inf td,.inf tfoot td{border:0;text-align:left;padding:7px 10px;font-size:14px;font-weight:800;color:#0b1f44;background:transparent}
+.inf td::before{content:attr(data-l);display:block;font-size:9px;letter-spacing:.07em;color:#5b7191;font-weight:800;margin-bottom:1px}
+.inf td.l{grid-column:1/3;background:#eaf3fb;border-bottom:1px solid #b9cde4;font-size:15px;padding:9px 10px}
+.inf td.l::before{display:none}
+.inf td.l small{font-size:11px;margin-top:2px}
+.inf td:nth-child(2){grid-column:3;text-align:right;background:#eaf3fb;border-bottom:1px solid #b9cde4;color:#0b2a5b;padding:9px 10px;font-size:15px}
+.inf td:nth-child(2)::before{text-align:right}
+.inf tbody tr.ife{opacity:.75}
+.inf tbody tr.ife td:not(.l):not(:nth-child(2)){display:none}
+.inf tbody tr.ife td.l,.inf tbody tr.ife td:nth-child(2){border-bottom:0;padding:7px 10px;font-size:13px}
+.inf tbody tr.ifc td:nth-child(6){color:#0b6b2a}
+.inf tfoot tr{background:#0b2a5b;border-color:#0b2a5b}
+.inf tfoot td{color:#fff}
+.inf tfoot td::before{color:#9fdcf2}
+.inf tfoot td.l,.inf tfoot td:nth-child(2){background:#12356f;border-bottom:1px solid #2b4f8f;color:#fff}
+.inf tfoot td:nth-child(2)::before{color:#9fdcf2}
+.inf tbody tr.ifc:active,.inf tfoot tr.ift:active{transform:scale(.99)}
+.infb{width:100%;margin-bottom:10px;padding:10px 14px;font-size:13px}
+.infn{margin-top:4px}
+}
+.infn{font-size:10px;letter-spacing:.1em;color:#5b7191;text-align:center;margin-top:8px;font-weight:700}
+.infb{margin:0 0 8px;padding:7px 14px;border:1px solid #00b4e6;background:#fff;color:#0b2a5b;border-radius:8px;font-weight:800;font-size:12px;letter-spacing:.08em;cursor:pointer;font-family:inherit}
 .apw{overflow-x:auto;-webkit-overflow-scrolling:touch}
 .apt .bl{background:#fff}.apt,.apt td,.apt th,.apt tr{background-color:#fff}.apw{background:#fff}.apt td.it{text-align:left;white-space:nowrap}.apt.asx{min-width:900px}
 .memo{gap:8px}.mbtn{flex-basis:calc(33.333% - 8px);padding:10px 3px;font-size:10px;letter-spacing:.03em}
@@ -755,7 +797,7 @@ function render(s){
  var ks=Object.keys(icons);
  nav.querySelectorAll('button').forEach(function(b,i){b.classList.toggle('on',ks[i]===s.t)});
  title.textContent=s.t;show(s.t);
- if(s.t==='EDIT DATA'||(s.t==='ADMIN'&&s.s==='ed'&&isAdm()))showEditData();else if(s.s==='upload')showUpload();else if(s.s==='fh')showFreeHours();else if(s.s==='sp')showStationProfile();else if(s.s==='cc')showCommodityClass();else if(s.s==='tally')showTally();else if(s.s==='plc')showPlacement();else if(s.s==='wtr')showWtr();else if(s.s==='db')showDelivery();else if(s.t==='INWARD'&&/^m[0-5]$/.test(s.s))showMemo(+s.s.slice(1));else if(s.s==='al'&&isAdm())showActLog();else if(s.s==='ud'&&isAdm())showUserList();else if(s.s==='dr'&&isAdm())showDemRate();else if(s.s==='sc'&&isAdm())showShuntRate();else if(s.s==='en'&&isAdm())showEntries();else if(s.s==='uf'&&isAdm())showUploadFigures();else if(s.s==='ax'&&isAdm())showAppAccess();else if(s.t==='FIGURES'&&s.s==='ap')showApPeriodical();else if(s.t==='FIGURES'&&s.s==='as')showAdvStmt();
+ if(s.t==='EDIT DATA'||(s.t==='ADMIN'&&s.s==='ed'&&isAdm()))showEditData();else if(s.s==='upload')showUpload();else if(s.s==='fh')showFreeHours();else if(s.s==='sp')showStationProfile();else if(s.s==='cc')showCommodityClass();else if(s.s==='tally')showTally();else if(s.s==='plc')showPlacement();else if(s.s==='wtr')showWtr();else if(s.s==='db')showDelivery();else if(s.t==='INWARD'&&/^m[0-5]$/.test(s.s))showMemo(+s.s.slice(1));else if(s.s==='al'&&isAdm())showActLog();else if(s.s==='ud'&&isAdm())showUserList();else if(s.s==='dr'&&isAdm())showDemRate();else if(s.s==='sc'&&isAdm())showShuntRate();else if(s.s==='en'&&isAdm())showEntries();else if(s.s==='uf'&&isAdm())showUploadFigures();else if(s.s==='ax'&&isAdm())showAppAccess();else if(s.t==='FIGURES'&&s.s==='ap')showApPeriodical();else if(s.t==='FIGURES'&&s.s==='if')showInwardFig();else if(s.t==='FIGURES'&&s.s==='ic')showInwardFig('c');else if(s.t==='FIGURES'&&s.s==='as')showAdvStmt();
  else if(s.s==='result'){if(UW.manual)processManual();else if(UW.rows.length&&UW.station)processWgn(UW.station);else showUpload()}
  NP=false;updateBack();
 }
@@ -1932,6 +1974,117 @@ var FIG_API='https://script.google.com/macros/s/AKfycbxRpcck6c74OxJSxTqRd2vNsZ22
 var APN=0;
 var APROWS=[['IND. SALT','OPEN WAGON'],['FOOD GRAIN','COVERED WAGON'],['RMC','OPEN WAGON'],['RMC','COVERED WAGON'],['EMPTY HAULAGE (OTHER THAN CONTAINER)','TANK WAGON'],['EMPTY CONTAINER','FLAT WAGON']];
 function apCat(t){var p=String(t||'').toUpperCase().trim().slice(0,2);return p==='BO'?'OPEN WAGON':p==='BC'?'COVERED WAGON':p==='BT'?'TANK WAGON':'FLAT WAGON'}
+var INFN=0,INFFY=0;
+function showInwardFig(mode){
+ var CMW=mode==='c';
+ var gl=document.getElementById('glist'),$=function(x){return document.getElementById(x)},tok=++INFN;
+ gl.classList.add('wide');gl.classList.remove('pl');document.querySelector('main').classList.add('top');
+ var MN=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+ var now=new Date(),fy0=now.getMonth()>=3?now.getFullYear():now.getFullYear()-1;
+ if(!INFFY)INFFY=Math.max(2026,fy0);
+ var opts='';for(var y=2025;y<=Math.max(fy0,2026);y++)opts+='<option value="'+y+'"'+(y===INFFY?' selected':'')+'>FY '+y+'-'+String(y+1).slice(2)+'</option>';
+ gl.innerHTML='<h3>'+(CMW?'INWARD FIGURES':'INWARD FIGURES')+'</h3><div class=gpanel><div class=alb><button type=button class=gbtn id=ifr style="min-height:44px;flex:1">REFRESH</button></div><div class=mflt><label><b>FINANCIAL YEAR</b><select class=gin id=ify>'+opts+'</select></label></div><div id=ifm class=umsg></div><div id=ifT class=infw></div></div>';
+ gl.hidden=false;document.querySelector('.card').hidden=true;
+ var M=function(t,e){var m=$('ifm');if(m&&tok===INFN){m.textContent=t;m.className='umsg'+(e?' err':'')}};
+ var num=function(v){var n=parseFloat(String(v==null?'':v).replace(/,/g,''));return isNaN(n)?0:n};
+ var ymd=function(v){v=String(v==null?'':v).trim();var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(v);if(m)return [+m[1],+m[2],+m[3]];m=/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})/.exec(v);return m?[+m[3],+m[2],+m[1]]:null};
+ var f2=function(x){return (Math.round(x*100)/100).toLocaleString('en-IN',{minimumFractionDigits:0,maximumFractionDigits:2})};
+ var cmN=function(v){return String(v==null?'':v).trim().toUpperCase().replace(/\s+/g,' ')||'NOT SPECIFIED'};
+ var ALLC='\u0001ALL';
+ var CK='inwFig3_'+(isAdm()?'ALL':String(USER&&USER.station||'').trim().toUpperCase());
+ var MAP={},SEL=-1,CSEL=null,CLS={},CLSD=!CMW,CCE=false;
+ var cl=function(x){return CMW?(CLS[x.cm]||(CCE?x.cm:'NOT DEFINED')):x.cm};
+ var recs=function(){var a=[];for(var k in MAP)if(MAP[k]&&MAP[k].key)a.push(MAP[k]);return a};
+ var fyRecs=function(){var lo=INFFY*12+3,hi=(INFFY+1)*12+2;return recs().filter(function(x){var v=x.yy*12+x.mo;return v>=lo&&v<=hi})};
+ var sum=function(a){var s={r:0,w:0,wt:0,fr:0,gs:0,tt:0,dh:0,da:0,wh:0};a.forEach(function(x){s.r++;s.w+=x.w;s.wt+=x.wt;s.fr+=x.fr;s.gs+=x.gs;s.tt+=x.tt;s.dh+=x.dh;s.da+=x.da;s.wh+=x.wh});return s};
+ var cells=function(s,rk){return '<td data-l="RAKES">'+rk+'</td><td data-l="WGN">'+s.w+'</td><td data-l="WEIGHT">'+f2(s.wt)+'</td><td data-l="FREIGHT">'+f2(s.fr)+'</td><td data-l="GST">'+f2(s.gs)+'</td><td data-l="TOTAL">'+f2(s.tt)+'</td><td data-l="DEMM. HRS.">'+s.dh+'</td><td data-l="DEMM. AMOUNT">'+f2(s.da)+'</td><td data-l="WHARFAGE">'+f2(s.wh)+'</td>'};
+ var head=function(t,sub){return '<table class=inf><colgroup><col style="width:14%"><col style="width:5%"><col style="width:6%"><col style="width:9%"><col style="width:14%"><col style="width:8%"><col style="width:14%"><col style="width:6%"><col style="width:12%"><col style="width:12%"></colgroup>'
+  +'<thead><tr><th class=ihd colspan=10>'+(CMW?'INWARD FIGURES':'INWARD FIGURES')+' <span>'+esc(sub)+'</span></th></tr>'
+  +'<tr><th rowspan=2>'+t+'</th><th rowspan=2>RAKE</th><th rowspan=2>WGN</th><th rowspan=2>WEIGHT</th><th rowspan=2>FREIGHT</th><th rowspan=2>GST</th><th rowspan=2>TOTAL</th><th colspan=2>DEMMURAGE</th><th rowspan=2>WHARFAGE</th></tr><tr><th>HRS.</th><th>AMOUNT</th></tr></thead><tbody>'};
+ var mKey=function(i){var m=(3+i)%12,y=INFFY+(3+i>=12?1:0);return {m:m,y:y,t:MN[m]+'-'+y}};
+ var byMonth=function(cm){var by=[],i;for(i=0;i<12;i++)by.push([]);fyRecs().forEach(function(x){if(cm&&cm!==ALLC&&cl(x)!==cm)return;var k=(x.mo-3+12)%12,q=mKey(k);if(x.yy===q.y&&x.mo===q.m)by[k].push(x)});return by};
+ var who=function(){return isAdm()?'RJT DIVISION':String(USER&&USER.station||'').toUpperCase()};
+ var fyT=function(){return 'FY '+INFFY+'-'+String(INFFY+1).slice(2)+' | '+who()};
+ var drawComm=function(){
+  var T=$('ifT');if(!T||tok!==INFN)return;SEL=-1;CSEL=null;
+  var g={},all=fyRecs();all.forEach(function(x){(g[cl(x)]=g[cl(x)]||[]).push(x)});
+  var ks=Object.keys(g).sort(function(a,b){return sum(g[b]).wt-sum(g[a]).wt||(a<b?-1:1)});
+  var h=head('COMMODITY CLASS',fyT());
+  if(!ks.length)h+='<tr><td colspan=10>NO RAKES IN THIS FINANCIAL YEAR</td></tr>';
+  ks.forEach(function(k,i){h+='<tr class=ifc data-i='+i+'><td class=l>'+esc(k)+'</td>'+cells(sum(g[k]),g[k].length)+'</tr>'});
+  h+='</tbody><tfoot><tr class=ift><td class=l>TOTAL</td>'+cells(sum(all),all.length)+'</tr></tfoot></table><div class=infn>TAP A CLASS OR TOTAL TO SEE MONTH WISE</div>';
+  T.innerHTML=h;
+  T.querySelectorAll('tr.ifc').forEach(function(tr){tr.onclick=function(){drawYear(ks[+tr.getAttribute('data-i')])}});
+  T.querySelector('tr.ift').onclick=function(){drawYear(ALLC)};
+ };
+ var drawYear=function(cm){
+  var T=$('ifT');if(!T||tok!==INFN)return;SEL=-1;CSEL=cm||null;
+  if(CMW&&!cm){drawComm();return}
+  var by=byMonth(cm),all=[],i,h=(cm?'<button type=button class=infb id=ifb>&#8592; CLASS WISE</button>':'')+head('MONTH',fyT()+(cm?' | '+(cm===ALLC?'ALL CLASSES':cm):''));
+  for(i=0;i<12;i++){var s=sum(by[i]);all=all.concat(by[i]);h+='<tr class="'+(s.r?'ifc':'ife')+'" data-i='+i+'><td class=l>'+mKey(i).t+'</td>'+cells(s,s.r)+'</tr>'}
+  h+='</tbody><tfoot><tr><td class=l>TOTAL</td>'+cells(sum(all),all.length)+'</tr></tfoot></table><div class=infn>TAP A MONTH TO SEE ITS RAKES</div>';
+  T.innerHTML=h;
+  T.querySelectorAll('tr.ifc').forEach(function(tr){tr.onclick=function(){drawMonth(+tr.getAttribute('data-i'),cm)}});
+  if(cm)$('ifb').onclick=drawComm;
+ };
+ var drawMonth=function(i,cm){
+  var T=$('ifT');if(!T||tok!==INFN)return;SEL=i;CSEL=cm||null;
+  var a=byMonth(cm)[i].slice().sort(function(x,y){return x.key<y.key?1:x.key>y.key?-1:0});
+  var h='<button type=button class=infb id=ifb>&#8592; '+(cm?(cm===ALLC?'TOTAL':esc(cm))+' MONTHS':'ALL MONTHS')+'</button>'+head('RAKE / DATE',mKey(i).t+' | '+who()+(cm?' | '+(cm===ALLC?'ALL CLASSES':cm):''));
+  a.forEach(function(x){h+='<tr><td class=l><b>'+esc(x.from)+' &#10140; '+esc(x.to)+'</b><small>'+esc(x.pd)+(x.inv?' | INV '+esc(x.inv):'')+' | '+esc(x.cm)+'</small></td>'+cells(x,1)+'</tr>'});
+  h+='</tbody><tfoot><tr><td class=l>TOTAL</td>'+cells(sum(a),a.length)+'</tr></tfoot></table>';
+  T.innerHTML=h;$('ifb').onclick=function(){drawYear(cm)};
+ };
+ var redraw=function(){if(CMW&&!CLSD)return;if(SEL>=0)drawMonth(SEL,CSEL);else drawYear(CSEL)};
+ var saveC=function(){try{localStorage.setItem(CK,JSON.stringify(MAP))}catch(e){}};
+ var mk=function(it,r){
+  var d=r.d,pl=wtrFirstPlacement(d),p=ymd(pl.date);if(!p)return null;
+  var a=wnpAgg(d),bk=r.bk,z=function(n){return ('0'+n).slice(-2)};
+  return {st:String(it.status||d.STATUS||'').trim().toUpperCase(),cm:cmN(d.COMMODITY_CODE),yy:p[0],mo:p[1]-1,key:p[0]+z(p[1])+z(p[2])+String(pl.time||'').replace(/\D/g,'').padStart(4,'0'),pd:z(p[2])+'/'+z(p[1])+'/'+p[0],
+   from:String(d.STATION_FROM||'').trim().toUpperCase(),to:String(d.STATION_TO||'').trim().toUpperCase(),inv:String(d.INVOICE_NO||'').trim(),
+   w:parseInt(d.NO_OF_WAGONS,10)||0,wt:num(a.cwt),fr:num(a.fr),gs:num(a.gs),tt:num(a.tot),dh:bk?0:num(d.DEMURRAGE_HRS),da:bk?0:num(d.DEMURRAGE_AMOUNT),wh:num(d.WHARFAGE_AMOUNT)};
+ };
+ var fast=function(st){return fetch(RAKE_API+'?action=inwardFig&station='+encodeURIComponent(st)+'&t='+Date.now()).then(function(r){return r.json()}).then(function(f){
+  if(tok!==INFN||!$('ifT'))return true;
+  if(!(f&&f.ok&&f.fig===true&&Array.isArray(f.items)))return false;
+  if(f.items.length&&f.items[0].cm===undefined)return false;
+  MAP={};
+  f.items.forEach(function(x){var p=ymd(x.pd),z=function(n){return ('0'+n).slice(-2)};if(!p)return;
+   MAP[x.id]={st:String(x.st||'').toUpperCase(),cm:cmN(x.cm),yy:p[0],mo:p[1]-1,key:p[0]+z(p[1])+z(p[2])+String(x.pt||'').replace(/\D/g,'').padStart(4,'0'),pd:z(p[2])+'/'+z(p[1])+'/'+p[0],
+    from:x.from||'',to:x.to||'',inv:x.inv||'',w:num(x.w),wt:num(x.cw),fr:num(x.fr),gs:num(x.gs),tt:num(x.tt),dh:num(x.dh),da:num(x.da),wh:num(x.wh)}});
+  M('');saveC();redraw();return true}).catch(function(){return false})};
+ var lean=function(id){return fetch(RAKE_API+'?action=get&id='+encodeURIComponent(id)+'&t='+Date.now()).then(function(r){return r.json()}).then(function(j){
+  if(!j||!j.ok||!j.data)throw new Error('x');var d=j.data,bk=false;
+  if(d.DEMURRAGE_AMOUNT==null||d.DEMURRAGE_AMOUNT===''||!Array.isArray(d.DEMURRAGE_SLABS)){bk=true}
+  return {d:d,bk:bk}})};
+ var load=function(force){
+  if(!/^https:\/\//.test(RAKE_API)){M('INWARD_NO SHEET NOT CONNECTED',true);return}
+  var b=$('ifr');if(b)b.disabled=true;
+  if(force)MAP={};else{try{MAP=JSON.parse(localStorage.getItem(CK)||'{}')||{}}catch(e){MAP={}}}
+  if(Object.keys(MAP).length)redraw();else $('ifT').innerHTML='';
+  M('LOADING...');
+  if(CMW){CLSD=false;CCE=false;CLS={};(ccOk()?ccLoad():Promise.reject(new Error('x'))).then(function(items){items.forEach(function(x){CLS[String(x.code||'').trim().toUpperCase()]=String(x.cls||'').trim().toUpperCase()})}).catch(function(){CCE=true;M('COMMODITY CLASS NOT LOADED - SHOWING COMMODITY CODES',true)}).then(function(){CLSD=true;if(tok===INFN)redraw()})}
+  var st=isAdm()?'':String(USER&&USER.station||'').trim().toUpperCase();
+  fast(st).then(function(done){if(done)return;return fetch(RAKE_API+'?action=recent&limit=500&station='+encodeURIComponent(st)+'&t='+Date.now()).then(function(r){return r.json()}).then(function(j){
+   if(tok!==INFN||!$('ifT'))return;
+   if(!j||!j.ok||!Array.isArray(j.items))throw new Error('SRV:'+((j&&j.error)||'failed'));
+   var items=j.items.filter(function(x){return isAdm()||String(x.to||'').trim().toUpperCase()===st});
+   var ids={};items.forEach(function(x){ids[x.id]=1});for(var k0 in MAP)if(!ids[k0])delete MAP[k0];
+   var todo=items.filter(function(x){var c=MAP[x.id];return !(c&&c.st==='DELIVERED'&&String(x.status||'').trim().toUpperCase()==='DELIVERED')});
+   var N=todo.length,k=0,done2=0;
+   if(!N){M('');saveC();redraw();return}
+   var run=function(){
+    if(tok!==INFN||k>=N)return Promise.resolve();
+    var it=todo[k++];
+    return lean(it.id).then(function(r){if(tok!==INFN)return;var x=mk(it,r);if(x)MAP[it.id]=x;else delete MAP[it.id]}).catch(function(){}).then(function(){done2++;if(tok===INFN){M('UPDATING '+done2+' / '+N+'...');if(done2%5===0)redraw()}return run()});
+   };
+   return Promise.all([run(),run(),run(),run(),run(),run(),run(),run(),run(),run()]).then(function(){if(tok!==INFN||!$('ifT'))return;M('');saveC();redraw()});
+  })}).catch(function(e){M(spErr(e),true)}).then(function(){var b2=$('ifr');if(b2)b2.disabled=false});
+ };
+ $('ifr').onclick=function(){load(true)};
+ $('ify').onchange=function(){INFFY=+this.value;SEL=-1;CSEL=null;redraw()};
+ load(false);
+}
 function apKey(c,cat,cn){
  if(/\bRAIL\b/i.test(String(cn||'')))return 'RMC';
  var s=String(c||'').trim().replace(/^[\s\d]+[-\u2013\s]*/,'').trim().toUpperCase();
@@ -3363,9 +3516,9 @@ function show(k){
   gl.hidden=false;card.hidden=true;return;
  }
  if(k==="FIGURES"){
-  var fi=[['AP - PERIODICAL','<path d="M4 20V10m6 10V4m6 16v-7m4 7H2"/>'],['AP - MONTHLY','<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4m8-4v4"/>']];
+  var fi=[['AP - PERIODICAL','<path d="M4 20V10m6 10V4m6 16v-7m4 7H2"/>'],['AP - MONTHLY','<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4m8-4v4"/>'],['INWARD FIGURES','<path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v3h16v-3"/>']];
   gl.innerHTML='<h3>FIGURES</h3>'+fi.map(function(i){return '<button class="gbtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+i[1]+'</svg><span>'+i[0]+'</span></button>'}).join("");
-  gl.querySelectorAll(".gbtn").forEach(function(g,i){g.onclick=i===0?function(){go({t:'FIGURES',s:'ap'})}:toast});
+  gl.querySelectorAll(".gbtn").forEach(function(g,i){g.onclick=i===0?function(){go({t:'FIGURES',s:'ap'})}:i===2?function(){go({t:'FIGURES',s:'ic'})}:toast});
   gl.hidden=false;card.hidden=true;return;
  }
  if(k==="OUTWARD"){
@@ -3621,7 +3774,7 @@ function cpOpen(){
 
 // ---- ACTIVITY LOG (client side) ----
 var _fetch=window.fetch.bind(window);
-var SUBN={ap:'AP - PERIODICAL',as:'ADVANCE STATEMENT',fh:'FREE HOURS',sp:'STATION PROFILE',cc:'COMMODITY CLASS',al:'ACTIVITY LOG',ud:'USER DETAILS',dr:'DEMURRAGE RATE',sc:'SHUNTING CHARGE',db:'DELIVERY BOOK',m0:'WAGON NO. PRINT',m1:'PLACEMENT MEMO',m2:'DEMMURAGE BILL',m3:'RELEASE MEMO',m4:'SHUNTING CHARGE MEMO',en:'EDIT / DELETE ENTRIES',ed:'EDIT DATA',uf:'UPLOAD FIGURES',upload:'UPLOAD WGN NO.',tally:'INWARD TALLY',plc:'PLACEMENT PARTICULARS',wtr:'W.T.R.',result:'WGN RESULT'};
+var SUBN={ap:'AP - PERIODICAL',if:'INWARD FIGURES',ic:'INWARD FIGURES',as:'ADVANCE STATEMENT',fh:'FREE HOURS',sp:'STATION PROFILE',cc:'COMMODITY CLASS',al:'ACTIVITY LOG',ud:'USER DETAILS',dr:'DEMURRAGE RATE',sc:'SHUNTING CHARGE',db:'DELIVERY BOOK',m0:'WAGON NO. PRINT',m1:'PLACEMENT MEMO',m2:'DEMMURAGE BILL',m3:'RELEASE MEMO',m4:'SHUNTING CHARGE MEMO',en:'EDIT / DELETE ENTRIES',ed:'EDIT DATA',uf:'UPLOAD FIGURES',upload:'UPLOAD WGN NO.',tally:'INWARD TALLY',plc:'PLACEMENT PARTICULARS',wtr:'W.T.R.',result:'WGN RESULT'};
 function logAct(ev,detail){
  if(!AU.sess)return;
  try{_fetch(AUTH_API,{method:'POST',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'logActivity',sess:AU.sess,ip:AU.ip,event:ev,detail:String(detail||'').slice(0,300)})}).catch(function(){})}catch(e){}
