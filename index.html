@@ -591,6 +591,13 @@ header .t{min-width:0;overflow:hidden}
 .inf tr.ifc{cursor:pointer}.inf tr.ifc:hover td{background:#dff5fc}
 .inf tfoot td{background:#0b2a5b;color:#fff;font-weight:800;border-right:1px solid #5f7fb5;border-bottom:0;padding:clamp(5px,1.3vw,9px) clamp(1px,.5vw,5px)}
 .inf tfoot tr.ift{cursor:pointer}.inf tfoot tr.ift:hover td{background:#12356f}
+@media (min-width:641px){
+.infw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.inf{table-layout:auto;min-width:100%;width:auto}
+.inf th,.inf td{word-break:normal;overflow-wrap:normal;padding-left:clamp(6px,1vw,12px);padding-right:clamp(6px,1vw,12px)}
+.inf td:not(.l),.inf th{white-space:nowrap}
+.inf td.l{white-space:normal;min-width:110px}
+}
 @media (max-width:640px){
 .inf,.inf thead,.inf tbody,.inf tfoot,.inf tr,.inf th,.inf td{display:block}
 .inf{border:0;background:transparent;border-radius:0;font-size:13px;overflow:visible}
@@ -1997,14 +2004,14 @@ function showInwardFig(mode){
  var f2=function(x){return (Math.round(x*100)/100).toLocaleString('en-IN',{minimumFractionDigits:0,maximumFractionDigits:2})};
  var cmN=function(v){return String(v==null?'':v).trim().toUpperCase().replace(/\s+/g,' ')||'NOT SPECIFIED'};
  var ALLC='\u0001ALL';
- var CK='inwFig3_'+(isAdm()?'ALL':String(USER&&USER.station||'').trim().toUpperCase());
+ var CK='inwFig4_'+(isAdm()?'ALL':String(USER&&USER.station||'').trim().toUpperCase());
  var MAP={},SEL=-1,CSEL=null,CLS={},CLSD=!CMW,CCE=false;
  var cl=function(x){return CMW?(CLS[x.cm]||(CCE?x.cm:'NOT DEFINED')):x.cm};
  var recs=function(){var a=[];for(var k in MAP)if(MAP[k]&&MAP[k].key)a.push(MAP[k]);return a};
  var fyRecs=function(){var lo=INFFY*12+3,hi=(INFFY+1)*12+2;return recs().filter(function(x){var v=x.yy*12+x.mo;return v>=lo&&v<=hi})};
  var sum=function(a){var s={r:0,w:0,wt:0,fr:0,gs:0,tt:0,dh:0,da:0,wh:0};a.forEach(function(x){s.r++;s.w+=x.w;s.wt+=x.wt;s.fr+=x.fr;s.gs+=x.gs;s.tt+=x.tt;s.dh+=x.dh;s.da+=x.da;s.wh+=x.wh});return s};
  var cells=function(s,rk){return '<td data-l="RAKES">'+rk+'</td><td data-l="WGN">'+s.w+'</td><td data-l="WEIGHT">'+f2(s.wt)+'</td><td data-l="FREIGHT">'+f2(s.fr)+'</td><td data-l="GST">'+f2(s.gs)+'</td><td data-l="TOTAL">'+f2(s.tt)+'</td><td data-l="DEMM. HRS.">'+s.dh+'</td><td data-l="DEMM. AMOUNT">'+f2(s.da)+'</td><td data-l="WHARFAGE">'+f2(s.wh)+'</td>'};
- var head=function(t,sub){return '<table class=inf><colgroup><col style="width:14%"><col style="width:5%"><col style="width:6%"><col style="width:9%"><col style="width:14%"><col style="width:8%"><col style="width:14%"><col style="width:6%"><col style="width:12%"><col style="width:12%"></colgroup>'
+ var head=function(t,sub){return '<table class=inf>'
   +'<thead><tr><th class=ihd colspan=10>'+(CMW?'INWARD FIGURES':'INWARD FIGURES')+' <span>'+esc(sub)+'</span></th></tr>'
   +'<tr><th rowspan=2>'+t+'</th><th rowspan=2>RAKE</th><th rowspan=2>WGN</th><th rowspan=2>WEIGHT</th><th rowspan=2>FREIGHT</th><th rowspan=2>GST</th><th rowspan=2>TOTAL</th><th colspan=2>DEMMURAGE</th><th rowspan=2>WHARFAGE</th></tr><tr><th>HRS.</th><th>AMOUNT</th></tr></thead><tbody>'};
  var mKey=function(i){var m=(3+i)%12,y=INFFY+(3+i>=12?1:0);return {m:m,y:y,t:MN[m]+'-'+y}};
@@ -2037,7 +2044,7 @@ function showInwardFig(mode){
   var T=$('ifT');if(!T||tok!==INFN)return;SEL=i;CSEL=cm||null;
   var a=byMonth(cm)[i].slice().sort(function(x,y){return x.key<y.key?1:x.key>y.key?-1:0});
   var h='<button type=button class=infb id=ifb>&#8592; '+(cm?(cm===ALLC?'TOTAL':esc(cm))+' MONTHS':'ALL MONTHS')+'</button>'+head('RAKE / DATE',mKey(i).t+' | '+who()+(cm?' | '+(cm===ALLC?'ALL CLASSES':cm):''));
-  a.forEach(function(x){h+='<tr><td class=l><b>'+esc(x.from)+' &#10140; '+esc(x.to)+'</b><small>'+esc(x.pd)+(x.inv?' | INV '+esc(x.inv):'')+' | '+esc(x.cm)+'</small></td>'+cells(x,1)+'</tr>'});
+  a.forEach(function(x){h+='<tr><td class=l><b>'+esc(x.from)+' &#10140; '+esc(x.to)+'</b><small>PL '+esc(x.pd)+(x.rl?' | REL '+esc(x.rl):' | NOT RELEASED')+(x.inv?' | INV '+esc(x.inv):'')+' | '+esc(x.cm)+'</small></td>'+cells(x,1)+'</tr>'});
   h+='</tbody><tfoot><tr><td class=l>TOTAL</td>'+cells(sum(a),a.length)+'</tr></tfoot></table>';
   T.innerHTML=h;$('ifb').onclick=function(){drawYear(cm)};
  };
@@ -2046,17 +2053,18 @@ function showInwardFig(mode){
  var mk=function(it,r){
   var d=r.d,pl=wtrFirstPlacement(d),p=ymd(pl.date);if(!p)return null;
   var a=wnpAgg(d),bk=r.bk,z=function(n){return ('0'+n).slice(-2)};
-  return {st:String(it.status||d.STATUS||'').trim().toUpperCase(),cm:cmN(d.COMMODITY_CODE),yy:p[0],mo:p[1]-1,key:p[0]+z(p[1])+z(p[2])+String(pl.time||'').replace(/\D/g,'').padStart(4,'0'),pd:z(p[2])+'/'+z(p[1])+'/'+p[0],
+  var q=ymd(d.RELEASE_DATE),qq=q||p;   // month = RELEASE month (not released yet -> placement month)
+  return {st:String(it.status||d.STATUS||'').trim().toUpperCase(),cm:cmN(d.COMMODITY_CODE),yy:qq[0],mo:qq[1]-1,key:p[0]+z(p[1])+z(p[2])+String(pl.time||'').replace(/\D/g,'').padStart(4,'0'),pd:z(p[2])+'/'+z(p[1])+'/'+p[0],rl:q?z(q[2])+'/'+z(q[1])+'/'+q[0]:'',
    from:String(d.STATION_FROM||'').trim().toUpperCase(),to:String(d.STATION_TO||'').trim().toUpperCase(),inv:String(d.INVOICE_NO||'').trim(),
    w:parseInt(d.NO_OF_WAGONS,10)||0,wt:num(a.cwt),fr:num(a.fr),gs:num(a.gs),tt:num(a.tot),dh:bk?0:num(d.DEMURRAGE_HRS),da:bk?0:num(d.DEMURRAGE_AMOUNT),wh:num(d.WHARFAGE_AMOUNT)};
  };
  var fast=function(st){return fetch(RAKE_API+'?action=inwardFig&station='+encodeURIComponent(st)+'&t='+Date.now()).then(function(r){return r.json()}).then(function(f){
   if(tok!==INFN||!$('ifT'))return true;
   if(!(f&&f.ok&&f.fig===true&&Array.isArray(f.items)))return false;
-  if(f.items.length&&f.items[0].cm===undefined)return false;
+  if(f.items.length&&(f.items[0].cm===undefined||f.items[0].rd===undefined))return false;   // old script has no release date -> use the slow (full) path
   MAP={};
-  f.items.forEach(function(x){var p=ymd(x.pd),z=function(n){return ('0'+n).slice(-2)};if(!p)return;
-   MAP[x.id]={st:String(x.st||'').toUpperCase(),cm:cmN(x.cm),yy:p[0],mo:p[1]-1,key:p[0]+z(p[1])+z(p[2])+String(x.pt||'').replace(/\D/g,'').padStart(4,'0'),pd:z(p[2])+'/'+z(p[1])+'/'+p[0],
+  f.items.forEach(function(x){var p=ymd(x.pd),z=function(n){return ('0'+n).slice(-2)};if(!p)return;var q=ymd(x.rd),qq=q||p;
+   MAP[x.id]={st:String(x.st||'').toUpperCase(),cm:cmN(x.cm),yy:qq[0],mo:qq[1]-1,rl:q?z(q[2])+'/'+z(q[1])+'/'+q[0]:'',key:p[0]+z(p[1])+z(p[2])+String(x.pt||'').replace(/\D/g,'').padStart(4,'0'),pd:z(p[2])+'/'+z(p[1])+'/'+p[0],
     from:x.from||'',to:x.to||'',inv:x.inv||'',w:num(x.w),wt:num(x.cw),fr:num(x.fr),gs:num(x.gs),tt:num(x.tt),dh:num(x.dh),da:num(x.da),wh:num(x.wh)}});
   M('');saveC();redraw();return true}).catch(function(){return false})};
  var lean=function(id){return fetch(RAKE_API+'?action=get&id='+encodeURIComponent(id)+'&t='+Date.now()).then(function(r){return r.json()}).then(function(j){
@@ -3332,11 +3340,22 @@ function imParse(wb,o){
   wg.push({RLY:String(cv('B'+r)||'').trim().toUpperCase(),TYPE:String(cv('C'+r)||'').trim().toUpperCase(),NO:no});
  }
  if(!wg.length)E.push('NO WAGON FOUND');
- var cnt=cv('I3');if(typeof cnt==='number'&&cnt!==wg.length)W.push('WAGON COUNT '+cnt+' IN SHEET, '+wg.length+' LISTED');
- var fr=String(cv('G3')||'').trim().toUpperCase(),inv=String(cv('H3')==null?'':cv('H3')).trim(),rt=String(cv('F3')||'R').trim().toUpperCase();
- var rrn=String(cv('J3')==null?'':cv('J3')).replace(/\D/g,''),rrd=dd(cv('K3')),cwt=cv('L3'),awt=cv('M3'),frt=cv('N3'),gst=cv('O3');
- var pd=dd(cv('Q3')),pt=tt(cv('R3')),rd=dd(cv('S3')),rtm=tt(cv('T3')),fh=cv('U3'),hrs=cv('V3'),amt=cv('W3');
- var tot=du(cv('AC3')),nig=du(cv('AA3')),net=du(cv('AB3'));
+ // columns are found by the HEADER NAMES in the DATA sheet (so extra/moved columns do not matter); old fixed columns are only the fallback
+ var hm={},hr=0,hq,hrw,hN=function(v){return String(v).toUpperCase().replace(/[^A-Z0-9\/]/g,'')};
+ for(hrw=1;hrw<=5&&!hr;hrw++)for(hq=0;hq<60;hq++){var hc=ws[XLSX.utils.encode_cell({r:hrw-1,c:hq})];if(hc&&typeof hc.v==='string'&&hN(hc.v)==='RRNO'){hr=hrw;break}}
+ if(hr)for(hq=0;hq<60;hq++){var h2=ws[XLSX.utils.encode_cell({r:hr-1,c:hq})];if(h2&&typeof h2.v==='string'){var hk=hN(h2.v);if(hk){(hm[hk]=hm[hk]||[]).push(hq)}}}
+ var DR=hr?hr+1:3,
+  CI=function(names,fb,after){var i,j,a;for(i=0;i<names.length;i++){a=hm[names[i]];if(a)for(j=0;j<a.length;j++)if(after==null||a[j]>after)return a[j]}return fb},
+  CA=function(ci){return XLSX.utils.encode_cell({r:DR-1,c:ci})},
+  cx={rt:CI(['RM'],5),fr:CI(['STN','STATION'],6),inv:CI(['INV','INVNO'],7),cnt:CI(['WGN','WGNS'],8),rrn:CI(['RRNO'],9),rrd:CI(['RRDATE','RRDT'],10),cwt:CI(['CWT'],11),awt:CI(['AWT'],12),frt:CI(['FREIGHT'],13),gst:CI(['GST'],14),
+   pd:CI(['PLDATE'],16),pt:CI(['PLTIME'],17),rd:CI(['RLDATE'],18),rtm:CI(['RLTIME'],19),fh:CI(['FREEHRS'],20),hrs:CI(['HRS'],21),amt:CI(['AMOUNT','AMT'],22)};
+ cx.nig=CI(['NIGHT'],26,cx.amt);cx.net=CI(['DETN'],27,cx.amt);cx.tot=CI(['TOTAL'],28,cx.amt);
+ var cg2=function(k){return cv(CA(cx[k]))};
+ var cnt=cg2('cnt');if(typeof cnt==='number'&&cnt!==wg.length)W.push('WAGON COUNT '+cnt+' IN SHEET, '+wg.length+' LISTED');
+ var fr=String(cg2('fr')||'').trim().toUpperCase(),inv=String(cg2('inv')==null?'':cg2('inv')).trim(),rt=String(cg2('rt')||'R').trim().toUpperCase();
+ var rrn=String(cg2('rrn')==null?'':cg2('rrn')).replace(/\D/g,''),rrd=dd(cg2('rrd')),cwt=cg2('cwt'),awt=cg2('awt'),frt=cg2('frt'),gst=cg2('gst');
+ var pd=dd(cg2('pd')),pt=tt(cg2('pt')),rd=dd(cg2('rd')),rtm=tt(cg2('rtm')),fh=cg2('fh'),hrs=cg2('hrs'),amt=cg2('amt');
+ var tot=du(cg2('tot')),nig=du(cg2('nig')),net=du(cg2('net'));
  var cr='',cg='',cls='',q,lab={};
  for(r=1;r<=12;r++)for(q=10;q<=20;q++){var a=XLSX.utils.encode_cell({r:r-1,c:q-1}),c=ws[a];if(c&&typeof c.v==='string'){var k=c.v.trim().toUpperCase();if(k==='CNSR'||k==='CNSG'||k==='CLASS'||k==='DELIVERY NO.'){var b=ws[XLSX.utils.encode_cell({r:r,c:q-1})];lab[k]=b&&b.v!=null?String(b.v).trim().toUpperCase():''}}}
  cr=lab.CNSR||'';cg=lab.CNSG||'';cls=lab.CLASS||'';var dnx=(lab['DELIVERY NO.']||'').replace(/\s+/g,'').replace(/^L\//,'LOCAL/').replace(/^F\//,'FOREIGN/');
@@ -3344,13 +3363,13 @@ function imParse(wb,o){
  if(!inv)E.push('INVOICE NO. MISSING');
  if(!rrn)E.push('RR NO. MISSING');
  if(!rrd)E.push('RR DATE MISSING');
- if(typeof cwt!=='number')E.push('CWT MISSING');
- if(typeof awt!=='number')E.push('ACTUAL WEIGHT MISSING');
- if(typeof frt!=='number')E.push('FREIGHT MISSING');
+ if(typeof cwt!=='number')E.push('CWT MISSING ('+CA(cx.cwt)+')');
+ if(typeof awt!=='number')E.push('ACTUAL WEIGHT MISSING ('+CA(cx.awt)+')');
+ if(typeof frt!=='number')E.push('FREIGHT MISSING ('+CA(cx.frt)+')');
  if(!pd||!pt)E.push('PLACEMENT DATE/TIME MISSING');
  if(!rd||!rtm)E.push('RELEASE DATE/TIME MISSING');
- if(typeof fh!=='number')E.push('FREE HRS MISSING');
- if(typeof hrs!=='number'||!tot||!nig||!net)E.push('DEMURRAGE HOURS MISSING');
+ if(typeof fh!=='number')E.push('FREE HRS MISSING ('+CA(cx.fh)+')');
+ if(typeof hrs!=='number'||!tot||!nig||!net)E.push('DEMURRAGE HOURS MISSING ('+CA(cx.hrs)+','+CA(cx.nig)+','+CA(cx.net)+','+CA(cx.tot)+')');
  if(!cls)W.push('CLASS NOT FOUND');
  var pm=ms(pd,pt),rm=ms(rd,rtm);
  if(pm!==null&&rm!==null&&rm<pm)E.push('RELEASE BEFORE PLACEMENT');
