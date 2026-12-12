@@ -56,7 +56,7 @@ nav{display:flex;background:var(--surface);border-top:1px solid var(--line)}
 nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 2px 12px;border:0;background:none;color:var(--muted);font:600 11px inherit;font-family:inherit;cursor:pointer;border-top:3px solid transparent}
 nav button svg{width:24px;height:24px}
 nav button.on{color:var(--cyan);border-top-color:var(--cyan)}
-nav button{white-space:nowrap}@media(max-width:420px){nav button{font-size:10px}}
+nav button{white-space:nowrap}@media(max-width:420px){nav button{font-size:10px}}@media(max-width:380px){nav button{font-size:9px}}
 nav button:focus-visible,#themeBtn:focus-visible{outline:2px solid var(--cyan);outline-offset:-2px}
 header{order:1}main{order:2}nav{order:3}
 main{background:radial-gradient(circle at 15% 12%,rgba(0,190,230,.38),transparent 45%),radial-gradient(circle at 88% 88%,rgba(40,80,210,.38),transparent 50%)}
@@ -772,8 +772,8 @@ var icons={
  INWARD:'<path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16"/>',
  OUTWARD:'<path d="M12 15V3m0 0L7 8m5-5l5 5M4 19h16"/>',
  FIGURES:'<path d="M4 20V10m6 10V4m6 16v-7m4 7H2"/>',
- 'EDIT DATA':'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/>',
- ADMIN:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>'
+ ADMIN:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',
+ 'SUPER ADMIN':'<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/>'
 };
 var nav=document.getElementById("nav"),title=document.getElementById("title");
 var SF=[{t:'HOME',s:''}],C=0,HOK=false,NP=false;
@@ -791,13 +791,13 @@ function updateBack(){
 }
 function hpush(s){SF=SF.slice(0,C+1);SF.push(s);C++;try{if(HOK)history.pushState({i:C},'')}catch(e){}updateBack()}
 function render(s){
- if(s.t==='ADMIN'&&!isAdm()){s={t:'HOME',s:''};SF[C]=s}
+ if(s.t==='SUPER ADMIN'&&!isAdm()){s={t:'HOME',s:''};SF[C]=s}
  NP=true;
  logOpen(s);
  var ks=Object.keys(icons);
  nav.querySelectorAll('button').forEach(function(b,i){b.classList.toggle('on',ks[i]===s.t)});
  title.textContent=s.t;show(s.t);
- if(s.t==='EDIT DATA'||(s.t==='ADMIN'&&s.s==='ed'&&isAdm()))showEditData();else if(s.s==='upload')showUpload();else if(s.s==='fh')showFreeHours();else if(s.s==='sp')showStationProfile();else if(s.s==='cc')showCommodityClass();else if(s.s==='tally')showTally();else if(s.s==='plc')showPlacement();else if(s.s==='wtr')showWtr();else if(s.s==='db')showDelivery();else if(s.t==='INWARD'&&/^m[0-5]$/.test(s.s))showMemo(+s.s.slice(1));else if(s.s==='al'&&isAdm())showActLog();else if(s.s==='ud'&&isAdm())showUserList();else if(s.s==='dr'&&isAdm())showDemRate();else if(s.s==='sc'&&isAdm())showShuntRate();else if(s.s==='en'&&isAdm())showEntries();else if(s.s==='uf'&&isAdm())showUploadFigures();else if(s.s==='ax'&&isAdm())showAppAccess();else if(s.t==='FIGURES'&&s.s==='ap')showApPeriodical();else if(s.t==='FIGURES'&&s.s==='if')showInwardFig();else if(s.t==='FIGURES'&&s.s==='ic')showInwardFig('c');else if(s.t==='FIGURES'&&s.s==='as')showAdvStmt();
+ if(s.t==='EDIT DATA'||(s.s==='ed'&&(s.t==='ADMIN'||s.t==='SUPER ADMIN')))showEditData();else if(s.s==='upload')showUpload();else if(s.s==='fh')showFreeHours();else if(s.s==='sp')showStationProfile();else if(s.s==='cc')showCommodityClass();else if(s.s==='tally')showTally();else if(s.s==='plc')showPlacement();else if(s.s==='wtr')showWtr();else if(s.s==='db')showDelivery();else if(s.t==='INWARD'&&/^m[0-5]$/.test(s.s))showMemo(+s.s.slice(1));else if(s.s==='al'&&isAdm())showActLog();else if(s.s==='ud'&&isAdm())showUserList();else if(s.s==='dr'&&isAdm())showDemRate();else if(s.s==='sc'&&isAdm())showShuntRate();else if(s.s==='en'&&isAdm())showEntries();else if(s.s==='uf'&&isAdm())showUploadFigures();else if(s.s==='ax'&&isAdm())showAppAccess();else if(s.t==='FIGURES'&&s.s==='ap')showApPeriodical();else if(s.t==='FIGURES'&&s.s==='if')showInwardFig();else if(s.t==='FIGURES'&&s.s==='ic')showInwardFig('c');else if(s.t==='FIGURES'&&s.s==='as')showAdvStmt();
  else if(s.s==='result'){if(UW.manual)processManual();else if(UW.rows.length&&UW.station)processWgn(UW.station);else showUpload()}
  NP=false;updateBack();
 }
@@ -1313,7 +1313,7 @@ function bindTally(){
   if(cw&&!/^\d+(\.\d)?$/.test(cw)){msg('CHARGE WEIGHT: MAX 1 DECIMAL',true);return}
   var lf0=lfv(),dn=$('dno').value.trim().toUpperCase(),dne=dnErr(dn,lf0);
   if(dne){msg(dne,true);return}
-  if(!$('cls').value){msg(CCN?'COMMODITY CLASS NOT DEFINED - SET IT IN ADMIN > COMMODITY CLASS':'COMMODITY CLASS NOT LOADED - TRY AGAIN',true);return}
+  if(!$('cls').value){msg(CCN?'COMMODITY CLASS NOT DEFINED - SET IT IN SUPER ADMIN > COMMODITY CLASS':'COMMODITY CLASS NOT LOADED - TRY AGAIN',true);return}
   var st=$('sts').value,dv=function(v){return v===''?'--':String(v)};
   var lf=lfv(),rid=$('rkSel').value,total=(+fr||0)+(+gs||0),p=function(n){return String(n).padStart(2,'0')},nw=new Date();
   var entry={RR_NUMBER:rn,RR_DATE:dt,CHARGE_WEIGHT:cw===''?'':+cw,FREIGHT:fr===''?'':+fr,GST:gs===''?'':+gs,TOTAL:total,LOCAL_FOREIGN:lf,DELIVERY_NO:dn,CLASS:$('cls').value,STATUS:st,TALLY_AT:p(nw.getDate())+'/'+p(nw.getMonth()+1)+'/'+nw.getFullYear()+' '+p(nw.getHours())+':'+p(nw.getMinutes())+':'+p(nw.getSeconds())};
@@ -1576,7 +1576,7 @@ function showPlacement(){
   plLines(st).then(function(r){
    if(!live())return;
    var warn='';
-   if(!r.found)warn='STATION PROFILE NOT FOUND FOR '+st+' - ADD IT IN ADMIN > STATION PROFILE';
+   if(!r.found)warn='STATION PROFILE NOT FOUND FOR '+st+' - ADD IT IN SUPER ADMIN > STATION PROFILE';
    else if(!r.lines.length)warn='NO INWARD LINES DEFINED FOR '+st+' IN STATION PROFILE';
    plTable(box,d,r.lines,warn,id);
   }).catch(function(e){if(live())plTable(box,d,[],'INWARD LINES NOT LOADED - '+spErr(e),id)});
@@ -3510,9 +3510,14 @@ function show(k){
  var card=document.querySelector(".card"),gl=document.getElementById("glist");
  gl.classList.remove("wide","pl");document.querySelector("main").classList.remove("top");
  if(k==="ADMIN"){
+  gl.innerHTML='<h3>ADMIN</h3><button class="gbtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg><span>EDIT DATA</span></button>';
+  gl.querySelector(".gbtn").onclick=function(){go({t:'ADMIN',s:'ed'})};
+  gl.hidden=false;card.hidden=true;return;
+ }
+ if(k==="SUPER ADMIN"){
   var ai=[['FREE HOURS','<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>','fh'],['STATION PROFILE','<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>','sp'],['COMMODITY CLASS','<path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 12l9 4 9-4"/><path d="M3 17l9 4 9-4"/>','cc'],['ACTIVITY LOG','<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h6M9 16h6"/>','al'],['USER DETAILS','<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5c2 .7 3.5 2.6 3.5 5.5"/>','ud'],['DEMURRAGE RATE','<path d="M6 3h12M6 8h12M9 8c5 0 5 7 0 7H6l8 6"/>','dr'],['SHUNTING CHARGE','<path d="M4 8h14m0 0l-4-4m4 4l-4 4M20 16H6m0 0l4-4m-4 4l4 4"/>','sc'],['EDIT / DELETE ENTRIES','<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/>','en'],['EDIT DATA','<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/>','ed'],['UPLOAD FIGURES','<path d="M12 16V4m0 0l-4 4m4-4l4 4M4 20h16"/>','uf'],['SPLASH / LOGIN','<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>','ax']];
-  gl.innerHTML='<h3>ADMIN</h3>'+ai.map(function(i){return '<button class="gbtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+i[1]+'</svg><span>'+i[0]+'</span></button>'}).join("");
-  gl.querySelectorAll(".gbtn").forEach(function(g,k){g.onclick=function(){go({t:'ADMIN',s:ai[k][2]})}});
+  gl.innerHTML='<h3>SUPER ADMIN</h3>'+ai.map(function(i){return '<button class="gbtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+i[1]+'</svg><span>'+i[0]+'</span></button>'}).join("");
+  gl.querySelectorAll(".gbtn").forEach(function(g,k){g.onclick=function(){go({t:'SUPER ADMIN',s:ai[k][2]})}});
   gl.hidden=false;card.hidden=true;return;
  }
  if(k==="FIGURES"){
@@ -3655,7 +3660,7 @@ function showAuth(){
  setTimeout(function(){$a('aid').focus()},60);
 }
 function doLogout(){
- logAct('LOGOUT','');AU.sess='';
+ AU.sess='';
  try{sessionStorage.removeItem('authUser')}catch(e){}
  USER=null;UW={rows:[]};if($a('uid'))$a('uid').innerHTML='';
  SF=[{t:'HOME',s:''}];C=0;render(SF[0]);showAuth();
@@ -3780,9 +3785,10 @@ function logAct(ev,detail){
  try{_fetch(AUTH_API,{method:'POST',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'logActivity',sess:AU.sess,ip:AU.ip,event:ev,detail:String(detail||'').slice(0,300)})}).catch(function(){})}catch(e){}
 }
 function logOpen(s){
+ return; // menu/page open is NOT logged (only edit/delete entries are)
  if(!AU.sess||!s)return;
  var d=s.t+(s.s?' > '+(SUBN[s.s]||s.s.toUpperCase()):'');
- logAct(s.t==='ADMIN'&&!s.s?'ADMIN MENU OPENED':s.t==='ADMIN'?'ADMIN PAGE OPENED':'PAGE OPENED',d);
+ logAct(s.t==='SUPER ADMIN'&&!s.s?'ADMIN MENU OPENED':s.t==='SUPER ADMIN'?'ADMIN PAGE OPENED':'PAGE OPENED',d);
 }
 function actDetail(u,b){
  var p=[];
@@ -3804,8 +3810,9 @@ window.fetch=function(u,o){
  try{
   if(o&&o.method==='POST'&&typeof o.body==='string'){
    var b=JSON.parse(o.body),a=b&&b.action;
-   if(a&&!NOLOG[a]){
-    var nm=u===FH_API?'FREE HOURS '+a.toUpperCase():u===COMMODITY_API?'COMMODITY CLASS '+a.toUpperCase():a.replace(/([A-Z])/g,' $1').toUpperCase();
+   var EDL={adminSave:'EDIT ENTRY',adminDelete:'DELETE ENTRY',updateStation:'STATION PROFILE EDIT'};
+   if(a&&!NOLOG[a]&&(EDL[a]||(a==='delete'&&u===COMMODITY_API))){
+    var nm=EDL[a]||'COMMODITY CLASS DELETE';
     pr.then(function(r){return r.clone().json()}).then(function(j){if(j&&j.ok)logAct(nm,actDetail(u,b))}).catch(function(){});
    }
   }
@@ -3849,6 +3856,7 @@ function showActLog(){
  var draw=function(){
   var q=$('alq').value.trim().toUpperCase(),n=0,h='';
   data.forEach(function(r){
+   if(!/^(EDIT ENTRY|DELETE ENTRY|STATION PROFILE EDIT|COMMODITY CLASS DELETE|ADMIN SAVE|ADMIN DELETE|UPDATE STATION)$/.test(String(r[4]||'').trim()))return;
    if(q&&r.join(' ').toUpperCase().indexOf(q)<0)return;
    n++;
    var cls=/ADMIN/.test(r[4])?'adm':/FAILED|BLOCKED|DENIED/.test(r[4])?'bad':'';
@@ -3859,7 +3867,7 @@ function showActLog(){
  };
  var load=function(){
   var m=$('alm');m.className='umsg';m.textContent='LOADING...';$('alr').disabled=true;
-  aPost({action:'getLog',sess:AU.sess,limit:500}).then(function(j){data=j.rows||[];m.textContent='';draw()})
+  aPost({action:'getLog',sess:AU.sess,limit:5000}).then(function(j){data=j.rows||[];m.textContent='';draw()})
   .catch(function(e){m.className='umsg err';m.textContent=aErr(e)}).then(function(){var b=$('alr');if(b)b.disabled=false});
  };
  $('alr').onclick=load;$('alq').oninput=draw;load();
