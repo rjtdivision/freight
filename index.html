@@ -720,6 +720,29 @@ em.prov{display:block;font-style:normal;font-size:9px;font-weight:800;letter-spa
 #sdl div.sel{color:var(--ct,#0b7285)}
 #sdl div.on{background:var(--ct,#0b7285);color:#fff}
 #sdl div.none{color:var(--muted,#5b6b85);cursor:default;text-align:center}
+
+.cst{width:100%;border-collapse:collapse;font-size:11px;white-space:nowrap}.cst th{background:#0b2a66;color:#fff;padding:7px 6px;font-size:10px;letter-spacing:.06em;position:sticky;top:0}.cst td{padding:6px;border:1px solid var(--line);font-weight:700}.cst td.n{text-align:right}.cst tr.ed{cursor:pointer}.cst .pd{color:#b00020;font-weight:900}.cst .pk{color:#06622a;font-weight:900}.cst .pp{color:#8a4b00;font-weight:900}
+:root[data-theme="dark"] .cst .pd{color:#ff8a8a}:root[data-theme="dark"] .cst .pk{color:#6ee79a}:root[data-theme="dark"] .cst .pp{color:#ffc266}
+.cstw{overflow-x:auto;max-height:70vh;border:1px solid var(--line);border-radius:10px}
+
+.cst th{position:static;padding:4px;font-size:9px;line-height:1.15;white-space:normal;text-align:center;border:1px solid rgba(255,255,255,.3)}
+.cst td{padding:4px 5px;font-size:10.5px}
+
+.cst td,.cst th{text-align:center}.cst td:last-child{text-align:left}.cst td.n{text-align:center}
+
+.csc{display:none}
+.cc{border:1px solid var(--line);border-radius:12px;margin:8px 0;overflow:hidden;background:var(--surface)}
+.cc.ed{cursor:pointer}
+.cc .ch{display:flex;justify-content:space-between;gap:8px;background:#0b2a66;color:#fff;padding:7px 10px;font-size:12.5px;font-weight:900;letter-spacing:.04em}
+.cc .cg{display:grid;grid-template-columns:repeat(3,1fr)}
+.cc .cg div{padding:5px 8px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-width:0}
+.cc .cg div:nth-child(3n){border-right:0}
+.cc .cg b{display:block;font-size:8px;letter-spacing:.08em;color:var(--muted,#5b6b85)}
+.cc .cg span{display:block;font-size:12px;font-weight:800;overflow-wrap:anywhere}
+.cc .cs2{padding:6px 10px;font-size:12px;font-weight:900;letter-spacing:.03em}
+.cc .cs2.pd{color:#b00020}.cc .cs2.pk{color:#06622a}.cc .cs2.pp{color:#8a4b00}
+:root[data-theme="dark"] .cc .cs2.pd{color:#ff8a8a}:root[data-theme="dark"] .cc .cs2.pk{color:#6ee79a}:root[data-theme="dark"] .cc .cs2.pp{color:#ffc266}
+@media(max-width:700px){.cstt{display:none}.csc{display:block}.cstw{border:0;max-height:none;overflow:visible}}
 </style>
 </head>
 <body>
@@ -842,7 +865,7 @@ function render(s){
  var ks=Object.keys(icons);
  nav.querySelectorAll('button').forEach(function(b,i){b.classList.toggle('on',ks[i]===s.t)});
  title.textContent=s.t;show(s.t);
- if(s.t==='EDIT DATA'||(s.s==='ed'&&(s.t==='ADMIN'||s.t==='SUPER ADMIN')))showEditData();else if(s.s==='upload')showUpload();else if(s.s==='fh')showFreeHours();else if(s.s==='sp')showStationProfile();else if(s.s==='cc')showCommodityClass();else if(s.s==='tally')showTally();else if(s.s==='plc')showPlacement();else if(s.s==='wtr')showWtr();else if(s.s==='db')showDelivery();else if(s.t==='INWARD'&&/^m[0-5]$/.test(s.s))showMemo(+s.s.slice(1));else if(s.s==='al'&&isAdm())showActLog();else if(s.s==='ud'&&isAdm())showUserList();else if(s.s==='dr'&&isAdm())showDemRate();else if(s.s==='sc'&&isAdm())showShuntRate();else if(s.s==='en'&&isAdm())showEntries();else if(s.s==='uf'&&isAdm())showUploadFigures();else if(s.s==='ax'&&isAdm())showAppAccess();else if(s.s==='imp'&&isAdm())showImport();else if(s.t==='FIGURES'&&s.s==='ap')showApPeriodical();else if(s.t==='FIGURES'&&s.s==='if')showInwardFig();else if(s.t==='FIGURES'&&s.s==='ic')showInwardFig('c');else if(s.t==='FIGURES'&&s.s==='as')showAdvStmt();
+ if(s.t==='EDIT DATA'||(s.s==='ed'&&(s.t==='ADMIN'||s.t==='SUPER ADMIN')))showEditData();else if(s.s==='upload')showUpload();else if(s.s==='fh')showFreeHours();else if(s.s==='sp')showStationProfile();else if(s.s==='cc')showCommodityClass();else if(s.s==='tally')showTally();else if(s.s==='plc')showPlacement();else if(s.s==='wtr')showWtr();else if(s.s==='db')showDelivery();else if(s.t==='INWARD'&&/^m[0-5]$/.test(s.s))showMemo(+s.s.slice(1));else if(s.s==='al'&&isAdm())showActLog();else if(s.s==='ud'&&isAdm())showUserList();else if(s.s==='dr'&&isAdm())showDemRate();else if(s.s==='sc'&&isAdm())showShuntRate();else if(s.s==='en'&&isAdm())showEntries();else if(s.s==='uf'&&isAdm())showUploadFigures();else if(s.s==='ax'&&isAdm())showAppAccess();else if(s.s==='imp'&&isAdm())showImport();else if(s.t==='FIGURES'&&s.s==='ap')showApPeriodical();else if(s.t==='FIGURES'&&s.s==='if')showInwardFig();else if(s.t==='FIGURES'&&s.s==='ic')showInwardFig('c');else if(s.t==='FIGURES'&&s.s==='as')showAdvStmt();else if(s.t==='FIGURES'&&/^(ds|ws|ss)$/.test(s.s))showChgStmt(s.s);
  else if(s.s==='result'){if(UW.manual)processManual();else if(UW.rows.length&&UW.station)processWgn(UW.station);else showUpload()}
  NP=false;updateBack();
 }
@@ -3824,9 +3847,9 @@ function show(k){
   gl.hidden=false;card.hidden=true;return;
  }
  if(k==="FIGURES"){
-  var fi=[['AP - PERIODICAL','<path d="M4 20V10m6 10V4m6 16v-7m4 7H2"/>'],['AP - MONTHLY','<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4m8-4v4"/>'],['INWARD FIGURES','<path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v3h16v-3"/>']];
+  var fi=[['AP - PERIODICAL','<path d="M4 20V10m6 10V4m6 16v-7m4 7H2"/>'],['AP - MONTHLY','<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4m8-4v4"/>'],['INWARD FIGURES','<path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v3h16v-3"/>'],['DEMMURAGE STATEMENT','<path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6"/>'],['WHARFAGE STATEMENT','<path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6"/>'],['SHUNTING CHARGE STATEMENT','<path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6"/>']];
   gl.innerHTML='<h3>FIGURES</h3>'+fi.map(function(i){return '<button class="gbtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+i[1]+'</svg><span>'+i[0]+'</span></button>'}).join("");
-  gl.querySelectorAll(".gbtn").forEach(function(g,i){g.onclick=i===0?function(){go({t:'FIGURES',s:'ap'})}:i===2?function(){go({t:'FIGURES',s:'ic'})}:toast});
+  gl.querySelectorAll(".gbtn").forEach(function(g,i){g.onclick=i===0?function(){go({t:'FIGURES',s:'ap'})}:i===2?function(){go({t:'FIGURES',s:'ic'})}:i>2?function(){go({t:'FIGURES',s:['ds','ws','ss'][i-3]})}:toast});
   gl.hidden=false;card.hidden=true;return;
  }
  if(k==="OUTWARD"){
@@ -4083,7 +4106,7 @@ function cpOpen(){
 
 // ---- ACTIVITY LOG (client side) ----
 var _fetch=window.fetch.bind(window);
-var SUBN={ap:'AP - PERIODICAL',if:'INWARD FIGURES',ic:'INWARD FIGURES',as:'ADVANCE STATEMENT',fh:'FREE HOURS',sp:'STATION PROFILE',cc:'COMMODITY CLASS',al:'ACTIVITY LOG',ud:'USER DETAILS',dr:'DEMURRAGE RATE',sc:'SHUNTING CHARGE',db:'DELIVERY BOOK',m0:'WAGON NO. PRINT',m1:'PLACEMENT MEMO',m2:'DEMMURAGE BILL',m3:'RELEASE MEMO',m4:'SHUNTING CHARGE MEMO',en:'EDIT / DELETE ENTRIES',ed:'EDIT DATA',uf:'UPLOAD FIGURES',imp:'IMPORT OLD DATA',upload:'UPLOAD WGN NO.',tally:'INWARD TALLY',plc:'PLACEMENT PARTICULARS',wtr:'W.T.R.',result:'WGN RESULT'};
+var SUBN={ap:'AP - PERIODICAL',if:'INWARD FIGURES',ic:'INWARD FIGURES',as:'ADVANCE STATEMENT',ds:'DEMMURAGE STATEMENT',ws:'WHARFAGE STATEMENT',ss:'SHUNTING CHARGE STATEMENT',fh:'FREE HOURS',sp:'STATION PROFILE',cc:'COMMODITY CLASS',al:'ACTIVITY LOG',ud:'USER DETAILS',dr:'DEMURRAGE RATE',sc:'SHUNTING CHARGE',db:'DELIVERY BOOK',m0:'WAGON NO. PRINT',m1:'PLACEMENT MEMO',m2:'DEMMURAGE BILL',m3:'RELEASE MEMO',m4:'SHUNTING CHARGE MEMO',en:'EDIT / DELETE ENTRIES',ed:'EDIT DATA',uf:'UPLOAD FIGURES',imp:'IMPORT OLD DATA',upload:'UPLOAD WGN NO.',tally:'INWARD TALLY',plc:'PLACEMENT PARTICULARS',wtr:'W.T.R.',result:'WGN RESULT'};
 function logAct(ev,detail){
  if(!AU.sess)return;
  try{_fetch(AUTH_API,{method:'POST',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'logActivity',sess:AU.sess,ip:AU.ip,event:ev,detail:String(detail||'').slice(0,300)})}).catch(function(){})}catch(e){}
@@ -4496,6 +4519,76 @@ bindAuth();
  document.addEventListener('click',function(e){var l=e.target&&e.target.closest?e.target.closest('label[for]'):null;if(!l)return;var s=document.getElementById(l.getAttribute('for'));if(s&&s._sd&&e.target!==s._sd.inp){s._sd.inp.focus()}});
  scan();
 })();
+
+/* ===== CHARGE STATEMENTS (Demmurage / Wharfage / Shunting) ===== */
+function showChgStmt(k){
+ var C={ds:{t:'DEMMURAGE STATEMENT',ty:'DEM',hr:1,a:function(x){return x.da},h:function(x){return x.dh}},ws:{t:'WHARFAGE STATEMENT',ty:'WHF',hr:0,a:function(x){return x.wh}},ss:{t:'SHUNTING CHARGE STATEMENT',ty:'SHT',hr:1,a:function(x){return x.shc},h:function(x){return x.shh}}}[k];
+ var gl=document.getElementById('glist'),$=function(i){return document.getElementById(i)},nm=function(v){v=Number(v);return isNaN(v)?0:v},tok=++MMT,items=[],pay={},qa='',qb='';
+ var rdKey=function(v){v=String(v==null?'':v).trim();var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(v);if(m)return m[1]+m[2]+m[3];m=/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})/.exec(v);return m?m[3]+('0'+m[2]).slice(-2)+('0'+m[1]).slice(-2):''};
+ gl.classList.add('wide','pl');document.querySelector('main').classList.add('top');
+ gl.innerHTML='<h3>'+C.t+'</h3><div class=gpanel><div class=alb><button type=button class=gbtn id=csr style="min-height:44px;flex:1">REFRESH</button></div><div id=csf class=mflt></div><div id=csm class=umsg></div><div class=cstw id=cst></div></div>';
+ gl.hidden=false;document.querySelector('.card').hidden=true;
+ var M=function(t,e){var m=$('csm');if(m&&tok===MMT){m.textContent=t;m.className='umsg'+(e?' err':'')}};
+ var rows=function(){
+  var f=$('csS')?$('csS').value:'',fr=$('csF')?$('csF').value:'',to=$('csT')?$('csT').value:'',td=new Date();td=new Date(td.getFullYear(),td.getMonth(),td.getDate());
+  return items.filter(function(x){return !x.bk&&nm(C.a(x))>0}).map(function(x){
+   var p=pay[x.id]||{},pa=nm(p.amt),has=pa>0||!!p.date,k=rdKey(x.rd)||rdKey(x.pd),d='';
+   if(k){d=Math.max(0,Math.round((td-new Date(+k.slice(0,4),+k.slice(4,6)-1,+k.slice(6,8)))/864e5))}
+   var pk=rdKey(p.date),w='';if(has&&k&&pk){var nd=Math.max(0,Math.round((new Date(+pk.slice(0,4),+pk.slice(4,6)-1,+pk.slice(6,8))-new Date(+k.slice(0,4),+k.slice(4,6)-1,+k.slice(6,8)))/864e5));w=nd===0?' ON SAME DAY':' WITHIN '+nd+(nd===1?' DAY':' DAYS')}
+   var st=has?(pa>0&&pa<nm(C.a(x))?'PART PAID':'PAID')+w:'PENDING SINCE '+(d===''?'--':d)+(d===1?' DAY':' DAYS');
+   return {x:x,p:p,pa:pa,st:st,k:k,pend:!has}
+  }).filter(function(r){return (!f||(f==='PENDING')===r.pend)&&(!fr||String(r.x.from||'').trim().toUpperCase()===fr)&&(!to||String(r.x.to||'').trim().toUpperCase()===to)&&(!qa&&!qb||(!!r.k&&(!qa||r.k>=qa)&&(!qb||r.k<=qb)))}).sort(function(a,b){return a.k<b.k?1:a.k>b.k?-1:0});
+ };
+ var draw=function(){
+  var r=rows(),tot=0,pt=0,h='<table class=cst><tr><th rowspan=2>SN</th><th rowspan=2>FROM</th><th rowspan=2>TO</th><th rowspan=2>RR NO.</th><th rowspan=2>RELEASE DATE</th><th rowspan=2>INV NO.</th>'+(C.hr?'<th colspan=2>'+(k==='ss'?'SHUNTING CHARGE':'DEMMURAGE')+'</th>':'<th rowspan=2>WHARFAGE AMT.</th>')+'<th colspan=3>PAYMENT</th><th rowspan=2>STATUS</th></tr><tr>'+(C.hr?'<th>HRS.</th><th>AMT.</th>':'')+'<th>AMT.</th><th>GST</th><th>DATE</th></tr>';
+  var cc='',cn=k==='ss'?'SHUNTING':k==='ws'?'WHARFAGE':'DEMMURAGE',fl=function(l,v){return '<div><b>'+l+'</b><span>'+v+'</span></div>'};
+  r.forEach(function(o,i){var x=o.x;tot+=nm(C.a(x));pt+=o.pa;
+   var sc=o.pend?'pd':o.st.indexOf('PART')===0?'pp':'pk',rr=((x.rrs||[]).map(function(a){return esc(a[0]||'--')}).join(', ')||'--');
+   cc+='<div class="cc'+(isAdm()?' ed':'')+'" data-i="'+i+'"><div class=ch><span>'+(i+1)+'. '+esc(x.from||'--')+' &#10140; '+esc(x.to||'--')+'</span><span>'+dtTxt(x.rd||x.pd)+'</span></div><div class=cg>'+fl('RR NO.',rr)+fl('INV NO.',esc(x.inv||'--'))+(C.hr?fl(cn+' HRS.',nm(C.h(x))||'--'):'')+fl(cn+' AMT.',fmtRs(nm(C.a(x))))+fl('PAYMENT AMT.',o.pa?fmtRs(o.pa):'--')+fl('GST',nm(o.p.gst)?fmtRs(nm(o.p.gst)):'--')+fl('PAYMENT DATE',o.p.date?esc(o.p.date):'--')+'</div><div class="cs2 '+sc+'">'+o.st+'</div></div>';
+   h+='<tr'+(isAdm()?' class=ed':'')+' data-i="'+i+'"><td>'+(i+1)+'</td><td>'+esc(x.from||'--')+'</td><td>'+esc(x.to||'--')+'</td><td>'+((x.rrs||[]).map(function(a){return esc(a[0]||'--')}).join(', ')||'--')+'</td><td>'+dtTxt(x.rd||x.pd)+'</td><td>'+esc(x.inv||'--')+'</td>'+(C.hr?'<td>'+(nm(C.h(x))||'--')+'</td>':'')+'<td class=n>'+fmtRs(nm(C.a(x)))+'</td><td class=n>'+(o.pa?fmtRs(o.pa):'--')+'</td><td class=n>'+(nm(o.p.gst)?fmtRs(nm(o.p.gst)):'--')+'</td><td>'+(o.p.date?esc(o.p.date):'--')+'</td><td class='+(o.pend?'pd':o.st.indexOf('PART')===0?'pp':'pk')+'>'+o.st+'</td></tr>'});
+  if(!r.length)h+='<tr><td colspan=12>NO ENTRIES</td></tr>';
+  $('cst').innerHTML='<div class=cstt>'+h+'</table></div><div class=csc>'+(cc||'<div class=umsg>NO ENTRIES</div>')+'</div>';
+  M(r.length?r.length+' ENTRIES | TOTAL Rs. '+fmtRs(tot)+' | PAID Rs. '+fmtRs(pt)+(isAdm()?' | TAP A ROW TO ENTER PAYMENT':''):'');
+  if(isAdm())Array.prototype.forEach.call($('cst').querySelectorAll('tr.ed,.cc.ed'),function(tr){tr.onclick=function(){ask(r[+tr.getAttribute('data-i')])}});
+ };
+ var flt=function(){
+  var u=function(q){var a={};items.forEach(function(x){var v=String(x[q]||'').trim().toUpperCase();if(v)a[v]=1});return Object.keys(a).sort()},
+  o=function(l,id,arr){return '<label><b>'+l+'</b><select class=gin id='+id+'><option value="">ALL</option>'+arr.map(function(v){return '<option value="'+esc(v)+'">'+esc(v)+'</option>'}).join('')+'</select></label>'};
+  $('csf').innerHTML=quickBar()+o('STATUS','csS',['PENDING','PAID'])+o('FROM STATION','csF',u('from'))+o('TO STATION','csT',u('to'));
+  $('csf').onchange=draw;qa=qb='';
+  quickBind($('csf'),function(a,b){qa=a?a.replace(/-/g,''):'';qb=b?b.replace(/-/g,''):'';draw()});
+ };
+ var ask=function(r){
+  var o=$('tcf');if(!o){o=document.createElement('div');o.id='tcf';document.body.appendChild(o)}
+  var x=r.x;o.innerHTML='<div class=dc role=dialog aria-modal=true><h3>'+esc(C.t.replace(' STATEMENT',''))+' PAYMENT</h3><div class=smg><b>'+esc(x.from||'--')+' &#10140; '+esc(x.to||'--')+' | AMOUNT Rs. '+fmtRs(nm(C.a(x)))+'</b><b>PAYMENT AMOUNT (Rs.)</b><input id=cpA class=gin type=text inputmode=decimal maxlength=11 autocomplete=off placeholder="0" value="'+(r.pa||nm(C.a(x)))+'"><b>GST AMOUNT (Rs.) - OPTIONAL</b><input id=cpG class=gin type=text inputmode=decimal maxlength=11 autocomplete=off placeholder="0" value="'+(nm(r.p.gst)||'')+'"><b>PAYMENT DATE</b><input id=cpD class=gin type=text inputmode=numeric maxlength=10 autocomplete=off placeholder="DD/MM/YYYY" value="'+esc(r.p.date||'')+'"></div><div id=cpM class=umsg></div><div class=urow><button type=button class=gbtn id=cpX>CANCEL</button><button type=button class="gbtn pri" id=cpOk>SAVE</button></div></div>';
+  o.hidden=false;var close=function(){o.hidden=true};
+  $('cpD').oninput=function(e){var v=e.target.value.replace(/[^0-9]/g,'').slice(0,8);e.target.value=v.slice(0,2)+(v.length>2?'/'+v.slice(2,4):'')+(v.length>4?'/'+v.slice(4):'')};
+  $('cpX').onclick=close;
+  $('cpOk').onclick=function(){
+   var a=$('cpA').value.trim(),g=$('cpG').value.trim(),d=$('cpD').value.trim(),m=$('cpM');
+   if((a&&!/^\d{1,9}(\.\d{1,2})?$/.test(a))||(d&&!/^(0[1-9]|[12]\d|3[01])\/(0[1-9]|1[0-2])\/\d{4}$/.test(d))||(a&&g&&!/^\d{1,9}(\.\d{1,2})?$/.test(g))||(!!a!==!!d)){m.textContent='ENTER BOTH AMOUNT (NUMBERS ONLY) AND DATE (DD/MM/YYYY), OR LEAVE BOTH EMPTY';m.className='umsg err';return}
+   m.textContent='SAVING...';m.className='umsg';this.disabled=true;var b=this;
+   fetch(RAKE_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'savePayment',rakeId:x.id,type:C.ty,amount:a,gst:a?g:'',date:d,email:USER&&USER.email})}).then(function(r){return r.json()}).then(function(j){
+    if(!j||!j.ok)throw new Error('SRV:'+((j&&j.error)||'PAYMENT SAVE NOT AVAILABLE - UPDATE APPS SCRIPT'));
+    if(a)pay[x.id]={amt:a,date:d,gst:g};else delete pay[x.id];close();draw();
+   }).catch(function(e){b.disabled=false;m.textContent=spErr(e);m.className='umsg err'});
+  };
+ };
+ var load=function(){
+  if(!/^https:\/\//.test(RAKE_API)){M('INWARD_NO SHEET NOT CONNECTED',true);return}
+  var st=isAdm()?'':String(USER&&USER.station||'').trim().toUpperCase();M('LOADING...');$('csr').disabled=true;
+  fetch(recentUrl(st)+'&t='+Date.now()).then(function(r){return r.json()}).then(function(j){
+   if(tok!==MMT||!$('cst'))return;
+   if(!j||!j.ok||!Array.isArray(j.items))throw new Error('SRV:'+((j&&j.error)||'failed'));
+   if(j.items.length&&j.items[0].dpg===undefined)throw new Error('SRV:SCRIPT IS OUTDATED - DEPLOY THE NEW VERSION IN APPS SCRIPT');
+   items=j.items;pay={};var pf={DEM:['dpa','dpd','dpg'],WHF:['wpa','wpd','wpg'],SHT:['spa','spd','spg']}[C.ty];
+   items.forEach(function(x){if(x[pf[0]]||x[pf[1]])pay[x.id]={amt:x[pf[0]],date:x[pf[1]],gst:x[pf[2]]}});
+   flt();draw();
+  }).catch(function(e){M(spErr(e),true)}).then(function(){var b=$('csr');if(b)b.disabled=false});
+ };
+ $('csr').onclick=function(){fcClear(true);load()};
+ load();
+}
 </script>
 </body>
 </html>
