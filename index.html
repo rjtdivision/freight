@@ -688,6 +688,38 @@ html body.arp>#arprint{display:block!important;visibility:visible!important}
 #arprint img:last-child{break-after:auto}
 #arprint img.p{page:arPort;width:210mm;height:296mm}#arprint img.l{page:arLand;width:297mm;height:209mm}
 }
+#ldw{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:99999;width:min(92vw,440px);background:#fff;border:2px solid #0b2a5b;border-radius:14px;box-shadow:0 10px 30px rgba(11,42,91,.28);padding:12px 16px;font-weight:800;color:#0b2a5b;letter-spacing:.08em;font-size:13px;text-align:center;display:none;pointer-events:none}
+#ldw.on{display:block}
+#ldw .lb{height:12px;border-radius:8px;background:#dbe7f5;overflow:hidden;margin-top:9px}
+#ldw .lb i{display:block;height:100%;width:0;background:linear-gradient(90deg,#00b4e6,#0b6fd6);border-radius:8px;transition:width .2s}
+#ldw .lp{margin-top:6px;font-size:15px;letter-spacing:.05em}
+.ldx{display:none!important}
+.qdr{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:100%}
+.qdr button{min-height:38px;padding:4px 6px;border:1.5px solid var(--line);border-radius:10px;background:transparent;color:var(--text);font-family:inherit;font-size:11px;font-weight:800;line-height:1.25;letter-spacing:.06em;cursor:pointer;touch-action:manipulation}
+.qdr button[aria-pressed=true]{background:var(--ct);border-color:var(--ct);color:var(--surface)}
+.qdr button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+@media(max-width:480px){.qdr{grid-template-columns:1fr 1fr}}
+em.prov{display:block;font-style:normal;font-size:9px;font-weight:800;letter-spacing:.08em;color:var(--muted)}
+
+/* ---- darker, clearly visible charge colours ---- */
+.cd{--k:#8f2a00;--kb:rgba(217,72,15,.20)}.cw{--k:#054552;--kb:rgba(11,114,133,.20)}.cs{--k:#3b1d8f;--kb:rgba(112,72,232,.18)}
+:root[data-theme="dark"] .cd{--k:#ffb27f;--kb:rgba(255,154,92,.22)}:root[data-theme="dark"] .cw{--k:#7ceaff;--kb:rgba(77,217,236,.20)}:root[data-theme="dark"] .cs{--k:#d2c0ff;--kb:rgba(183,156,255,.22)}
+.mg>div.cx{border-left-width:4px}
+.mg>div.cx b{font-size:8px;font-weight:900;letter-spacing:.1em}
+.mg>div.cx span{font-size:12px;font-weight:900}
+.mg>div.cx.z{opacity:1}
+/* ---- smart (type-to-search) dropdown ---- */
+.sdh{display:none!important}
+.sdw{position:relative;display:block;width:100%;min-width:0}
+.sdw input.gin{padding-right:28px;text-overflow:ellipsis;cursor:text;text-transform:uppercase}
+.sdw input.gin::placeholder{text-transform:uppercase;opacity:.7}
+.sdw .sda{position:absolute;right:10px;top:50%;width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:6px solid var(--muted,#5b6b85);transform:translateY(-50%);pointer-events:none}
+#sdl{position:fixed;z-index:99999;display:none;overflow-y:auto;overscroll-behavior:contain;background:var(--surface);border:1.5px solid var(--ct,#0b7285);border-radius:10px;box-shadow:0 10px 30px rgba(4,20,47,.35)}
+#sdl div{padding:10px 12px;font-size:14px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--text);cursor:pointer;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+#sdl div:last-child{border-bottom:0}
+#sdl div.sel{color:var(--ct,#0b7285)}
+#sdl div.on{background:var(--ct,#0b7285);color:#fff}
+#sdl div.none{color:var(--muted,#5b6b85);cursor:default;text-align:center}
 </style>
 </head>
 <body>
@@ -1063,7 +1095,7 @@ function renderCSV(f,txt){
 function showUpload(){
  var gl=document.getElementById('glist');
  gl.classList.add('wide');document.querySelector('main').classList.add('top');
- gl.innerHTML='<h3>UPLOAD WGN NO.</h3><div class="upc"><div class="gpanel"><div class="uins"><div class="uih">&#9888; INSTRUCTION / निर्देश</div><p>Upload here the <b>Vehicle Guidance</b> file of the rake, downloaded from <b>Loads on Run</b> in the <b>FOIS Web Portal</b>.</p><p class="hi">FOIS Web Portal के <b>Loads on Run</b> में से रेक की जो <b>Vehicle Guidance</b> फ़ाइल आपने डाउनलोड की है, उसे यहाँ अपलोड करें।</p></div><label class="drop" for="csvIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0l-4 4m4-4l4 4M4 20h16"/></svg><span id="fname">CHOOSE .CSV FILE</span></label><input type="file" id="csvIn" class="vh" accept=".csv,text/csv"><div id=stwrap></div><div id="umsg" class="umsg"></div><div class="urow" id=urow hidden><button type="button" class="gbtn" id="ubk">BACK</button><button type="button" class="gbtn pri" id="usb">SUBMIT</button></div></div><div class="orsep"><span>OR / या &nbsp;-&nbsp; PASTE WAGON LIST / वैगन लिस्ट पेस्ट करें</span></div><div class="gpanel"><div class="uins alt"><p style="margin-top:0">Copy <b>RLY, TYPE and WAGON NO.</b> (3 columns) from Excel and paste in the box below, one wagon per line. Other details will be entered manually.</p><p class="hi">Excel से <b>RLY, TYPE और WAGON NO.</b> (3 कॉलम) कॉपी करके नीचे बॉक्स में पेस्ट करें, एक लाइन में एक वैगन। बाकी विवरण आप मैन्युअल रूप से भरेंगे।</p></div><textarea id="pasteBox" class="pbox" spellcheck="false" autocapitalize="characters" placeholder="SC&#9;BCNAM1&#9;30099764385&#10;NF&#9;BCNAM1&#9;30059962257&#10;NE&#9;BCNAHSM1&#9;31042419307"></textarea><div id="xmsg" class="umsg"></div><div class="urow"><span id="pcnt" class="pcnt">WAGONS : 0</span><button type="button" class="gbtn" id="pclr">CLEAR</button><button type="button" class="gbtn pri" id="psub">SUBMIT</button></div></div><div id="ures"></div></div>';
+ gl.innerHTML='<h3>UPLOAD WGN NO.</h3><div class="upc"><div class="gpanel"><div class="uins"><div class="uih">&#9888; INSTRUCTION</div><p>Upload here the <b>Vehicle Guidance</b> file of the rake, downloaded from <b>Loads on Run</b> in the <b>FOIS Web Portal</b>.</p></div><label class="drop" for="csvIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0l-4 4m4-4l4 4M4 20h16"/></svg><span id="fname">CHOOSE .CSV FILE</span></label><input type="file" id="csvIn" class="vh" accept=".csv,text/csv"><div id=stwrap></div><div id="umsg" class="umsg"></div><div class="urow" id=urow hidden><button type="button" class="gbtn" id="ubk">BACK</button><button type="button" class="gbtn pri" id="usb">SUBMIT</button></div></div><div class="orsep"><span>OR &nbsp;-&nbsp; PASTE WAGON LIST</span></div><div class="gpanel"><div class="uins alt"><p style="margin-top:0">Copy <b>RLY, TYPE and WAGON NO.</b> (3 columns) from Excel and paste in the box below, one wagon per line. Other details will be entered manually.</p></div><textarea id="pasteBox" class="pbox" spellcheck="false" autocapitalize="characters" placeholder="SC&#9;BCNAM1&#9;30099764385&#10;NF&#9;BCNAM1&#9;30059962257&#10;NE&#9;BCNAHSM1&#9;31042419307"></textarea><div id="xmsg" class="umsg"></div><div class="urow"><span id="pcnt" class="pcnt">WAGONS : 0</span><button type="button" class="gbtn" id="pclr">CLEAR</button><button type="button" class="gbtn pri" id="psub">SUBMIT</button></div></div><div id="ures"></div></div>';
  var inp=document.getElementById('csvIn');
  var pb=document.getElementById('pasteBox'),pc=document.getElementById('pcnt'),px=document.getElementById('xmsg');
  var resetCsv=function(){inp.value='';document.getElementById('fname').textContent='CHOOSE .CSV FILE';document.getElementById('stwrap').innerHTML='';UW.rows=[];UW.manual=null;document.getElementById('urow').hidden=true;umsg('');document.getElementById('ures').innerHTML=''};
@@ -1202,12 +1234,14 @@ function vDate(s){
  var n=new Date();n.setHours(0,0,0,0);if(t>n)return 'FUTURE DATE NOT ALLOWED';return '';
 }
 // admin sees every rake; a station user sees only rakes whose STATION TO is their own station
-function rakeList(status){
+function recentUrl(st){return RAKE_API+'?action=recent&limit=500&det=1&station='+encodeURIComponent(String(st||'').trim().toUpperCase())}
+function rakeList(status){return rakeList0(status).then(function(j){if(j&&Array.isArray(j.ids))j.ids=relSortIds(j.ids);return j})}
+function rakeList0(status){
  var get=function(q){return fetch(RAKE_API+q+'&t='+Date.now()).then(function(r){return r.json()})};
  if(isAdm())return get('?action=list&status='+status);
  var st=String(USER&&USER.station||'').trim().toUpperCase();
  if(!st)return Promise.resolve({ok:true,filtered:true,ids:[]});
- return get('?action=recent&limit=500&station='+encodeURIComponent(st)).then(function(j){
+ return fetch(recentUrl(st)+'&t='+Date.now()).then(function(r){return r.json()}).then(function(j){
   if(!j||!j.ok||!Array.isArray(j.items))return {ok:false,error:(j&&j.error)||'failed'};
   var want=status.split(',');
   var ids=j.items.filter(function(x){return String(x.to||'').trim().toUpperCase()===st&&want.indexOf(String(x.status||'').trim().toUpperCase())>-1}).map(function(x){return x.id});
@@ -2042,29 +2076,29 @@ function showInwardFig(mode){
  };
  var drawMonth=function(i,cm){
   var T=$('ifT');if(!T||tok!==INFN)return;SEL=i;CSEL=cm||null;
-  var a=byMonth(cm)[i].slice().sort(function(x,y){return x.key<y.key?1:x.key>y.key?-1:0});
+  var a=relSortItems(byMonth(cm)[i].slice().sort(function(x,y){return x.key<y.key?1:x.key>y.key?-1:0}));
   var h='<button type=button class=infb id=ifb>&#8592; '+(cm?(cm===ALLC?'TOTAL':esc(cm))+' MONTHS':'ALL MONTHS')+'</button>'+head('RAKE / DATE',mKey(i).t+' | '+who()+(cm?' | '+(cm===ALLC?'ALL CLASSES':cm):''));
-  a.forEach(function(x){h+='<tr><td class=l><b>'+esc(x.from)+' &#10140; '+esc(x.to)+'</b><small>PL '+esc(x.pd)+(x.rl?' | REL '+esc(x.rl):' | NOT RELEASED')+(x.inv?' | INV '+esc(x.inv):'')+' | '+esc(x.cm)+'</small></td>'+cells(x,1)+'</tr>'});
+  a.forEach(function(x){h+='<tr><td class=l><b>'+esc(x.from)+' &#10140; '+esc(x.to)+'</b><small>PL '+esc(x.pd)+' | REL '+esc(x.rl||x.pd)+(x.rl?'':' (NOT RELEASED)')+(x.inv?' | INV '+esc(x.inv):'')+' | '+esc(x.cm)+'</small></td>'+cells(x,1)+'</tr>'});
   h+='</tbody><tfoot><tr><td class=l>TOTAL</td>'+cells(sum(a),a.length)+'</tr></tfoot></table>';
   T.innerHTML=h;$('ifb').onclick=function(){drawYear(cm)};
  };
  var redraw=function(){if(CMW&&!CLSD)return;if(SEL>=0)drawMonth(SEL,CSEL);else drawYear(CSEL)};
- var saveC=function(){try{localStorage.setItem(CK,JSON.stringify(MAP))}catch(e){}};
+ var saveC=function(){for(var k in MAP)if(MAP[k]&&MAP[k].rk)relPut(k,MAP[k].rk);try{localStorage.setItem(CK,JSON.stringify(MAP))}catch(e){}};
  var mk=function(it,r){
   var d=r.d,pl=wtrFirstPlacement(d),p=ymd(pl.date);if(!p)return null;
   var a=wnpAgg(d),bk=r.bk,z=function(n){return ('0'+n).slice(-2)};
   var q=ymd(d.RELEASE_DATE),qq=q||p;   // month = RELEASE month (not released yet -> placement month)
-  return {st:String(it.status||d.STATUS||'').trim().toUpperCase(),cm:cmN(d.COMMODITY_CODE),yy:qq[0],mo:qq[1]-1,key:p[0]+z(p[1])+z(p[2])+String(pl.time||'').replace(/\D/g,'').padStart(4,'0'),pd:z(p[2])+'/'+z(p[1])+'/'+p[0],rl:q?z(q[2])+'/'+z(q[1])+'/'+q[0]:'',
+  return {st:String(it.status||d.STATUS||'').trim().toUpperCase(),cm:cmN(d.COMMODITY_CODE),yy:qq[0],mo:qq[1]-1,key:p[0]+z(p[1])+z(p[2])+String(pl.time||'').replace(/\D/g,'').padStart(4,'0'),pd:z(p[2])+'/'+z(p[1])+'/'+p[0],rl:q?z(q[2])+'/'+z(q[1])+'/'+q[0]:'',rk:q?relKeyOf(d.RELEASE_DATE,d.RELEASE_TIME):'',
    from:String(d.STATION_FROM||'').trim().toUpperCase(),to:String(d.STATION_TO||'').trim().toUpperCase(),inv:String(d.INVOICE_NO||'').trim(),
    w:parseInt(d.NO_OF_WAGONS,10)||0,wt:num(a.cwt),fr:num(a.fr),gs:num(a.gs),tt:num(a.tot),dh:bk?0:num(d.DEMURRAGE_HRS),da:bk?0:num(d.DEMURRAGE_AMOUNT),wh:num(d.WHARFAGE_AMOUNT)};
  };
- var fast=function(st){return fetch(RAKE_API+'?action=inwardFig&station='+encodeURIComponent(st)+'&t='+Date.now()).then(function(r){return r.json()}).then(function(f){
+ var fast=function(st){return (Object.keys(MAP).length?fcQuiet:fetch)(RAKE_API+'?action=inwardFig&station='+encodeURIComponent(st)+'&t='+Date.now()).then(function(r){return r.json()}).then(function(f){
   if(tok!==INFN||!$('ifT'))return true;
   if(!(f&&f.ok&&f.fig===true&&Array.isArray(f.items)))return false;
   if(f.items.length&&(f.items[0].cm===undefined||f.items[0].rd===undefined))return false;   // old script has no release date -> use the slow (full) path
   MAP={};
   f.items.forEach(function(x){var p=ymd(x.pd),z=function(n){return ('0'+n).slice(-2)};if(!p)return;var q=ymd(x.rd),qq=q||p;
-   MAP[x.id]={st:String(x.st||'').toUpperCase(),cm:cmN(x.cm),yy:qq[0],mo:qq[1]-1,rl:q?z(q[2])+'/'+z(q[1])+'/'+q[0]:'',key:p[0]+z(p[1])+z(p[2])+String(x.pt||'').replace(/\D/g,'').padStart(4,'0'),pd:z(p[2])+'/'+z(p[1])+'/'+p[0],
+   MAP[x.id]={st:String(x.st||'').toUpperCase(),cm:cmN(x.cm),yy:qq[0],mo:qq[1]-1,rl:q?z(q[2])+'/'+z(q[1])+'/'+q[0]:'',rk:q?relKeyOf(x.rd,x.rt):'',key:p[0]+z(p[1])+z(p[2])+String(x.pt||'').replace(/\D/g,'').padStart(4,'0'),pd:z(p[2])+'/'+z(p[1])+'/'+p[0],
     from:x.from||'',to:x.to||'',inv:x.inv||'',w:num(x.w),wt:num(x.cw),fr:num(x.fr),gs:num(x.gs),tt:num(x.tt),dh:num(x.dh),da:num(x.da),wh:num(x.wh)}});
   M('');saveC();redraw();return true}).catch(function(){return false})};
  var lean=function(id){return fetch(RAKE_API+'?action=get&id='+encodeURIComponent(id)+'&t='+Date.now()).then(function(r){return r.json()}).then(function(j){
@@ -2079,7 +2113,7 @@ function showInwardFig(mode){
   M('LOADING...');
   if(CMW){CLSD=false;CCE=false;CLS={};(ccOk()?ccLoad():Promise.reject(new Error('x'))).then(function(items){items.forEach(function(x){CLS[String(x.code||'').trim().toUpperCase()]=String(x.cls||'').trim().toUpperCase()})}).catch(function(){CCE=true;M('COMMODITY CLASS NOT LOADED - SHOWING COMMODITY CODES',true)}).then(function(){CLSD=true;if(tok===INFN)redraw()})}
   var st=isAdm()?'':String(USER&&USER.station||'').trim().toUpperCase();
-  fast(st).then(function(done){if(done)return;return fetch(RAKE_API+'?action=recent&limit=500&station='+encodeURIComponent(st)+'&t='+Date.now()).then(function(r){return r.json()}).then(function(j){
+  fast(st).then(function(done){if(done)return;return fetch(recentUrl(st)+'&t='+Date.now()).then(function(r){return r.json()}).then(function(j){
    if(tok!==INFN||!$('ifT'))return;
    if(!j||!j.ok||!Array.isArray(j.items))throw new Error('SRV:'+((j&&j.error)||'failed'));
    var items=j.items.filter(function(x){return isAdm()||String(x.to||'').trim().toUpperCase()===st});
@@ -2090,12 +2124,12 @@ function showInwardFig(mode){
    var run=function(){
     if(tok!==INFN||k>=N)return Promise.resolve();
     var it=todo[k++];
-    return lean(it.id).then(function(r){if(tok!==INFN)return;var x=mk(it,r);if(x)MAP[it.id]=x;else delete MAP[it.id]}).catch(function(){}).then(function(){done2++;if(tok===INFN){M('UPDATING '+done2+' / '+N+'...');if(done2%5===0)redraw()}return run()});
+    return lean(it.id).then(function(r){if(tok!==INFN)return;var x=mk(it,r);if(x)MAP[it.id]=x;else delete MAP[it.id]}).catch(function(){}).then(function(){done2++;LDP.set(done2,N);if(tok===INFN){M('UPDATING '+done2+' / '+N+'...');if(done2%5===0)redraw()}return run()});
    };
    return Promise.all([run(),run(),run(),run(),run(),run(),run(),run(),run(),run()]).then(function(){if(tok!==INFN||!$('ifT'))return;M('');saveC();redraw()});
   })}).catch(function(e){M(spErr(e),true)}).then(function(){var b2=$('ifr');if(b2)b2.disabled=false});
  };
- $('ifr').onclick=function(){load(true)};
+ $('ifr').onclick=function(){fcClear(true);load(true)};
  $('ify').onchange=function(){INFFY=+this.value;SEL=-1;CSEL=null;redraw()};
  load(false);
 }
@@ -2495,11 +2529,11 @@ function showEditData(){
  sel.onchange=function(){cur=this.value;tab='';$('edBox').innerHTML='';$('edInfo').innerHTML='';tabs();M('SELECT WHAT YOU WANT TO EDIT')};
  $('edTabs').onclick=function(e){var b=e.target.closest&&e.target.closest('button[data-k]');if(!b||!cur)return;tab=b.getAttribute('data-k');tabs();body()};
  M('LOADING RAKES...');
- fetch(RAKE_API+'?action=recent&limit=500&station='+encodeURIComponent(isAdm()?'':String(USER&&USER.station||''))+'&t='+Date.now()).then(function(r){return r.json()}).then(function(j){
+ fetch(recentUrl(isAdm()?'':USER&&USER.station)+'&t='+Date.now()).then(function(r){return r.json()}).then(function(j){
   if(tok!==EDT||!$('rkSel'))return;
   if(!j||!j.ok)throw new Error('SRV:'+((j&&j.error)||'failed'));
   if(!Array.isArray(j.items))throw new Error('SRV:SCRIPT IS OUTDATED - DEPLOY THE NEW VERSION IN APPS SCRIPT');
-  items=j.items.slice().reverse();q.disabled=false;draw();M(items.length?'':'NO RAKE FOUND');
+  items=relSortItems(j.items.slice().reverse());q.disabled=false;draw();M(items.length?'':'NO RAKE FOUND');
  }).catch(function(e){var m=String(e&&e.message||'');sel.innerHTML='<option value="" selected disabled>NOT AVAILABLE</option>';M(m.indexOf('SRV:')===0?m.slice(4).toUpperCase().slice(0,80):'COULD NOT LOAD - CHECK INTERNET AND TRY AGAIN',true)});
 }
 function showEntries(){
@@ -2509,7 +2543,7 @@ function showEntries(){
  +'<div class=alb><button type=button class=gbtn id=enft style="min-height:44px;flex:1">FILTER</button><button type=button class=gbtn id=enrf style="min-height:44px;flex:1">REFRESH</button></div>'
  +'<div id=enfp style="display:none" class=wcw>'
  +'<div class=rg><div class=fld><div class=stl>STATION FROM</div><select id=enfs class=gin></select></div><div class=fld><div class=stl>STATION TO</div><select id=ents class=gin></select></div></div>'
- +'<div class=rg><div class=fld><div class=stl>INVOICE DATE FROM</div><input id=endf class=gin type=date></div><div class=fld><div class=stl>INVOICE DATE TO</div><input id=endt class=gin type=date></div></div>'
+ +quickBar()+'<div class=rg><div class=fld><div class=stl>INVOICE DATE FROM</div><input id=endf class=gin type=date></div><div class=fld><div class=stl>INVOICE DATE TO</div><input id=endt class=gin type=date></div></div>'
  +'<div class=rg><div class=fld><div class=stl>RR NUMBER</div><input id=enrr class=gin type=text maxlength=20 inputmode=numeric autocomplete=off></div><div class=fld><div class=stl>INVOICE NO.</div><input id=eniv class=gin type=text maxlength=20 autocomplete=off></div></div>'
  +'<div class=urow><button type=button class=gbtn id=encl>CLEAR</button><button type=button class="gbtn pri" id=enap>APPLY</button></div></div>'
  +'<div id=enm class=umsg></div><div class=alc id=enc></div><div class=alw><table class=alt><thead><tr><th>#</th><th>RAKE ID</th><th>FROM</th><th>TO</th><th>INVOICE NO.</th><th>INVOICE DATE</th><th>RR NO.</th><th>WGN</th><th>STATUS</th><th>ACTION</th></tr></thead><tbody id=ent></tbody></table></div></div>';
@@ -2533,13 +2567,15 @@ function showEntries(){
   fetch(RAKE_API+'?action=listAll&email='+encodeURIComponent(USER&&USER.email||'')+'&t='+Date.now()).then(function(r){return r.json()}).then(function(j){
    if(!j||!j.ok)throw new Error('SRV:'+((j&&j.error)||'failed'));
    if(!Array.isArray(j.items))throw new Error('SRV:SCRIPT IS OUTDATED - DEPLOY THE NEW VERSION IN APPS SCRIPT');
-   EN.items=j.items;fill('enfs','from','ALL STATIONS');fill('ents','to','ALL STATIONS');m.textContent='';draw();
+   EN.items=relSortItems(j.items.slice().reverse()).reverse();fill('enfs','from','ALL STATIONS');fill('ents','to','ALL STATIONS');m.textContent='';draw();
   }).catch(function(e){m.className='umsg err';m.textContent=spErr(e)}).then(function(){var b=$('enrf');if(b)b.disabled=false});
  };
  $('enft').onclick=function(){var p=$('enfp');p.style.display=p.style.display==='none'?'flex':'none'};
+ quickBind($('enfp'),function(a,b){$('endf').value=a;$('endt').value=b;draw()});
+ $('endf').onchange=$('endt').onchange=function(){quickOff($('enfp'))};
  $('enap').onclick=draw;
- $('encl').onclick=function(){['enfs','ents','endf','endt','enrr','eniv'].forEach(function(k){$(k).value=''});draw()};
- $('enrf').onclick=load;
+ $('encl').onclick=function(){quickOff($('enfp'));['enfs','ents','endf','endt','enrr','eniv'].forEach(function(k){$(k).value=''});draw()};
+ $('enrf').onclick=function(){fcClear(true);load()};
  $('enrr').oninput=function(){this.value=this.value.replace(/[^0-9]/g,'')};
  $('ent').onclick=function(e){
   var b=e.target.closest&&e.target.closest('button[data-a]');if(!b)return;
@@ -2657,25 +2693,29 @@ function showMemo(n){
  var buildF=function(items){
   var h=$('mmf');if(!h)return;
   var old={F:h.querySelector('#mfF')?$('mfF').value:'',C:h.querySelector('#mfC')?$('mfC').value:'',D1:h.querySelector('#mfD1')?$('mfD1').value:'',D2:h.querySelector('#mfD2')?$('mfD2').value:''};
+  var onQ=h.querySelector('.qdr [aria-pressed=true]'),oldQ=onQ?onQ.getAttribute('data-q'):'';
   var u=function(k){var a={};items.forEach(function(x){var v=String(x[k]||'').trim().toUpperCase();if(v)a[v]=1});return Object.keys(a).sort()};
   var o=function(l,id,arr,val){return '<label><b>'+l+'</b><select class=gin id='+id+'><option value="">ALL</option>'+arr.map(function(v){return '<option value="'+esc(v)+'"'+(v===val?' selected':'')+'>'+esc(v)+'</option>'}).join('')+'</select></label>'};
   var dp=function(id,l,v){return '<label><b>'+l+'</b><div class=dwrap><input id='+id+' class=gin type=text inputmode=numeric maxlength=10 autocomplete=off placeholder="DD/MM/YYYY" value="'+esc(v||'')+'"><span class=dpk><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4m8-4v4"></path></svg><input type=date id='+id+'p tabindex=-1 aria-label="Pick date"></span></div></label>'};
-  h.innerHTML=o('FROM STATION','mfF',u('from'),old.F)+o('CONSIGNEE','mfC',u('cnsg'),old.C)+dp('mfD1','RELEASE DATE FROM',old.D1)+dp('mfD2','RELEASE DATE TO',old.D2)+'<button type=button class="gbtn ic" id=mfX title="CLEAR" aria-label="CLEAR FILTERS"><svg viewBox="3 4 19 18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16l-6 8v6l-4-2v-4z"></path><path d="M16 16l5 5m0-5l-5 5"></path></svg></button>';
-  h.oninput=function(e){var t=e.target;if(t&&(t.id==='mfD1'||t.id==='mfD2')&&t.type==='text'){var x=t.value.replace(/[^0-9]/g,'').slice(0,8);t.value=x.slice(0,2)+(x.length>2?'/'+x.slice(2,4):'')+(x.length>4?'/'+x.slice(4):'')}applyF()};
+  h.innerHTML=quickBar()+o('FROM STATION','mfF',u('from'),old.F)+o('CONSIGNEE','mfC',u('cnsg'),old.C)+dp('mfD1','RELEASE DATE FROM',old.D1)+dp('mfD2','RELEASE DATE TO',old.D2)+'<button type=button class="gbtn ic" id=mfX title="CLEAR" aria-label="CLEAR FILTERS"><svg viewBox="3 4 19 18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16l-6 8v6l-4-2v-4z"></path><path d="M16 16l5 5m0-5l-5 5"></path></svg></button>';
+  h.oninput=function(e){var t=e.target;if(t&&t.tagName==='INPUT')quickOff(h);if(t&&(t.id==='mfD1'||t.id==='mfD2')&&t.type==='text'){var x=t.value.replace(/[^0-9]/g,'').slice(0,8);t.value=x.slice(0,2)+(x.length>2?'/'+x.slice(2,4):'')+(x.length>4?'/'+x.slice(4):'')}applyF()};
   h.onchange=function(e){var t=e.target;if(t&&t.type==='date'){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(t.value),i=$(t.id.slice(0,-1));if(i){i.value=m?m[3]+'/'+m[2]+'/'+m[1]:''}}applyF()};
   Array.prototype.forEach.call(h.querySelectorAll('input[type=date]'),function(pk){pk.onclick=function(){try{this.showPicker()}catch(er){}}});
-  $('mfX').onclick=function(){['mfF','mfC','mfD1','mfD2','mfD1p','mfD2p'].forEach(function(i){if($(i))$(i).value=''});applyF()};
+  quickBind(h,function(a,b){$('mfD1').value=a?quickDmy(a):'';$('mfD2').value=b?quickDmy(b):'';$('mfD1p').value=a;$('mfD2p').value=b;applyF()});
+  if(oldQ){var qb=h.querySelector('.qdr [data-q='+oldQ+']');if(qb)qb.setAttribute('aria-pressed','true')}
+  $('mfX').onclick=function(){quickOff(h);['mfF','mfC','mfD1','mfD2','mfD1p','mfD2p'].forEach(function(i){if($(i))$(i).value=''});applyF()};
  };
  var fillDet=function(items){
   var cs=$('mmt')?$('mmt').querySelectorAll('.mcard'):[],k=0;
-  var run=function(){
-   if(tok!==MMT||k>=items.length)return Promise.resolve();
-   var i=k++;
-   return billData(items[i].id).then(function(r){
+  var paint=function(i,r){
     var c=cs[i];if(!c||tok!==MMT)return;
     var pl=wtrFirstPlacement(r.d);
     var dch=c.querySelector('.mdt');if(dch){if(pl.date&&pl.time){dch.textContent=dtTxt(pl.date).replace(/\//g,'-');dch.style.display=''}else dch.style.display='none'}
-    c.querySelector('.pd').textContent=dtTxt(pl.date,pl.time);c.querySelector('.rd').textContent=dtTxt(r.d.RELEASE_DATE,r.d.RELEASE_TIME);c.dataset.rk=rdKey(r.d.RELEASE_DATE)||'x';c.dataset.pk=(rdKey(pl.date)||'')+String(pl.time||'').replace(/[^0-9]/g,'').padStart(4,'0');applyF();
+    c.querySelector('.pd').textContent=dtTxt(pl.date,pl.time);var rel=!!rdKey(r.d.RELEASE_DATE),rE=c.querySelector('.rd');
+    // not released yet: show (and filter by) the placement date/time - on screen only, nothing is saved
+    rE.textContent=rel?dtTxt(r.d.RELEASE_DATE,r.d.RELEASE_TIME):dtTxt(pl.date,pl.time);
+    if(!rel&&pl.date)rE.insertAdjacentHTML('beforeend','<em class=prov>NOT RELEASED</em>');
+    c.dataset.rk=rdKey(r.d.RELEASE_DATE)||rdKey(pl.date)||'x';c.dataset.rl=relKeyOf(r.d.RELEASE_DATE,r.d.RELEASE_TIME);relPut(items[i].id,c.dataset.rl);c.dataset.pk=(rdKey(pl.date)||'')+String(pl.time||'').replace(/[^0-9]/g,'').padStart(4,'0');
     var ex=c.querySelector('.ext');
     if(ex){
      var nm=function(v){v=Number(v);return isNaN(v)?0:v},rs=function(v){return 'Rs. '+fmtRs(v)};
@@ -2689,10 +2729,29 @@ function showMemo(n){
     if(n===4){var na=smNA(r.d),sn=c.querySelector('.smn');c.dataset.na=na?'1':'';c.style.opacity=na?'.55':'';if(sn){sn.style.display=na?'':'none';sn.textContent=na?smNAmsg(r.d):''}}
     if(c.querySelector('.dh')){c.querySelector('.dh').textContent=r.bk?'--':String(r.d.DEMURRAGE_HRS)+':00 HRS.';
     c.querySelector('.da').textContent=r.bk?'--':'Rs. '+fmtRs(Number(r.d.DEMURRAGE_AMOUNT)||0)+'/-'}
-   }).catch(function(){var c=cs[i];if(c&&tok===MMT){if(c.querySelector('.dh')){c.querySelector('.dh').textContent='--';c.querySelector('.da').textContent='--'}c.querySelector('.pd').textContent='--';c.querySelector('.rd').textContent='--';c.dataset.rk='x';c.dataset.pk='';applyF()}}).then(run);
   };
-  var srt=function(){var t=$('mmt');if(!t||tok!==MMT)return;var a=Array.prototype.slice.call(t.querySelectorAll('.mcard'));a.sort(function(x,y){var kx=x.dataset.pk||'',ky=y.dataset.pk||'';return kx<ky?1:kx>ky?-1:0});a.forEach(function(el){t.appendChild(el)})};
-  Promise.all([run(),run(),run()]).then(srt);
+  var fail=function(i){var c=cs[i];if(c&&tok===MMT){['.dh','.da','.pd','.rd'].forEach(function(q){var e=c.querySelector(q);if(e)e.textContent='--'});c.dataset.rk='x';c.dataset.pk='';c.dataset.rl=''}};
+  var run=function(){
+   if(tok!==MMT||k>=items.length)return Promise.resolve();
+   var i=k++;
+   return billData(items[i].id).then(function(r){paint(i,r);applyF()}).catch(function(){fail(i);applyF()}).then(run);
+  };
+  var srt=function(){var t=$('mmt');if(!t||tok!==MMT)return;var a=Array.prototype.slice.call(t.querySelectorAll('.mcard'));a.sort(function(x,y){var lx=x.dataset.rl||'',ly=y.dataset.rl||'';if(!lx!==!ly)return lx?1:-1;var kx=lx||x.dataset.pk||'',ky=ly||y.dataset.pk||'';return kx<ky?1:kx>ky?-1:0});a.forEach(function(el){t.appendChild(el)})};
+  // fast path: the list already carries every card detail, so no per-rake request is needed
+  if(items.length&&items[0].pd!==undefined){
+   var types={},need={};
+   if(n===5&&spOk())items.forEach(function(x){var t=String(x.to||'').trim().toUpperCase();if(t)need[t]=1});
+   var draw=function(){
+    if(tok!==MMT)return;
+    items.forEach(function(x,i){paint(i,{d:listRake(x),bk:!!x.bk,prof:types[String(x.to||'').trim().toUpperCase()]||null})});
+    srt();applyF();
+   };
+   draw();
+   var ks=Object.keys(need);
+   if(ks.length)Promise.all(ks.map(function(c){return fetch(STATION_API+'?action=get&code='+encodeURIComponent(c)+'&t='+Date.now()).then(function(r){return r.json()}).then(function(j){if(j&&j.ok&&j.found)types[c]=j.data}).catch(function(){})})).then(draw);
+   return;
+  }
+  Promise.all([run(),run(),run(),run(),run(),run()]).then(srt);
  };
  var smGo=function(id,ok){
   billData(id).then(function(r){if(tok!==MMT)return;if(smNA(r.d)){M(smNAmsg(r.d),true);return}M('');ok()}).catch(function(){M('COULD NOT LOAD RAKE - TRY AGAIN',true)});
@@ -2716,21 +2775,29 @@ function showMemo(n){
    return pdfFlow(r,[kd||''],nm).then(function(res){done(res)});
   }).catch(function(e){done(e&&e.name==='AbortError'?'CANCELLED':'COULD NOT CREATE FILE - CHECK INTERNET AND TRY AGAIN',!(e&&e.name==='AbortError'))});
  };
- var load=function(){
+ var render=function(items){
+  $('mmt').innerHTML=items.map(cardW).join('')||'<div class=umsg>NO ENTRIES</div>';
+  $('mmc').textContent='';buildF(items);fillDet(items);applyF();
+ };
+ var load=function(force){
   BD={};
   if(!/^https:\/\//.test(RAKE_API)){M('INWARD_NO SHEET NOT CONNECTED',true);return}
-  M('LOADING...');$('mmr').disabled=true;
-  var st=isAdm()?'':String(USER&&USER.station||'');
-  fetch(RAKE_API+'?action=recent&limit=500&station='+encodeURIComponent(st)+'&t='+Date.now()).then(function(r){return r.json()}).then(function(j){
+  var st=isAdm()?'':String(USER&&USER.station||'').trim().toUpperCase(),key='memo1_'+(st||'ALL'),old='';
+  if(force===true)fcClear(true);else{try{old=localStorage.getItem(key)||'';if(old)render(JSON.parse(old))}catch(e){old=''}}
+  M(old?'REFRESHING...':'LOADING...');$('mmr').disabled=true;
+  // with saved data on screen, refresh quietly (no loading overlay)
+  (old?fcQuiet:fetch)(recentUrl(st)+'&t='+Date.now()).then(function(r){return r.json()}).then(function(j){
    if(tok!==MMT||!$('mmt'))return;
    if(!j||!j.ok)throw new Error('SRV:'+((j&&j.error)||'failed'));
    if(!Array.isArray(j.items)||(j.items.length&&j.items[0].cnsr===undefined))throw new Error('SRV:SCRIPT IS OUTDATED - DEPLOY THE NEW VERSION IN APPS SCRIPT');
-   $('mmt').innerHTML=j.items.map(cardW).join('')||'<div class=umsg>NO ENTRIES</div>';
-   buildF(j.items);fillDet(j.items)
-   $('mmc').textContent='';M('');
-  }).catch(function(e){M(spErr(e),true)}).then(function(){var b=$('mmr');if(b)b.disabled=false});
+   var now=JSON.stringify(j.items);
+   if(now!==old){render(j.items);try{localStorage.setItem(key,now)}catch(e){}}
+   M('');
+  }).catch(function(e){M(old?'SHOWING SAVED DATA - COULD NOT REFRESH':spErr(e),true)}).then(function(){var b=$('mmr');if(b)b.disabled=false});
  };
- $('mmr').onclick=load;
+ $('mmr').onclick=function(){load(true)};
+ // warm up the tapped rake so its report opens sooner
+ $('mmt').onpointerdown=function(e){var c=e.target.closest&&e.target.closest('.mcard');if(c)billData(c.getAttribute('data-id')).catch(function(){})};
  $('mmt').onclick=function(e){var ib=e.target.closest&&e.target.closest('button[data-a]');if(ib){act(ib.getAttribute('data-a'),ib.getAttribute('data-id'),ib);return}var c=e.target.closest&&e.target.closest('.mcard');if(!c)return;var cid=c.getAttribute('data-id');if(n===5){arOpen(cid,M);return}if(n===4)smGo(cid,function(){smAsk(cid,function(){billOpen(cid,false,'sm')})});else billOpen(cid,false,n===0?'wnp':n===1?'plm':n===3?'rm':'')};
  load();
 }
@@ -3876,6 +3943,7 @@ function enterApp(u){
  var ui=$a('uid');
  if(ui&&USER){ui.innerHTML='<b></b><i></i>';ui.firstChild.textContent=USER.name||'';ui.lastChild.textContent=USER.email||''}
  fitHdr();
+ setTimeout(warmUp,0);
 }
 function authOk(u){
  AU.sess=u.sess||'';delete u.sess;
@@ -4055,11 +4123,187 @@ window.fetch=function(u,o){
  }catch(e){}
  return pr;
 };
+// ---- LOADING BAR + RELEASE-TIME ORDER (global) ----
+// 1) while any DATA is being loaded: no "not found / no data" message, one "DATA IS LOADING, PLEASE WAIT" bar with %
+// 2) every list shows the latest RELEASE date+time first
+var RELX={m:{},t:0};
+try{RELX.m=JSON.parse(localStorage.getItem('relx1')||'{}')||{}}catch(e){}
+function relKeyOf(d,t){
+ d=String(d==null?'':d).trim();var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(d),y,mo,da;
+ if(m){y=m[1];mo=m[2];da=m[3]}else{m=/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})/.exec(d);if(!m)return '';y=m[3];mo=('0'+m[2]).slice(-2);da=('0'+m[1]).slice(-2)}
+ var h='0000',q=/(\d{1,2}):(\d{2})/.exec(String(t==null?'':t));if(q)h=('0'+q[1]).slice(-2)+q[2];
+ return y+mo+da+h;
+}
+function relPut(id,k){
+ if(!id||!k||RELX.m[id]===k)return;RELX.m[id]=k;
+ clearTimeout(RELX.t);RELX.t=setTimeout(function(){try{localStorage.setItem('relx1',JSON.stringify(RELX.m))}catch(e){}},800);
+}
+function relGet(id){return id?(RELX.m[id]||''):''}
+// order: not-yet-released first (latest entered first, as given) -> then released, LATEST RELEASE FIRST -> then released-but-unknown
+function relSortItems(a){
+ var P=[],K=[],U=[];
+ a.forEach(function(x,i){
+  var k=x.rk||relGet(x.id),st=String(x.status||x.st||'').trim().toUpperCase();
+  if(k)K.push([k,i,x]);else if(st==='RELEASED'||st==='DELIVERED')U.push(x);else P.push(x);
+ });
+ K.sort(function(a,b){return a[0]<b[0]?1:a[0]>b[0]?-1:a[1]-b[1]});
+ return P.concat(K.map(function(e){return e[2]}),U);
+}
+function relSortIds(ids){return relSortItems((ids||[]).map(function(id){return {id:id}})).map(function(x){return x.id})}
+var LDP=(function(){
+ var act=[],done=0,pct=0,ov=null,busy=false,shown=false,tShow=0,tEnd=0,tTick=0,el=null;
+ var RX=/\bNOT FOUND\b|^NO [A-Z .\/&()-]{0,40}(FOUND|DATA|RECORDS?|RAKES?|ENTRIES|ENTRY|RESULTS?|ITEMS?)\b|^NO [A-Z .\/&()-]* (IN|FOR) THIS|^NOTHING\b/,LR=/^(LOADING|PLEASE WAIT|UPDATING \d)/;
+ var mk=function(){
+  if(el)return el;
+  el=document.createElement('div');el.id='ldw';el.setAttribute('role','status');
+  el.innerHTML='<div>DATA IS LOADING, PLEASE WAIT</div><div class=lb><i></i></div><div class=lp>0%</div>';
+  document.body.appendChild(el);return el;
+ };
+ var calc=function(){
+  var now=Date.now(),s=0,p;
+  act.forEach(function(t){s+=.9*(1-Math.exp(-(now-t)/2500))});
+  var tt=done+act.length;p=tt?(done+s)/tt*100:0;
+  if(ov&&ov.t>0)p=ov.d/ov.t*100;
+  return Math.min(99,Math.max(pct,p));
+ };
+ var draw=function(v){
+  if(!el)return;v=Math.round(v);
+  el.querySelector('i').style.width=v+'%';el.querySelector('.lp').textContent=v+'%';
+ };
+ var tick=function(){if(!busy)return;if(!tEnd)pct=calc();draw(pct)};
+ var unhide=function(){[].slice.call(document.querySelectorAll('.ldx')).forEach(function(e){e.classList.remove('ldx')})};
+ var begin=function(){
+  var t=Date.now();act.push(t);
+  clearTimeout(tEnd);tEnd=0;
+  if(!busy){busy=true;pct=0;done=0;tShow=setTimeout(function(){if(busy){mk().classList.add('on');shown=true;draw(pct)}},150);tTick=setInterval(tick,100)}
+  return t;
+ };
+ var finish=function(t){
+  var i=act.indexOf(t);if(i>-1)act.splice(i,1);done++;
+  if(act.length||tEnd)return;
+  tEnd=setTimeout(function(){
+   if(act.length){tEnd=0;return}
+   pct=100;draw(100);
+   setTimeout(function(){
+    if(act.length)return;
+    busy=false;tEnd=0;clearTimeout(tShow);clearInterval(tTick);ov=null;done=0;pct=0;
+    if(el)el.classList.remove('on');shown=false;unhide();
+   },280);
+  },220);
+ };
+ var sup=function(e){
+  if(!e||e.nodeType!==1||e.id==='ldw'||(e.closest&&e.closest('#ldw')))return;
+  var t=(e.textContent||'').trim().toUpperCase();
+  if(!t)return;
+  if(t.length<110&&e.children.length<3){if(RX.test(t)||LR.test(t))e.classList.add('ldx');return}
+  [].slice.call(e.querySelectorAll('.umsg,td,p,li,.empty')).slice(0,300).forEach(function(c){
+   var u=(c.textContent||'').trim().toUpperCase();if(u&&u.length<110&&c.children.length<3&&(RX.test(u)||LR.test(u)))c.classList.add('ldx');
+  });
+ };
+ var obs=new MutationObserver(function(ms){
+  if(!busy)return;
+  ms.forEach(function(m){
+   if(m.type==='characterData')sup(m.target.parentElement);
+   else [].forEach.call(m.addedNodes,function(n){sup(n.nodeType===1?n:n.parentElement)});
+  });
+ });
+ var startObs=function(){obs.observe(document.body,{childList:true,subtree:true,characterData:true})};
+ if(document.body)startObs();else document.addEventListener('DOMContentLoaded',startObs);
+ var isRead=function(u,o){
+  var url=typeof u==='string'?u:(u&&u.url)||'';
+  if(!/^https?:/i.test(url)||/ipify/i.test(url))return false;
+  var m=String(o&&o.method||(u&&u.method)||'GET').toUpperCase();
+  if(m==='GET')return /[?&]action=/.test(url);
+  if(m==='POST'&&o&&typeof o.body==='string'){try{return /^(get|list|fetch|load|recent)/i.test(JSON.parse(o.body).action||'')}catch(e){}}
+  return false;
+ };
+ return {isRead:isRead,begin:begin,finish:finish,
+  set:function(d,t){ov={d:d,t:t}},
+  isBusy:function(){return busy}};
+})();
+(function(){
+ var f0=window.fetch;
+ window.fetch=function(u,o){
+  var rd=LDP.isRead(u,o),t=rd?LDP.begin():0,pr=f0.apply(window,arguments);
+  if(rd){
+   var fin=function(){LDP.finish(t)};pr.then(fin,fin);
+   var url=typeof u==='string'?u:(u&&u.url)||'';
+   if(/[?&]action=get&id=/.test(url))pr.then(function(r){return r.clone().json()}).then(function(j){var d=j&&j.data;if(d)relPut(d.RAKE_ID||decodeURIComponent((/[?&]id=([^&]+)/.exec(url)||[])[1]||''),relKeyOf(d.RELEASE_DATE,d.RELEASE_TIME))}).catch(function(){});
+  }
+  return pr;
+ };
+})();
 (function(){
  var ok=function(j){if(j&&j.ip&&!AU.ip)AU.ip=String(j.ip).slice(0,45)};
  _fetch('https://api.ipify.org?format=json').then(function(r){return r.json()}).then(ok).catch(function(){
   _fetch('https://api64.ipify.org?format=json').then(function(r){return r.json()}).then(ok).catch(function(){})});
 })();
+// ---- QUICK DATE RANGES ----
+function quickRange(k){
+ var n=new Date(),y=n.getFullYear(),m=n.getMonth(),iso=function(d){var p=function(x){return ('0'+x).slice(-2)};return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())};
+ if(k==='d')return [iso(n),iso(n)];
+ if(k==='m')return [iso(new Date(y,m,1)),iso(n)];
+ if(k==='p')return [iso(new Date(y,m-1,1)),iso(new Date(y,m,0))];
+ return [iso(new Date(m>=3?y:y-1,3,1)),iso(n)];   // financial year starts 1 April
+}
+function quickDmy(v){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v);return m?m[3]+'/'+m[2]+'/'+m[1]:''}
+function quickBar(){return '<div class=qdr role=group aria-label="QUICK DATE RANGE">'+[['d','TODAY'],['m','THIS MONTH'],['p','LAST MONTH'],['f','THIS FINANCIAL YEAR']].map(function(x){return '<button type=button data-q='+x[0]+' aria-pressed=false>'+x[1]+'</button>'}).join('')+'</div>'}
+function quickOff(box){Array.prototype.forEach.call(box.querySelectorAll('.qdr button'),function(b){b.setAttribute('aria-pressed','false')})}
+function quickBind(box,apply){
+ Array.prototype.forEach.call(box.querySelectorAll('.qdr button'),function(b){b.onclick=function(){
+  var on=b.getAttribute('aria-pressed')!=='true';quickOff(box);
+  if(on){b.setAttribute('aria-pressed','true');var r=quickRange(b.getAttribute('data-q'));apply(r[0],r[1])}else apply('','');
+ }});
+}
+// card details from the list feed, in the shape the card painter expects
+function listRake(x){
+ var w=[{PLACEMENT_DATE:x.pd,PLACEMENT_TIME:x.pt,LINE:x.nl===1?x.l1:(x.nl>1?'1':'')}];
+ if(x.nl>1)w.push({LINE:'2'});
+ return {RELEASE_DATE:x.rd,RELEASE_TIME:x.rt,DEMURRAGE_HRS:x.dh,DEMURRAGE_AMOUNT:x.da,WHARFAGE_AMOUNT:x.wh,SHUNT_CHARGE:x.shc,SHUNT_RO_HRS:x.shh,WAGON_SUMMARY:w};
+}
+// ---- FAST READ CACHE (memory) : same request is not sent twice; every save clears it ----
+var fcClear,fcQuiet;
+(function(){
+ var net=window.fetch,MEM={},FLY={},FRESH=0;
+ var ttl=function(u){
+  var a=(/[?&]action=([^&]+)/.exec(u)||[])[1];
+  if(u.indexOf(STATION_API)===0||u.indexOf(COMMODITY_API)===0)return a==='get'||a==='list'||a==='stations'?600000:0;
+  if(u.indexOf(RAKE_API)===0)return a==='rates'||a==='shuntRate'?300000:a==='recent'||a==='list'||a==='listAll'||a==='inwardFig'?60000:a==='get'?20000:0;
+  return 0;
+ };
+ var resp=function(t){return new Response(t,{status:200,headers:{'Content-Type':'application/json'}})};
+ var make=function(base){return function(u,o){
+  if(typeof u!=='string')return net.apply(window,arguments);
+  if(o&&String(o.method||'GET').toUpperCase()==='POST'){
+   var act='';try{act=JSON.parse(o.body).action||''}catch(e){}
+   if(/^(get|list|log|gcheck|login|resetCheck)/i.test(act))return net.apply(window,arguments);
+   var wipe=function(){fcClear(false,u)};wipe();
+   var p=net.apply(window,arguments);p.then(wipe,wipe);return p;
+  }
+  var life=ttl(u);if(!life)return net.apply(window,arguments);
+  var key=u.replace(/&t=\d+/,''),hit=MEM[key];
+  if(hit&&Date.now()-hit.at<life)return Promise.resolve(resp(hit.text));
+  if(!FLY[key]){
+   var url=u+(Date.now()<FRESH&&u.indexOf(RAKE_API)===0?'&fresh=1':'');
+   var f=FLY[key]=base(url,o).then(function(r){return r.text().then(function(t){
+    var ok=false;try{var j=JSON.parse(t);ok=r.ok&&j&&j.ok!==false}catch(e){}
+    if(ok&&FLY[key]===f)MEM[key]={at:Date.now(),text:t};
+    return t;
+   })});
+   var done=function(){if(FLY[key]===f)delete FLY[key]};f.then(done,done);
+  }
+  return FLY[key].then(resp);
+ }};
+ // fresh=true: also skip the server cache for the next few seconds (REFRESH buttons)
+ fcClear=function(fresh,api){[MEM,FLY].forEach(function(m){Object.keys(m).forEach(function(k){if(!api||k.indexOf(api)===0)delete m[k]})});if(fresh)FRESH=Date.now()+4000};
+ window.fetch=make(net);
+ fcQuiet=make(_fetch);
+})();
+// load the main list in the background right after login, so screens open instantly
+function warmUp(){
+ if(!/^https:\/\//.test(RAKE_API)||!USER)return;
+ fcQuiet(recentUrl(isAdm()?'':USER.station)+'&t='+Date.now()).catch(function(){});
+}
 function showUserList(){
  var gl=document.getElementById('glist'),$=function(x){return document.getElementById(x)};
  gl.classList.add('wide');document.querySelector('main').classList.remove('top');
@@ -4149,12 +4393,108 @@ function bindAuth(){
  $a('outBtn').onclick=doLogout;
 }
 bindAuth();
-// Splash 5 sec, then login (or app if already logged in)
+// Short splash, then login (or app if already logged in)
 (function(){
  var sp=document.getElementById("splash"),seen=false;
  try{seen=!!sessionStorage.getItem('splashDone')}catch(e){}
  if(seen||!accessCfg().sp){sp.remove();authInit();return}
- setTimeout(function(){try{sessionStorage.setItem('splashDone','1')}catch(e){}sp.classList.add("hide");setTimeout(function(){sp.remove()},500);authInit()},5000);
+ setTimeout(function(){try{sessionStorage.setItem('splashDone','1')}catch(e){}sp.classList.add("hide");setTimeout(function(){sp.remove()},500);authInit()},1200);
+})();
+
+/* ===== SMART DROPDOWN: every select.gin becomes type-to-search (original select stays as the data source) ===== */
+(function(){
+ var VD=Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype,'value'),SD=Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype,'selectedIndex');
+ var L=document.createElement('div');L.id='sdl';document.body.appendChild(L);
+ var cur=null,tm=0;
+ function lbl(sel){var o=sel.options[sel.selectedIndex];return o?o.text:''}
+ function refresh(sel){
+  var w=sel._sd;if(!w)return;var o=sel.options[sel.selectedIndex];
+  if(document.activeElement!==w.inp||!cur){
+   if(!o||o.disabled){w.inp.value='';w.inp.placeholder=o?o.text:''}else{w.inp.value=o.text;w.inp.placeholder=''}
+  }
+  w.inp.disabled=sel.disabled;
+ }
+ function place(){
+  if(!cur)return;var r=cur.inp.getBoundingClientRect(),vv=window.visualViewport,vh=vv?vv.height:window.innerHeight,vw=vv?vv.width:window.innerWidth;
+  var w=Math.min(Math.max(r.width,150),vw-8),left=Math.max(4,Math.min(r.left,vw-w-4)),below=vh-r.bottom-8,above=r.top-8;
+  L.style.width=w+'px';L.style.left=left+'px';
+  if(below<150&&above>below){L.style.maxHeight=Math.min(260,above)+'px';L.style.top='auto';L.style.bottom=(window.innerHeight-r.top+4)+'px'}
+  else{L.style.maxHeight=Math.min(260,Math.max(below,120))+'px';L.style.bottom='auto';L.style.top=(r.bottom+4)+'px'}
+ }
+ function render(q){
+  var sel=cur.sel,qq=(q||'').trim().toLowerCase(),a=[];
+  Array.prototype.forEach.call(sel.options,function(o){if(o.disabled)return;var t=o.text.toLowerCase();if(!qq||t.indexOf(qq)>-1)a.push({o:o,s:t.indexOf(qq)===0?0:1})});
+  if(qq)a.sort(function(x,y){return x.s-y.s});
+  cur.items=a.map(function(x){return x.o});cur.idx=-1;L.innerHTML='';
+  if(!a.length){var n=document.createElement('div');n.className='none';n.textContent='NO MATCH';L.appendChild(n);return}
+  var si=sel.selectedIndex;
+  a.forEach(function(x,i){var d=document.createElement('div');d.textContent=x.o.text;d.setAttribute('data-i',i);if(x.o.index===si){d.className='sel';if(!qq)cur.idx=i}L.appendChild(d)});
+  if(cur.idx<0)cur.idx=qq?0:-1;hl(true);
+ }
+ function hl(sc){
+  var c=L.children;for(var i=0;i<c.length;i++){if(c[i].classList.contains('none'))continue;c[i].classList.toggle('on',i===cur.idx)}
+  if(sc&&cur.idx>-1&&c[cur.idx])c[cur.idx].scrollIntoView({block:'nearest'});
+ }
+ function open(sel,inp){
+  if(sel.disabled)return;
+  if(cur&&cur.sel===sel){return}
+  cur={sel:sel,inp:inp,items:[],idx:-1};L.style.display='block';render('');place();
+ }
+ function close(){cur=null;L.style.display='none';L.innerHTML=''}
+ function pick(o){
+  if(!cur)return;var sel=cur.sel,inp=cur.inp,ch=sel.selectedIndex!==o.index;
+  SD.set.call(sel,o.index);close();refresh(sel);inp.blur();
+  if(ch){sel.dispatchEvent(new Event('input',{bubbles:true}));sel.dispatchEvent(new Event('change',{bubbles:true}))}
+ }
+ function settle(sel,inp){
+  // typed text equals an option => take it, otherwise go back to the chosen one
+  var t=inp.value.trim().toLowerCase(),f=null;
+  if(t)Array.prototype.forEach.call(sel.options,function(o){if(!f&&!o.disabled&&o.text.trim().toLowerCase()===t)f=o});
+  if(f&&f.index!==sel.selectedIndex){SD.set.call(sel,f.index);sel.dispatchEvent(new Event('input',{bubbles:true}));sel.dispatchEvent(new Event('change',{bubbles:true}))}
+  close();refresh(sel);
+ }
+ L.addEventListener('mousedown',function(e){e.preventDefault()});
+ L.addEventListener('click',function(e){
+  var d=e.target;while(d&&d!==L&&!d.hasAttribute('data-i'))d=d.parentNode;
+  if(!d||d===L||!cur)return;pick(cur.items[+d.getAttribute('data-i')]);
+ });
+ function enhance(sel){
+  if(sel._sd||sel.multiple||sel.size>1)return;
+  var cs=getComputedStyle(sel),w=document.createElement('div'),inp=document.createElement('input'),ar=document.createElement('i');
+  w.className='sdw';inp.type='text';inp.className=sel.className;inp.setAttribute('autocomplete','off');inp.setAttribute('autocapitalize','characters');inp.setAttribute('spellcheck','false');
+  inp.setAttribute('role','combobox');inp.setAttribute('aria-autocomplete','list');
+  var al=sel.getAttribute('aria-label');if(al)inp.setAttribute('aria-label',al);
+  if(/px$/.test(cs.width)&&parseFloat(cs.width)<120)w.style.width=cs.width;
+  if(cs.flex&&cs.flex!=='0 1 auto')w.style.flex=cs.flex;
+  if(cs.minWidth&&cs.minWidth!=='auto'&&cs.minWidth!=='0px')w.style.minWidth=cs.minWidth;
+  ar.className='sda';w.appendChild(inp);w.appendChild(ar);
+  sel.parentNode.insertBefore(w,sel);sel.classList.add('sdh');sel.setAttribute('data-sd','1');sel.tabIndex=-1;
+  sel._sd={inp:inp,w:w};
+  Object.defineProperty(sel,'value',{configurable:true,get:function(){return VD.get.call(sel)},set:function(v){VD.set.call(sel,v);refresh(sel)}});
+  Object.defineProperty(sel,'selectedIndex',{configurable:true,get:function(){return SD.get.call(sel)},set:function(v){SD.set.call(sel,v);refresh(sel)}});
+  new MutationObserver(function(){refresh(sel);if(cur&&cur.sel===sel)render(inp.value)}).observe(sel,{childList:true,subtree:true,attributes:true,attributeFilter:['disabled','selected']});
+  inp.addEventListener('focus',function(){clearTimeout(tm);if(sel.disabled)return;try{inp.select()}catch(e){}open(sel,inp)});
+  inp.addEventListener('click',function(){if(!cur||cur.sel!==sel)open(sel,inp);else try{inp.select()}catch(e){}});
+  inp.addEventListener('input',function(e){e.stopPropagation();if(!cur||cur.sel!==sel)open(sel,inp);render(inp.value);place()});
+  inp.addEventListener('change',function(e){e.stopPropagation()});
+  inp.addEventListener('keydown',function(e){
+   var k=e.key;if(!cur||cur.sel!==sel){if(k==='ArrowDown'){open(sel,inp);e.preventDefault()}return}
+   if(k==='ArrowDown'||k==='ArrowUp'){e.preventDefault();var n=cur.items.length;if(!n)return;cur.idx=k==='ArrowDown'?(cur.idx+1)%n:(cur.idx<=0?n-1:cur.idx-1);hl(true)}
+   else if(k==='Enter'){e.preventDefault();if(cur.idx<0&&cur.items.length===1)cur.idx=0;if(cur.idx>-1&&cur.items[cur.idx])pick(cur.items[cur.idx]);else settle(sel,inp)}
+   else if(k==='Escape'){e.preventDefault();close();refresh(sel);inp.blur()}
+   else if(k==='Tab'){if(cur.idx>-1&&cur.items[cur.idx]&&inp.value.trim())pick(cur.items[cur.idx]);else settle(sel,inp)}
+  });
+  inp.addEventListener('blur',function(){clearTimeout(tm);tm=setTimeout(function(){if(cur&&cur.sel===sel)settle(sel,inp)},180)});
+  refresh(sel);
+ }
+ function scan(){Array.prototype.forEach.call(document.querySelectorAll('select.gin:not([data-sd])'),enhance)}
+ var pend=0;
+ new MutationObserver(function(){if(pend)return;pend=requestAnimationFrame(function(){pend=0;scan();if(cur&&!document.body.contains(cur.inp))close()})}).observe(document.body,{childList:true,subtree:true});
+ window.addEventListener('resize',place);window.addEventListener('scroll',place,true);
+ if(window.visualViewport)window.visualViewport.addEventListener('resize',place);
+ // clicking a <label for=...> of a smart dropdown focuses its text box
+ document.addEventListener('click',function(e){var l=e.target&&e.target.closest?e.target.closest('label[for]'):null;if(!l)return;var s=document.getElementById(l.getAttribute('for'));if(s&&s._sd&&e.target!==s._sd.inp){s._sd.inp.focus()}});
+ scan();
 })();
 </script>
 </body>
