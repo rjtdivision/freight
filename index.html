@@ -1029,7 +1029,7 @@ $('ssb').onclick=function(){
  .then(function(r){return r.json()}).then(function(j){
   if(!j||!j.ok)throw new Error('SRV:'+((j&&j.error)||'failed'));
   if(j.duplicate||j.updated){msg('DUPLICATE ENTRY - NOT SAVED',true);dupPopup(rid)}
-  else if(j.duplicate===false)msg('SAVED TO GOOGLE SHEET');
+  else if(j.duplicate===false){msg('SAVED TO GOOGLE SHEET');sokPop('SUBMITTED SUCCESSFULLY','RAKE DETAILS SAVED TO GOOGLE SHEET. NEXT: INWARD TALLY.',function(){go({t:'INWARD',s:'tally'})})}
   else msg('SCRIPT IS OUTDATED - DEPLOY THE NEW VERSION IN APPS SCRIPT',true);
  }).catch(function(e){var m=String(e&&e.message||'');msg(m.indexOf('SRV:')===0?'NOT SAVED - '+m.slice(4).toUpperCase().slice(0,80):'NOT SAVED - CHECK INTERNET AND TRY AGAIN',true)}).then(function(){btn.disabled=false});
 };
@@ -1150,7 +1150,7 @@ function processManual(){
   .then(function(r){return r.json()}).then(function(j){
    if(!j||!j.ok)throw new Error('SRV:'+((j&&j.error)||'failed'));
    if(j.duplicate||j.updated){msg('DUPLICATE ENTRY - NOT SAVED',true);dupPopup(rid)}
-   else if(j.duplicate===false)msg('SAVED TO GOOGLE SHEET');
+   else if(j.duplicate===false){msg('SAVED TO GOOGLE SHEET');sokPop('SUBMITTED SUCCESSFULLY','RAKE DETAILS SAVED TO GOOGLE SHEET. NEXT: INWARD TALLY.',function(){go({t:'INWARD',s:'tally'})})}
    else msg('SCRIPT IS OUTDATED - DEPLOY THE NEW VERSION IN APPS SCRIPT',true);
   }).catch(function(e){var m=String(e&&e.message||'');msg(m.indexOf('SRV:')===0?'NOT SAVED - '+m.slice(4).toUpperCase().slice(0,80):'NOT SAVED - CHECK INTERNET AND TRY AGAIN',true)}).then(function(){btn.disabled=false});
  };
@@ -1202,7 +1202,7 @@ function renderCSV(f,txt){
 }
 function showUpload(){
  var gl=document.getElementById('glist');
- gl.classList.add('wide');document.querySelector('main').classList.add('top');
+ gl.classList.add('wide','pl');document.querySelector('main').classList.add('top');
  gl.innerHTML='<h3>UPLOAD WGN NO.</h3><div class="upc"><div class="gpanel"><div class="uins"><div class="uih">&#9888; INSTRUCTION</div><p>Upload here the <b>Vehicle Guidance</b> file of the rake, downloaded from <b>Loads on Run</b> in the <b>FOIS Web Portal</b>.</p></div><label class="drop" for="csvIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0l-4 4m4-4l4 4M4 20h16"/></svg><span id="fname">CHOOSE .CSV FILE</span></label><input type="file" id="csvIn" class="vh" accept=".csv,text/csv"><div id=stwrap></div><div id="umsg" class="umsg"></div><div class="urow" id=urow hidden><button type="button" class="gbtn" id="ubk">BACK</button><button type="button" class="gbtn pri" id="usb">SUBMIT</button></div></div><div class="orsep"><span>OR &nbsp;-&nbsp; PASTE WAGON LIST</span></div><div class="gpanel"><div class="uins alt"><p style="margin-top:0">Copy <b>RLY, TYPE and WAGON NO.</b> (3 columns) from Excel and paste in the box below, one wagon per line. Other details will be entered manually.</p></div><textarea id="pasteBox" class="pbox" spellcheck="false" autocapitalize="characters" placeholder="SC&#9;BCNAM1&#9;30099764385&#10;NF&#9;BCNAM1&#9;30059962257&#10;NE&#9;BCNAHSM1&#9;31042419307"></textarea><div id="xmsg" class="umsg"></div><div class="urow"><span id="pcnt" class="pcnt">WAGONS : 0</span><button type="button" class="gbtn" id="pclr">CLEAR</button><button type="button" class="gbtn pri" id="psub">SUBMIT</button></div></div><div id="ures"></div></div>';
  var inp=document.getElementById('csvIn');
  var pb=document.getElementById('pasteBox'),pc=document.getElementById('pcnt'),px=document.getElementById('xmsg');
@@ -1480,7 +1480,7 @@ function bindTally(){
     if(j&&j.dn){TL.dn=j.dn;upd()}
     if(!j||!j.ok)throw new Error('SRV:'+((j&&j.error)||'failed'));
     if(!j.deliveryNo)throw new Error('SRV:SCRIPT IS OUTDATED - DEPLOY THE NEW VERSION IN APPS SCRIPT');
-    var was=TL.orig;done();reset();msg((was?'UPDATED':'SAVED')+' - DELIVERY NO. '+j.deliveryNo);
+    var was=TL.orig;done();reset();msg((was?'UPDATED':'SAVED')+' - DELIVERY NO. '+j.deliveryNo);sokPop(was?'UPDATED SUCCESSFULLY':'SUBMITTED SUCCESSFULLY','INWARD TALLY SAVED TO GOOGLE SHEET. DELIVERY NO. '+j.deliveryNo+(TL.edit?'':'. NEXT: PLACEMENT PARTICULARS.'),function(){if(!TL.edit)go({t:'INWARD',s:'plc'})});
     fetch(RAKE_API+'?action=get&id='+encodeURIComponent(rid)+'&t='+Date.now()).then(function(r){return r.json()}).then(function(k){if(k&&k.data&&document.getElementById('rkSel').value===rid){TL.rake=k.data;TL.dn=k.dn||TL.dn;tList();upd()}}).catch(function(){});
    }).catch(function(e){var m=String(e&&e.message||'');done(m.indexOf('SRV:')===0?'NOT SAVED - '+m.slice(4).toUpperCase().slice(0,80):'NOT SAVED - CHECK INTERNET AND TRY AGAIN')});
   });
@@ -1501,7 +1501,7 @@ function bindTally(){
 }
 function showTally(){
  var gl=document.getElementById('glist');
- gl.classList.remove('wide');document.querySelector('main').classList.remove('top');
+ gl.classList.add('wide','pl');document.querySelector('main').classList.add('top');
  TL={};
  gl.innerHTML='<h3>INWARD TALLY</h3><div class=gpanel><div class=stl>SELECT RAKE ID</div><select id=rkSel class=gin disabled><option value="" selected disabled>LOADING...</option></select><div id=tmsg class=umsg></div><div id=rkInfo></div><div id=tlist></div><div id=tform class=wcw></div></div>';
  gl.hidden=false;document.querySelector('.card').hidden=true;
@@ -1564,7 +1564,7 @@ function sokPop(title,text,onClose){
  o.hidden=false;
  var done=false,close=function(){if(done)return;done=true;o.hidden=true;if(onClose)onClose()};
  document.getElementById('tcOk').onclick=close;
- o.onclick=function(e){if(e.target===o)close()};
+ o.onclick=function(){};
  document.getElementById('tcOk').focus();
 }
 function plPop(title,text,onOk){
@@ -1694,7 +1694,7 @@ function plTable(box,d,lines,warn,rid,edit){
    if(!j.saved)throw new Error('SRV:SCRIPT IS OUTDATED - DEPLOY THE NEW VERSION IN APPS SCRIPT');
    out.forEach(function(p,i){var x=w[i];if(x){x.PLACEMENT_DATE=p.DATE;x.PLACEMENT_TIME=p.TIME;x.LINE=p.LINE}});delete d.PLACEMENT;if(!edit)d.STATUS='PLACED';
    bs.disabled=bc.disabled=false;var ul={};out.forEach(function(p){ul[String(p.LINE).trim().toUpperCase()]=1});
-   msg('SAVED - PLACEMENT OF '+out.length+' WAGON(S)'+(edit?' - STATUS NOT CHANGED':' - STATUS: PLACED')+(Object.keys(ul).length<2?' | ONE LINE ONLY - NO SHUNTING CHARGE':''));
+   sokPop(edit?'UPDATED SUCCESSFULLY':'SUBMITTED SUCCESSFULLY','PLACEMENT OF '+out.length+' WAGON(S) SAVED TO GOOGLE SHEET.'+(edit?' STATUS NOT CHANGED.':' STATUS: PLACED. NEXT: W.T.R.'),function(){if(!edit)go({t:'INWARD',s:'wtr'})});msg('SAVED - PLACEMENT OF '+out.length+' WAGON(S)'+(edit?' - STATUS NOT CHANGED':' - STATUS: PLACED')+(Object.keys(ul).length<2?' | ONE LINE ONLY - NO SHUNTING CHARGE':''));
   }).catch(function(x){var m=String(x&&x.message||'');bs.disabled=bc.disabled=false;msg(m.indexOf('SRV:')===0?'NOT SAVED - '+m.slice(4).toUpperCase().slice(0,80):'NOT SAVED - CHECK INTERNET AND TRY AGAIN',true)});
  };
 }
@@ -1941,13 +1941,13 @@ function wtrBind(d,rid,M,edit){
    if(!j||!j.ok)throw new Error('SRV:'+((j&&j.error)||'failed'));
    if(!j.saved||j.amount==null)throw new Error('SRV:SCRIPT IS OUTDATED - DEPLOY THE NEW VERSION IN APPS SCRIPT');
    d.RELEASE_DATE=rd.value;d.RELEASE_TIME=rt.value;d.NET_DETENTION=R.net;d.DEMURRAGE_HRS=R.hrs;d.DEMURRAGE_AMOUNT=j.amount;if(!edit)d.STATUS='RELEASED';
-   bs.disabled=false;M('SAVED - DEMURRAGE Rs. '+fmtRs(j.amount)+(edit?' - STATUS NOT CHANGED':' - STATUS: RELEASED'));sokPop(edit?'UPDATED SUCCESSFULLY':'SUBMITTED SUCCESSFULLY','DEMURRAGE Rs. '+fmtRs(j.amount)+' SAVED TO GOOGLE SHEET.'+(edit?' STATUS NOT CHANGED.':' STATUS: RELEASED.'),function(){var c=SF[C];if(c&&c.s==='wtr')showWtr()});
+   bs.disabled=false;M('SAVED - DEMURRAGE Rs. '+fmtRs(j.amount)+(edit?' - STATUS NOT CHANGED':' - STATUS: RELEASED'));sokPop(edit?'UPDATED SUCCESSFULLY':'SUBMITTED SUCCESSFULLY','DEMURRAGE Rs. '+fmtRs(j.amount)+' SAVED TO GOOGLE SHEET.'+(edit?' STATUS NOT CHANGED.':' STATUS: RELEASED.'),function(){if(!edit)go({t:'INWARD',s:'db'})});
   }).catch(function(x){var m=String(x&&x.message||'');bs.disabled=false;M(m.indexOf('SRV:')===0?'NOT SAVED - '+m.slice(4).toUpperCase().slice(0,80):'NOT SAVED - CHECK INTERNET AND TRY AGAIN',true)});
  };
 }
 function showWtr(){
  var gl=document.getElementById('glist'),$=function(x){return document.getElementById(x)},tok=++WTT,cache={};
- gl.classList.remove('wide','pl');document.querySelector('main').classList.remove('top');
+ gl.classList.add('wide','pl');document.querySelector('main').classList.add('top');
  gl.innerHTML='<h3>W.T.R.</h3><div class=gpanel><div class=stl>SELECT RAKE ID</div><select id=wtSel class=gin disabled><option value="" selected disabled>LOADING...</option></select><div id=wtm class=umsg></div><div id=wtInfo class=wcw></div></div>';
  gl.hidden=false;document.querySelector('.card').hidden=true;
  var M=function(t,e){var m=$('wtm');if(m&&tok===WTT){m.textContent=t;m.className='umsg'+(e?' err':'')}};
@@ -2715,6 +2715,15 @@ function dbPanel(d,ty){
   +(nw?'':'<tr><td>WHARFAGE AMOUNT (Rs.)</td><td><input id=dbW class=gin type=text inputmode=decimal maxlength=11 autocomplete=off placeholder="0" aria-label="Wharfage amount"></td></tr>')+'</table>'
   +'<div class=urow style="margin-top:14px"><button type=button class="gbtn pri" id=dbSub>SUBMIT</button></div>';
 }
+function wzAsk(ok){
+ var o=document.getElementById('tcf');if(!o){o=document.createElement('div');o.id='tcf';document.body.appendChild(o)}
+ o.innerHTML='<div class=dc role=alertdialog aria-modal=true aria-labelledby=tcT><div class=di><svg viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2.4 stroke-linecap=round stroke-linejoin=round><path d="M12 7v6"></path><path d="M12 17h.01"></path></svg></div><h3 id=tcT>WHARFAGE NOT ENTERED</h3><p style="font-size:12.5px;line-height:1.6;letter-spacing:.06em;color:var(--text)">YOU HAVE NOT ENTERED WHARFAGE AMOUNT, SO WHARFAGE CHARGE WILL BE TAKEN AS Rs. 0. (WHARFAGE IS APPLICABLE ONLY FOR GOODS SHED.) CONFIRM?</p><div class=urow><button type=button class=gbtn id=wzN>CANCEL</button><button type=button class="gbtn pri" id=wzY>CONFIRM</button></div></div>';
+ o.hidden=false;
+ document.getElementById('wzN').onclick=function(){o.hidden=true};
+ document.getElementById('wzY').onclick=function(){o.hidden=true;ok()};
+ o.onclick=function(e){if(e.target===o)o.hidden=true};
+ document.getElementById('wzY').focus();
+}
 function dbBind(d,rid,M,nw){
  var $=function(x){return document.getElementById(x)},w=$('dbW'),bs=$('dbSub');
  if(w)w.oninput=function(){
@@ -2724,6 +2733,7 @@ function dbBind(d,rid,M,nw){
  };
  bs.onclick=function(){
   var x=nw?'0':w.value.trim();
+  if(x===''&&!nw){wzAsk(function(){w.value='0';bs.onclick()});return}
   if(!/^\d{1,8}(\.\d{1,2})?$/.test(x)){w.classList.add('bad');M('ENTER WHARFAGE AMOUNT (NUMBERS ONLY, MAX 2 DECIMALS)',true);return}
   if(!/^https:\/\//.test(RAKE_API)){M('INWARD_NO SHEET NOT CONNECTED',true);return}
   var n=Number(x),t=new Date(),p=function(q){return String(q).padStart(2,'0')},
@@ -2740,7 +2750,7 @@ function dbBind(d,rid,M,nw){
 }
 function showDelivery(){
  var gl=document.getElementById('glist'),$=function(x){return document.getElementById(x)},tok=++DBT,cache={};
- gl.classList.remove('wide','pl');document.querySelector('main').classList.remove('top');
+ gl.classList.add('wide','pl');document.querySelector('main').classList.add('top');
  gl.innerHTML='<h3>DELIVERY BOOK</h3><div class=gpanel><div class=stl>SELECT RAKE ID</div><select id=dbSel class=gin disabled><option value="" selected disabled>LOADING...</option></select><div id=dbm class=umsg></div><div id=dbInfo class=wcw></div></div>';
  gl.hidden=false;document.querySelector('.card').hidden=true;
  var M=function(t,e){var m=$('dbm');if(m&&tok===DBT){m.textContent=t;m.className='umsg'+(e?' err':'')}};
@@ -3987,9 +3997,9 @@ function show(k){
   gl.hidden=false;card.hidden=true;return;
  }
  if(k==="FIGURES"){
-  var fi=[['AP - PERIODICAL','<path d="M4 20V10m6 10V4m6 16v-7m4 7H2"/>'],['AP - MONTHLY','<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4m8-4v4"/>'],['INWARD FIGURES','<path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v3h16v-3"/>'],['DEMMURAGE STATEMENT','<path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6"/>'],['WHARFAGE STATEMENT','<path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6"/>'],['SHUNTING CHARGE STATEMENT','<path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6"/>']];
+  var fi=[['AP - PERIODICAL','<path d="M4 20V10m6 10V4m6 16v-7m4 7H2"/>'],['AP - MONTHLY','<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4m8-4v4"/>'],['INWARD FIGURES','<path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v3h16v-3"/>'],['DEMMURAGE STATEMENT','<path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6"/>'],['WHARFAGE STATEMENT','<path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6"/>'],['SHUNTING CHARGE STATEMENT','<path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6"/>'],['DETENTION CHARGE STATEMENT','<path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6"/>'],['STABLING CHARGE STATEMENT','<path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6"/>']];
   gl.innerHTML='<h3>FIGURES</h3>'+fi.map(function(i){return '<button class="gbtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+i[1]+'</svg><span>'+i[0]+'</span></button>'}).join("");
-  gl.querySelectorAll(".gbtn").forEach(function(g,i){g.onclick=i===0?function(){go({t:'FIGURES',s:'ap'})}:i===2?function(){go({t:'FIGURES',s:'ic'})}:i>2?function(){go({t:'FIGURES',s:['ds','ws','ss'][i-3]})}:toast});
+  gl.querySelectorAll(".gbtn").forEach(function(g,i){if(i<2){g.disabled=true;g.title='DISABLED';return}g.onclick=i===2?function(){go({t:'FIGURES',s:'ic'})}:i<6?function(){go({t:'FIGURES',s:['ds','ws','ss'][i-3]})}:toast});
   gl.hidden=false;card.hidden=true;return;
  }
  if(k==="OUTWARD"){
@@ -4885,6 +4895,11 @@ function dashLoad(force){
   var a=g.getAttribute('data-go').split('|');go({t:a[0],s:a[1]});
  });
  setTimeout(function(){try{if(SF[C]&&SF[C].t==='HOME'&&!SF[C].s&&USER)show('HOME');if(USER)dashLoad(true)}catch(e){}},0);
+})();
+
+// always show BACK arrow in front of the page title (re-added whenever a screen is redrawn)
+(function(){var g=document.getElementById('glist');if(!g)return;var p=0;
+ new MutationObserver(function(){if(p)return;p=setTimeout(function(){p=0;if(!g.hidden&&!g.querySelector('.bk'))updateBack()},0)}).observe(g,{childList:true});
 })();
 </script>
 </body>
