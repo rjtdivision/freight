@@ -843,6 +843,8 @@ em.prov{display:block;font-style:normal;font-size:9px;font-weight:800;letter-spa
 <body>
 
 <style id="crfix">
+.fht.bf td:last-child,.fht.bf th:last-child{width:48%}.fht.bf input{text-align:left;text-transform:uppercase}.fht.bf td:nth-child(2){color:var(--muted);font-size:12px}
+.ifc small,.inf td.l small{display:block}
 .hmb{display:none}
 .hsd{display:inline-block;color:#9FDCEB;font-weight:700;letter-spacing:.05em;white-space:nowrap;font-size:clamp(9px,3.1vw,13px)}
 @media (max-width:600px){
@@ -996,7 +998,7 @@ function render(s){
  var ks=Object.keys(icons);
  nav.querySelectorAll('button').forEach(function(b,i){b.classList.toggle('on',ks[i]===s.t)});
  title.textContent=s.t;show(s.t);
- if(s.t==='EDIT DATA'||(s.s==='ed'&&(s.t==='ADMIN'||s.t==='SUPER ADMIN')))showEditData();else if(s.s==='stamp')showStamp();else if(s.s==='upload')showUpload();else if(s.s==='fh')showFreeHours();else if(s.s==='sp')showStationProfile();else if(s.s==='cc')showCommodityClass();else if(s.s==='tally')showTally();else if(s.s==='plc')showPlacement();else if(s.s==='wtr')showWtr();else if(s.s==='db')showDelivery();else if(s.t==='INWARD'&&/^m[0-5]$/.test(s.s))showMemo(+s.s.slice(1));else if(s.s==='al'&&isAdm())showActLog();else if(s.s==='ud'&&isAdm())showUserList();else if(s.s==='dr'&&isAdm())showDemRate();else if(s.s==='sc'&&isAdm())showShuntRate();else if(s.s==='en'&&isAdm())showEntries();else if(s.s==='uf'&&isAdm())showUploadFigures();else if(s.s==='ax'&&isAdm())showAppAccess();else if(s.s==='imp'&&isAdm())showImport();else if(s.t==='FIGURES'&&s.s==='ap')showApPeriodical();else if(s.t==='FIGURES'&&s.s==='if')showInwardFig();else if(s.t==='FIGURES'&&s.s==='ic')showInwardFig('c');else if(s.t==='FIGURES'&&s.s==='as')showAdvStmt();else if(s.t==='FIGURES'&&/^(ds|ws|ss)$/.test(s.s))showChgStmt(s.s,s.fy);
+ if(s.t==='EDIT DATA'||(s.s==='ed'&&(s.t==='ADMIN'||s.t==='SUPER ADMIN')))showEditData();else if(s.s==='stamp')showStamp();else if(s.s==='bif')showBif();else if(s.s==='upload')showUpload();else if(s.s==='fh')showFreeHours();else if(s.s==='sp')showStationProfile();else if(s.s==='cc')showCommodityClass();else if(s.s==='tally')showTally();else if(s.s==='plc')showPlacement();else if(s.s==='wtr')showWtr();else if(s.s==='db')showDelivery();else if(s.t==='INWARD'&&/^m[0-5]$/.test(s.s))showMemo(+s.s.slice(1));else if(s.s==='al'&&isAdm())showActLog();else if(s.s==='ud'&&isAdm())showUserList();else if(s.s==='dr'&&isAdm())showDemRate();else if(s.s==='sc'&&isAdm())showShuntRate();else if(s.s==='en'&&isAdm())showEntries();else if(s.s==='uf'&&isAdm())showUploadFigures();else if(s.s==='ax'&&isAdm())showAppAccess();else if(s.s==='imp'&&isAdm())showImport();else if(s.t==='FIGURES'&&s.s==='ap')showApPeriodical();else if(s.t==='FIGURES'&&s.s==='if')showInwardFig();else if(s.t==='FIGURES'&&s.s==='ic')showInwardFig('c');else if(s.t==='FIGURES'&&s.s==='as')showAdvStmt();else if(s.t==='FIGURES'&&/^(ds|ws|ss)$/.test(s.s))showChgStmt(s.s,s.fy);
  else if(s.s==='result'){if(UW.manual)processManual();else if(UW.rows.length&&UW.station)processWgn(UW.station);else showUpload()}
  NP=false;updateBack();
 }
@@ -2029,6 +2031,15 @@ function ccLoad(){
   return j.items;
  });
 }
+function bifLoad(){
+ return fetch(COMMODITY_API+'?action=bifList&t='+Date.now()).then(function(r){return r.json()}).then(function(j){
+  if(!j||!j.ok)throw new Error('SRV:'+((j&&j.error)||'failed'));
+  if(!Array.isArray(j.items))throw new Error('SRV:SCRIPT IS OUTDATED - DEPLOY THE NEW VERSION IN APPS SCRIPT');
+  var m={};j.items.forEach(function(x){var st=String(x.station||'').trim().toUpperCase(),c=String(x.code||'').trim().toUpperCase(),g=String(x.grp||'').trim().toUpperCase();if(st&&c&&g){(m[st]=m[st]||{})[c]=g}});
+  try{localStorage.setItem('bifcache',JSON.stringify(m))}catch(e){}
+  return m;
+ });
+}
 function ccErr(e){var m=String(e&&e.message||'');return m.indexOf('SRV:')===0?m.slice(4).toUpperCase().slice(0,80):'CHECK INTERNET AND TRY AGAIN'}
 function tallyClass(id){
  var c=document.getElementById('cls');if(!c)return;
@@ -2193,8 +2204,8 @@ function showInwardFig(mode){
  var cmN=function(v){return String(v==null?'':v).trim().toUpperCase().replace(/\s+/g,' ')||'NOT SPECIFIED'};
  var ALLC='\u0001ALL';
  var CK='inwFig4_'+(isAdm()?'ALL':String(USER&&USER.station||'').trim().toUpperCase());
- var MAP={},SEL=-1,CSEL=null,CLS={},CLSD=!CMW,CCE=false;
- var cl=function(x){return CMW?(CLS[x.cm]||(CCE?x.cm:'NOT DEFINED')):x.cm};
+ var MAP={},SEL=-1,CSEL=null,BIF={},CLSD=!CMW,CCE=false;
+ var cl=function(x){if(!CMW)return x.cm;var b=BIF[String(x.to||'').trim().toUpperCase()];return (b&&b[x.cm])||x.cm};
  var recs=function(){var a=[];for(var k in MAP)if(MAP[k]&&MAP[k].key)a.push(MAP[k]);return a};
  var fyRecs=function(){var lo=INFFY*12+3,hi=(INFFY+1)*12+2;return recs().filter(function(x){var v=x.yy*12+x.mo;return v>=lo&&v<=hi})};
  var sum=function(a){var s={r:0,w:0,wt:0,fr:0,gs:0,tt:0,dh:0,da:0,wh:0};a.forEach(function(x){s.r++;s.w+=x.w;s.wt+=x.wt;s.fr+=x.fr;s.gs+=x.gs;s.tt+=x.tt;s.dh+=x.dh;s.da+=x.da;s.wh+=x.wh});return s};
@@ -2210,10 +2221,10 @@ function showInwardFig(mode){
   var T=$('ifT');if(!T||tok!==INFN)return;SEL=-1;CSEL=null;
   var g={},all=fyRecs();all.forEach(function(x){(g[cl(x)]=g[cl(x)]||[]).push(x)});
   var ks=Object.keys(g).sort(function(a,b){return sum(g[b]).wt-sum(g[a]).wt||(a<b?-1:1)});
-  var h=head('COMMODITY CLASS',fyT());
+  var h=head('COMMODITY',fyT());
   if(!ks.length)h+='<tr><td colspan=10>NO RAKES IN THIS FINANCIAL YEAR</td></tr>';
-  ks.forEach(function(k,i){h+='<tr class=ifc data-i='+i+'><td class=l>'+esc(k)+'</td>'+cells(sum(g[k]),g[k].length)+'</tr>'});
-  h+='</tbody><tfoot><tr class=ift><td class=l>TOTAL</td>'+cells(sum(all),all.length)+'</tr></tfoot></table><div class=infn>TAP A CLASS OR TOTAL TO SEE MONTH WISE</div>';
+  ks.forEach(function(k,i){var cd={},cs=[];g[k].forEach(function(x){if(!cd[x.cm]){cd[x.cm]=1;cs.push(x.cm)}});cs.sort();h+='<tr class=ifc data-i='+i+'><td class=l>'+esc(k)+((cs.length>1||cs[0]!==k)?'<small>'+esc(cs.join(', '))+'</small>':'')+'</td>'+cells(sum(g[k]),g[k].length)+'</tr>'});
+  h+='</tbody><tfoot><tr class=ift><td class=l>TOTAL</td>'+cells(sum(all),all.length)+'</tr></tfoot></table><div class=infn>TAP A COMMODITY OR TOTAL TO SEE MONTH WISE</div>';
   T.innerHTML=h;
   T.querySelectorAll('tr.ifc').forEach(function(tr){tr.onclick=function(){drawYear(ks[+tr.getAttribute('data-i')])}});
   T.querySelector('tr.ift').onclick=function(){drawYear(ALLC)};
@@ -2221,7 +2232,7 @@ function showInwardFig(mode){
  var drawYear=function(cm){
   var T=$('ifT');if(!T||tok!==INFN)return;SEL=-1;CSEL=cm||null;
   if(CMW&&!cm){drawComm();return}
-  var by=byMonth(cm),all=[],i,h=(cm?'<button type=button class=infb id=ifb>&#8592; CLASS WISE</button>':'')+head('MONTH',fyT()+(cm?' | '+(cm===ALLC?'ALL CLASSES':cm):''));
+  var by=byMonth(cm),all=[],i,h=(cm?'<button type=button class=infb id=ifb>&#8592; COMMODITY WISE</button>':'')+head('MONTH',fyT()+(cm?' | '+(cm===ALLC?'ALL COMMODITIES':cm):''));
   for(i=0;i<12;i++){var s=sum(by[i]);all=all.concat(by[i]);h+='<tr class="'+(s.r?'ifc':'ife')+'" data-i='+i+'><td class=l>'+mKey(i).t+'</td>'+cells(s,s.r)+'</tr>'}
   h+='</tbody><tfoot><tr><td class=l>TOTAL</td>'+cells(sum(all),all.length)+'</tr></tfoot></table><div class=infn>TAP A MONTH TO SEE ITS RAKES</div>';
   T.innerHTML=h;
@@ -2231,7 +2242,7 @@ function showInwardFig(mode){
  var drawMonth=function(i,cm){
   var T=$('ifT');if(!T||tok!==INFN)return;SEL=i;CSEL=cm||null;
   var a=relSortItems(byMonth(cm)[i].slice().sort(function(x,y){return x.key<y.key?1:x.key>y.key?-1:0}));
-  var h='<button type=button class=infb id=ifb>&#8592; '+(cm?(cm===ALLC?'TOTAL':esc(cm))+' MONTHS':'ALL MONTHS')+'</button>'+head('RAKE / DATE',mKey(i).t+' | '+who()+(cm?' | '+(cm===ALLC?'ALL CLASSES':cm):''));
+  var h='<button type=button class=infb id=ifb>&#8592; '+(cm?(cm===ALLC?'TOTAL':esc(cm))+' MONTHS':'ALL MONTHS')+'</button>'+head('RAKE / DATE',mKey(i).t+' | '+who()+(cm?' | '+(cm===ALLC?'ALL COMMODITIES':cm):''));
   a.forEach(function(x){h+='<tr><td class=l><b>'+esc(x.from)+' &#10140; '+esc(x.to)+'</b><small>PL '+esc(x.pd)+' | REL '+esc(x.rl||x.pd)+(x.rl?'':' (NOT RELEASED)')+(x.inv?' | INV '+esc(x.inv):'')+' | '+esc(x.cm)+'</small></td>'+cells(x,1)+'</tr>'});
   h+='</tbody><tfoot><tr><td class=l>TOTAL</td>'+cells(sum(a),a.length)+'</tr></tfoot></table>';
   T.innerHTML=h;$('ifb').onclick=function(){drawYear(cm)};
@@ -2265,7 +2276,7 @@ function showInwardFig(mode){
   if(force)MAP={};else{try{MAP=JSON.parse(localStorage.getItem(CK)||'{}')||{}}catch(e){MAP={}}}
   if(Object.keys(MAP).length)redraw();else $('ifT').innerHTML='';
   M('LOADING...');
-  if(CMW){CLSD=false;CCE=false;CLS={};(ccOk()?ccLoad():Promise.reject(new Error('x'))).then(function(items){items.forEach(function(x){CLS[String(x.code||'').trim().toUpperCase()]=String(x.cls||'').trim().toUpperCase()})}).catch(function(){CCE=true;M('COMMODITY CLASS NOT LOADED - SHOWING COMMODITY CODES',true)}).then(function(){CLSD=true;if(tok===INFN)redraw()})}
+  if(CMW){CLSD=false;CCE=false;try{BIF=JSON.parse(localStorage.getItem('bifcache')||'{}')||{}}catch(e){BIF={}}(ccOk()?bifLoad():Promise.reject(new Error('x'))).then(function(m){BIF=m}).catch(function(){CCE=true;M('COMMODITY GROUPS NOT LOADED - SHOWING SAVED GROUPS / COMMODITY CODES',true)}).then(function(){CLSD=true;if(tok===INFN)redraw()})}
   var st=isAdm()?'':String(USER&&USER.station||'').trim().toUpperCase();
   fast(st).then(function(done){if(done)return;return fetch(recentUrl(st)+'&t='+Date.now()).then(function(r){return r.json()}).then(function(j){
    if(tok!==INFN||!$('ifT'))return;
@@ -3311,6 +3322,62 @@ function stampLoad(cb){
  }).catch(function(){});
 }
 document.addEventListener('visibilitychange',function(){if(!document.hidden&&typeof USER!=='undefined'&&USER)stampLoad()});
+function showBif(){
+ var gl=document.getElementById('glist'),$=function(x){return document.getElementById(x)},st=USER&&USER.station?String(USER.station).trim().toUpperCase():'';
+ if(st==='ALL')st='';
+ var adm=isAdm()||!st,seq=0,orig={},CL={};
+ gl.classList.remove('wide');document.querySelector('main').classList.remove('top');
+ gl.innerHTML='<h3>COMMODITY BIFURCATION</h3><div class=gpanel><div class=umsg>TYPE A GROUP NAME AGAINST EACH COMMODITY CODE (E.G. FOOD GRAIN). CODES WITH THE SAME GROUP NAME ARE SHOWN TOGETHER IN INWARD FIGURES. LEAVE BLANK TO SHOW THE CODE ITSELF.</div>'
+  +(adm?'<div class=fld><div class=stl>STATION CODE</div><input id=bfst class=gin type=text maxlength=11 autocomplete=off placeholder=\"E.G. HAPA\"></div>':'<div class=umsg style=\"font-weight:900\">STATION : '+esc(st)+'</div>')
+  +'<div id=bfm class=umsg></div><div id=bft></div><div class=urow><button type=button class=\"gbtn pri\" id=bfs disabled>SAVE</button></div></div>';
+ gl.hidden=false;document.querySelector('.card').hidden=true;
+ var M=function(t,e){var m=$('bfm');if(m){m.textContent=t;m.className='umsg'+(e?' err':'')}},
+  clean=function(v){return String(v||'').toUpperCase().replace(/[^A-Z0-9 \/.\-()&_]/g,'').replace(/\s{2,}/g,' ').slice(0,30)},
+  ins=function(){return [].slice.call(document.querySelectorAll('#bft input'))},
+  dirty=function(){var b=$('bfs');if(b)b.disabled=!ins().some(function(i){return i.value.trim()!==(orig[i.getAttribute('data-c')]||'')})},
+  draw=function(codes){
+   if(!codes.length){$('bft').innerHTML='';M(st?'NO COMMODITY CODES FOUND FOR '+st:'ENTER STATION CODE TO LOAD ITS COMMODITIES',!st);$('bfs').disabled=true;return}
+   $('bft').innerHTML='<table class=\"fht bf\"><tr><th>CODE</th><th>CLASS</th><th>GROUP NAME</th></tr>'+codes.map(function(c){return '<tr><td>'+esc(c)+'</td><td>'+esc(CL[c]||'--')+'</td><td><input class=gin type=text maxlength=30 autocomplete=off autocapitalize=characters spellcheck=false data-c=\"'+esc(c)+'\" value=\"'+esc(orig[c]||'')+'\"></td></tr>'}).join('')+'</table>';
+   $('bfs').disabled=true;
+  },
+  load=function(){
+   var n=++seq;orig={};CL={};$('bft').innerHTML='';$('bfs').disabled=true;
+   if(!st){draw([]);return}
+   if(!ccOk()||!/^https:\/\//.test(RAKE_API)){M('NOT CONNECTED',true);return}
+   M('LOADING...');
+   var pCodes=fetch(RAKE_API+'?action=inwardFig&station='+encodeURIComponent(st)+'&t='+Date.now()).then(function(r){return r.json()}).then(function(f){
+     if(!(f&&f.ok&&f.fig===true&&Array.isArray(f.items)))throw new Error('SRV:SCRIPT IS OUTDATED - DEPLOY THE NEW VERSION IN APPS SCRIPT');
+     var a={};f.items.forEach(function(x){var c=String(x.cm||'').trim().toUpperCase().replace(/\s+/g,' ');if(c&&c!=='NOT SPECIFIED')a[c]=1});return Object.keys(a)}).catch(function(e){return {err:e}}),
+    pCls=ccLoad().then(function(a){var m={};a.forEach(function(x){m[String(x.code||'').trim().toUpperCase()]=String(x.cls||'').trim().toUpperCase()});return m}).catch(function(){return {}}),
+    pBif=bifLoad().then(function(m){return {m:m}}).catch(function(e){return {err:e}});
+   Promise.all([pCodes,pCls,pBif]).then(function(r){
+    if(n!==seq||!$('bft'))return;
+    var codes=Array.isArray(r[0])?r[0].slice():[],bm=r[2].m?(r[2].m[st]||{}):null;
+    CL=r[1];
+    if(!bm){try{bm=(JSON.parse(localStorage.getItem('bifcache')||'{}')||{})[st]||{}}catch(e){bm={}}}
+    Object.keys(bm).forEach(function(c){if(codes.indexOf(c)<0)codes.push(c);orig[c]=bm[c]});
+    codes.sort();draw(codes);
+    if(r[2].err)M(ccErr(r[2].err)+' - SAVED GROUPS COULD NOT BE LOADED',true);
+    else if(!Array.isArray(r[0]))M(ccErr(r[0].err)+' - SHOWING ONLY CODES WITH A SAVED GROUP',true);
+    else if(codes.length)M(codes.length+' COMMODITY CODES');
+   });
+  };
+ $('bft').oninput=function(e){var i=e.target;if(!i||i.tagName!=='INPUT')return;var b=i.value,v=clean(b);if(v!==b){var p=i.selectionStart;i.value=v;try{var q=Math.max(0,(p==null?v.length:p)-(b.length-v.length));i.setSelectionRange(q,q)}catch(x){}}dirty()};
+ if(adm){$('bfst').value=st;$('bfst').onchange=function(){st=clean(this.value).trim();if(st==='ALL')st='';this.value=st;load()}}
+ $('bfs').onclick=function(){
+  if(!st)return;var b=this,items=ins().map(function(i){return {code:i.getAttribute('data-c'),grp:clean(i.value).trim()}});
+  b.disabled=true;M('SAVING...');
+  fetch(COMMODITY_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'saveBif',station:st,items:items,email:USER&&USER.email})}).then(function(r){return r.json()}).then(function(j){
+   if(!j||!j.ok)throw new Error('SRV:'+(/UNKNOWN ACTION/i.test(String(j&&j.error))?'SCRIPT IS OUTDATED - DEPLOY THE NEW VERSION IN APPS SCRIPT':((j&&j.error)||'failed')));
+   var m={};try{m=JSON.parse(localStorage.getItem('bifcache')||'{}')||{}}catch(e){m={}}
+   m[st]={};items.forEach(function(x){if(x.grp){m[st][x.code]=x.grp;orig[x.code]=x.grp}else delete orig[x.code]});
+   try{localStorage.setItem('bifcache',JSON.stringify(m))}catch(e){}
+   ins().forEach(function(i){i.value=orig[i.getAttribute('data-c')]||''});
+   M('SAVED FOR ALL USERS OF '+st);dirty();
+  }).catch(function(e){M('NOT SAVED - '+ccErr(e),true);b.disabled=false});
+ };
+ load();
+}
 function showStamp(){
  var gl=document.getElementById('glist'),$=function(x){return document.getElementById(x)},st=USER&&USER.station?String(USER.station).trim().toUpperCase():'';if(st==='ALL')st='';var adm=isAdm()||!st;
  gl.classList.remove('wide');document.querySelector('main').classList.remove('top');
@@ -4037,7 +4104,7 @@ function show(k){
  var dsh=document.getElementById("dash");
  if(dsh){dsh.hidden=(k!=="HOME");if(k==="HOME"){document.querySelector("main").classList.add("top");try{dashLoad()}catch(e){}}}
  if(k==="ADMIN"){
-  var au=[['EDIT DATA','<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/>','ed'],['STAMP','<rect x="4" y="14" width="16" height="6" rx="1"/><path d="M8 14v-2.5a4 4 0 0 1 8 0V14M4 20h16"/>','stamp']];
+  var au=[['EDIT DATA','<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/>','ed'],['STAMP','<rect x="4" y="14" width="16" height="6" rx="1"/><path d="M8 14v-2.5a4 4 0 0 1 8 0V14M4 20h16"/>','stamp'],['COMMODITY BIFURCATION','<path d="M12 3v6m0 0l-6 5m6-5l6 5M6 14v6m12-6v6"/>','bif']];
   gl.innerHTML='<h3>ADMIN</h3>'+au.map(function(i){return '<button class="gbtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+i[1]+'</svg><span>'+i[0]+'</span></button>'}).join("");
   gl.querySelectorAll(".gbtn").forEach(function(g,k){g.onclick=function(){go({t:'ADMIN',s:au[k][2]})}});
   gl.hidden=false;card.hidden=true;return;
@@ -4308,7 +4375,7 @@ function cpOpen(){
 
 // ---- ACTIVITY LOG (client side) ----
 var _fetch=window.fetch.bind(window);
-var SUBN={ap:'AP - PERIODICAL',if:'INWARD FIGURES',ic:'INWARD FIGURES',as:'ADVANCE STATEMENT',ds:'DEMMURAGE STATEMENT',ws:'WHARFAGE STATEMENT',ss:'SHUNTING CHARGE STATEMENT',stamp:'STAMP',fh:'FREE HOURS',sp:'STATION PROFILE',cc:'COMMODITY CLASS',al:'ACTIVITY LOG',ud:'USER DETAILS',dr:'DEMURRAGE RATE',sc:'SHUNTING CHARGE',db:'DELIVERY BOOK',m0:'WAGON NO. PRINT',m1:'PLACEMENT MEMO',m2:'DEMMURAGE BILL',m3:'RELEASE MEMO',m4:'SHUNTING CHARGE MEMO',en:'EDIT / DELETE ENTRIES',ed:'EDIT DATA',uf:'UPLOAD FIGURES',imp:'IMPORT OLD DATA',upload:'UPLOAD WGN NO.',tally:'INWARD TALLY',plc:'PLACEMENT PARTICULARS',wtr:'W.T.R.',result:'WGN RESULT'};
+var SUBN={ap:'AP - PERIODICAL',if:'INWARD FIGURES',ic:'INWARD FIGURES',as:'ADVANCE STATEMENT',ds:'DEMMURAGE STATEMENT',ws:'WHARFAGE STATEMENT',ss:'SHUNTING CHARGE STATEMENT',stamp:'STAMP',bif:'COMMODITY BIFURCATION',fh:'FREE HOURS',sp:'STATION PROFILE',cc:'COMMODITY CLASS',al:'ACTIVITY LOG',ud:'USER DETAILS',dr:'DEMURRAGE RATE',sc:'SHUNTING CHARGE',db:'DELIVERY BOOK',m0:'WAGON NO. PRINT',m1:'PLACEMENT MEMO',m2:'DEMMURAGE BILL',m3:'RELEASE MEMO',m4:'SHUNTING CHARGE MEMO',en:'EDIT / DELETE ENTRIES',ed:'EDIT DATA',uf:'UPLOAD FIGURES',imp:'IMPORT OLD DATA',upload:'UPLOAD WGN NO.',tally:'INWARD TALLY',plc:'PLACEMENT PARTICULARS',wtr:'W.T.R.',result:'WGN RESULT'};
 function logAct(ev,detail){
  if(!AU.sess)return;
  try{_fetch(AUTH_API,{method:'POST',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'logActivity',sess:AU.sess,ip:AU.ip,event:ev,detail:String(detail||'').slice(0,300)})}).catch(function(){})}catch(e){}
