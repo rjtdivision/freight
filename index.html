@@ -843,6 +843,11 @@ em.prov{display:block;font-style:normal;font-size:9px;font-weight:800;letter-spa
 <body>
 
 <style id="crfix">
+#auth #agu{width:100%;height:50px;min-height:50px;margin:0;padding:0 14px;gap:10px;justify-content:center;align-items:center;border-radius:16px;font-size:12.5px;font-weight:800;letter-spacing:.06em;color:#fff;background:linear-gradient(135deg,#1B3A6B,#0A1F4D);border:1px solid rgba(120,200,255,.45);box-shadow:0 4px 12px rgba(0,20,60,.30);-webkit-backdrop-filter:none;backdrop-filter:none}
+#auth #agu svg{width:20px;height:20px;padding:0;background:none;border-radius:0;color:#5FD8F0;flex:none}
+#auth #agu span{flex:none;line-height:1}
+#auth #agu:hover{background:linear-gradient(135deg,#234A86,#0F2A63)}
+body.guestro .cyb{display:none!important}body.guestro .rzr,body.guestro td.rz{pointer-events:none;opacity:.65}
 .fht.bf td:last-child,.fht.bf th:last-child{width:48%}.fht.bf input{text-align:left;text-transform:uppercase}.fht.bf td:nth-child(2){color:var(--muted);font-size:12px}
 .ifc small,.inf td.l small{display:block}
 .hmb{display:none}
@@ -903,6 +908,12 @@ em.prov{display:block;font-style:normal;font-size:9px;font-weight:800;letter-spa
    <button type="submit" class="gbtn pri" id="alb">LOGIN</button>
    <div class="aor"><i></i><span>OR</span><i></i></div>
    <button type="button" class="gbtn ggl" id="agl"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.5-4.1 7-10.2 7-17.6z"/><path fill="#FBBC05" d="M10.5 28.7a14.5 14.5 0 0 1 0-9.4l-7.9-6.1a24 24 0 0 0 0 21.6l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg><span>SIGN IN / SIGN UP WITH GOOGLE</span></button>
+   <button type="button" class="gbtn ggl agu" id="agu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><span>LOGIN AS A GUEST (VIEW ONLY)</span></button>
+   <div id="agp" hidden style="margin-top:10px">
+    <div class="fld"><label class="stl" for="gst">SELECT STATION CODE</label><select id="gst" class="gin"></select></div>
+    <div id="agm" class="umsg"></div>
+    <div class="urow"><button type="button" class="gbtn" id="agx">CANCEL</button><button type="button" class="gbtn pri" id="agb" disabled>VIEW DATA</button></div>
+   </div>
    <div class="alnk"><span>NEW USER?</span><button type="button" id="asu">CREATE ACCOUNT</button></div>
   </form>
   <form id="rf" class="gpanel" hidden autocomplete="off" novalidate>
@@ -992,7 +1003,7 @@ function updateBack(){
 }
 function hpush(s){SF=SF.slice(0,C+1);SF.push(s);C++;try{if(HOK)history.pushState({i:C},'')}catch(e){}updateBack()}
 function render(s){
- if(s.t==='SUPER ADMIN'&&!isAdm()){s={t:'HOME',s:''};SF[C]=s}
+ if((s.t==='SUPER ADMIN'&&!isAdm())||(RO()&&roBlock(s))){s={t:'HOME',s:''};SF[C]=s}
  NP=true;
  logOpen(s);
  var ks=Object.keys(icons);
@@ -1002,7 +1013,7 @@ function render(s){
  else if(s.s==='result'){if(UW.manual)processManual();else if(UW.rows.length&&UW.station)processWgn(UW.station);else showUpload()}
  NP=false;updateBack();
 }
-function go(s){var c=SF[C];if(c&&c.t===s.t&&c.s===s.s)return;hpush(s);render(s)}
+function go(s){if(RO()&&roBlock(s)){roToast();return}var c=SF[C];if(c&&c.t===s.t&&c.s===s.s)return;hpush(s);render(s)}
 function nav2(d){
  var t=C+d;if(t<0||t>=SF.length)return;var c0=C;
  if(HOK){history.go(d);setTimeout(function(){if(C===c0){C=t;render(SF[C])}},300)}else{C=t;render(SF[C])}
@@ -4127,7 +4138,7 @@ function show(k){
  }
  if(k==="INWARD"){
   gl.innerHTML='<h3>INWARD</h3>'+inwardItems.map(function(i){return '<button class="gbtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="'+i[1]+'"/></svg><span>'+i[0]+'</span></button>'}).join("");
-  gl.querySelectorAll(".gbtn").forEach(function(g,i){g.onclick=i===0?function(){go({t:'INWARD',s:'upload'})}:i===1?function(){go({t:'INWARD',s:'tally'})}:i===2?function(){go({t:'INWARD',s:'plc'})}:i===3?function(){go({t:'INWARD',s:'wtr'})}:i===4?function(){go({t:'INWARD',s:'db'})}:toast});
+  gl.querySelectorAll(".gbtn").forEach(function(g,i){g.onclick=i===0?function(){go({t:'INWARD',s:'upload'})}:i===1?function(){go({t:'INWARD',s:'tally'})}:i===2?function(){go({t:'INWARD',s:'plc'})}:i===3?function(){go({t:'INWARD',s:'wtr'})}:i===4?function(){go({t:'INWARD',s:'db'})}:toast});if(RO())gl.querySelectorAll('.gbtn').forEach(function(g){g.style.display='none'});
   gl.insertAdjacentHTML('beforeend',memoBar(true));gl.querySelectorAll('.mbtn').forEach(function(b,i){b.onclick=function(){go({t:'INWARD',s:'m'+i})}});
   gl.hidden=false;card.hidden=true;
  }else{gl.hidden=true;card.hidden=!!dsh}
@@ -4189,6 +4200,12 @@ var G_CLIENT_ID='675553256314-hbv9ibguh47cjupnq8j77keb4jjlar8q.apps.googleuserco
 var USER=null,AU={tok:'',tc:null,mode:'login',sess:'',ip:''};
 var ADMIN_EMAIL='rjtdivision@gmail.com';
 function isAdm(){return !!(USER&&String(USER.email||'').toLowerCase()===ADMIN_EMAIL)}
+function RO(){return !!(USER&&USER._ro)}
+function roBlock(s){var t=s&&s.t,k=(s&&s.s)||'';
+ if(t==='ADMIN'||t==='SUPER ADMIN'||t==='EDIT DATA')return true;
+ if(t==='INWARD')return /^(upload|tally|plc|wtr|db|result)$/.test(k);
+ return /^(ed|stamp|bif|fh|sp|cc|al|ud|dr|sc|en|uf|ax|imp)$/.test(k)}
+function roToast(){var t=document.getElementById('toast');if(!t)return;if(!roToast.o)roToast.o=t.textContent;t.textContent='VIEW ONLY - GUEST CANNOT ENTER, EDIT OR DELETE';toast();clearTimeout(roToast.t);roToast.t=setTimeout(function(){t.textContent=roToast.o},1900)}
 function $a(x){return document.getElementById(x)}
 function authMsg(t,e){var m=$a(!$a('sf').hidden?'sm':!$a('rf').hidden?'rm':'am');if(m){m.textContent=t;m.className='umsg'+(e?' err':'')}}
 function aOn(){return /^https:\/\//.test(AUTH_API)}
@@ -4229,7 +4246,7 @@ function authInit(){
 }
 function enterApp(u){
  USER=u||USER;try{stampLoad()}catch(e){}
- var nb=nav.querySelectorAll('button');if(nb.length)nb[nb.length-1].style.display=isAdm()?'':'none';if(nb.length>1)nb[nb.length-2].style.display=isAdm()?'none':'';$a('auth').hidden=true;$a('app').hidden=false;if($a('outBtn'))$a('outBtn').style.display=(USER&&USER._g)?'none':'';
+ var nb=nav.querySelectorAll('button');if(nb.length)nb[nb.length-1].style.display=isAdm()?'':'none';if(nb.length>1)nb[nb.length-2].style.display=isAdm()?'none':'';if(RO()&&nb.length>1){nb[nb.length-1].style.display='none';nb[nb.length-2].style.display='none'}document.body.classList.toggle('guestro',RO());if($a('cpBtn'))$a('cpBtn').style.display=RO()?'none':'';$a('auth').hidden=true;$a('app').hidden=false;if($a('outBtn'))$a('outBtn').style.display=(USER&&USER._g)?'none':'';
  var d=document.querySelector('#date .d2');
  if(d){if(!d.dataset.day)d.dataset.day=d.textContent;d.textContent=d.dataset.day+(isAdm()?' | ALL STATIONS':USER&&USER.station?' | '+USER.station:'')}
  var ui=$a('uid');
@@ -4250,7 +4267,7 @@ function gLoad(){
  s.onerror=function(){s.remove()};document.head.appendChild(s);
 }
 function showAuth(){
- $a('app').hidden=true;$a('auth').hidden=false;$a('sf').hidden=true;$a('rf').hidden=true;$a('lf').hidden=false;AU.mode='login';nsClose();
+ $a('app').hidden=true;$a('auth').hidden=false;$a('sf').hidden=true;$a('rf').hidden=true;$a('lf').hidden=false;AU.mode='login';nsClose();document.body.classList.remove('guestro');if($a('agp'))$a('agp').hidden=true;
  $a('apw').value='';$a('apw').type='password';$a('ape').classList.remove('on');AU.tok='';authMsg('');
  gLoad();
  setTimeout(function(){$a('aid').focus()},60);
@@ -4258,7 +4275,7 @@ function showAuth(){
 function doLogout(){
  AU.sess='';
  try{sessionStorage.removeItem('authUser')}catch(e){}
- USER=null;UW={rows:[]};if($a('uid'))$a('uid').innerHTML='';
+ USER=null;document.body.classList.remove('guestro');UW={rows:[]};if($a('uid'))$a('uid').innerHTML='';
  SF=[{t:'HOME',s:''}];C=0;render(SF[0]);showAuth();
 }
 function gStart(mode){
@@ -4840,6 +4857,7 @@ function showChgStmt(k,fy0){
   quickBind($('csf'),function(a,b){qfy='';fyBar();qa=a?a.replace(/-/g,''):'';qb=b?b.replace(/-/g,''):'';draw()});
  };
  var ask=function(r){
+  if(RO())return;
   var o=$('tcf');if(!o){o=document.createElement('div');o.id='tcf';document.body.appendChild(o)}
   var x=r.x;o.innerHTML='<div class=dc role=dialog aria-modal=true><h3>'+esc(C.t.replace(' STATEMENT',''))+' PAYMENT</h3><div class=smg><b>'+esc(x.from||'--')+' &#10140; '+esc(x.to||'--')+' | AMOUNT Rs. '+fmtRs(nm(C.a(x)))+'</b><b>PAYMENT AMOUNT (Rs.)</b><input id=cpA class=gin type=text inputmode=decimal maxlength=11 autocomplete=off placeholder="0" value="'+(r.pa||nm(C.a(x)))+'"><b>GST AMOUNT (Rs.) - OPTIONAL</b><input id=cpG class=gin type=text inputmode=decimal maxlength=11 autocomplete=off placeholder="0" value="'+(nm(r.p.gst)||'')+'"><b>PAYMENT DATE</b><input id=cpD class=gin type=text inputmode=numeric maxlength=10 autocomplete=off placeholder="DD/MM/YYYY" value="'+esc(r.p.date||'')+'"></div><div id=cpM class=umsg></div><div class=urow><button type=button class=gbtn id=cpX>CANCEL</button><button type=button class="gbtn pri" id=cpOk>SAVE</button></div></div>';
   o.hidden=false;var close=function(){o.hidden=true};
@@ -5021,6 +5039,56 @@ function dashLoad(force){
 // always show BACK arrow in front of the page title (re-added whenever a screen is redrawn)
 (function(){var g=document.getElementById('glist');if(!g)return;var p=0;
  new MutationObserver(function(){if(p)return;p=setTimeout(function(){p=0;if(!g.hidden&&!g.querySelector('.bk'))updateBack()},0)}).observe(g,{childList:true});
+})();
+
+/* ===== GUEST LOGIN (view only) ===== */
+(function(){
+ var GS={st:null,busy:false};
+ var fill=function(){
+  var sel=$a('gst');if(!sel||!GS.st)return;
+  sel.innerHTML='<option value="" selected disabled>SELECT STATION CODE</option>'+GS.st.map(function(c){return '<option value="'+esc(c)+'">'+esc(c)+'</option>'}).join('');
+  $a('agm').textContent='';$a('agm').className='umsg';$a('agb').disabled=true;
+ };
+ var fail=function(){GS.busy=false;var m=$a('agm');m.textContent='COULD NOT LOAD STATION CODES - CHECK INTERNET AND TAP LOGIN AS A GUEST AGAIN';m.className='umsg err'};
+ var codesFrom=function(items){var a={};(items||[]).forEach(function(x){var c=String(x.to||'').trim().toUpperCase();if(c)a[c]=1});return Object.keys(a).sort()};
+ var load=function(){
+  if(GS.st){fill();return}
+  if(GS.busy)return;
+  if(!/^https:\/\//.test(RAKE_API)){fail();return}
+  GS.busy=true;var m=$a('agm');m.textContent='LOADING STATION CODES...';m.className='umsg';$a('gst').innerHTML='<option value="" selected disabled>LOADING...</option>';
+  fetch(RAKE_API+'?action=inwardFig&station=&t='+Date.now()).then(function(r){return r.json()}).then(function(f){
+   var c=(f&&f.ok&&f.fig===true&&Array.isArray(f.items))?codesFrom(f.items):[];
+   if(c.length)return c;
+   return fetch(recentUrl('')+'&t='+Date.now()).then(function(r){return r.json()}).then(function(j){return (j&&j.ok&&Array.isArray(j.items))?codesFrom(j.items):[]});
+  }).then(function(c){
+   GS.busy=false;
+   if(!c.length){var m2=$a('agm');m2.textContent='NO STATION DATA FOUND';m2.className='umsg err';$a('gst').innerHTML='<option value="" selected disabled>NO STATION</option>';return}
+   GS.st=c;fill();
+  }).catch(fail);
+ };
+ $a('agu').onclick=function(){var p=$a('agp');if(p.hidden){p.hidden=false;authMsg('');load()}else p.hidden=true};
+ $a('agx').onclick=function(){$a('agp').hidden=true};
+ $a('gst').onchange=function(){$a('agb').disabled=!this.value};
+ $a('agb').onclick=function(){
+  var c=$a('gst').value;if(!c)return;
+  var u={name:'GUEST (VIEW ONLY)',email:'GUEST - VIEW ONLY',station:c,_ro:1};
+  AU.sess='';
+  try{sessionStorage.setItem('authUser',JSON.stringify(u))}catch(e){}
+  SF=[{t:'HOME',s:''}];C=0;
+  enterApp(u);
+  try{render(SF[0])}catch(e){}
+ };
+})();
+/* ===== VIEW-ONLY GUARD: a guest can never save, edit or delete (outermost fetch wrapper) ===== */
+(function(){
+ var f0=window.fetch;
+ window.fetch=function(u,o){
+  if(RO()&&o&&String(o.method||'GET').toUpperCase()==='POST'){
+   var a='';try{a=JSON.parse(o.body).action||''}catch(e){}
+   if(!/^(get|list|gcheck|resetCheck)/i.test(a))return Promise.resolve(new Response(JSON.stringify({ok:false,error:'VIEW ONLY - GUEST CANNOT SAVE, EDIT OR DELETE'}),{status:200,headers:{'Content-Type':'application/json'}}));
+  }
+  return f0.apply(this,arguments);
+ };
 })();
 </script>
 </body>
