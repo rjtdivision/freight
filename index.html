@@ -848,8 +848,8 @@ em.prov{display:block;font-style:normal;font-size:9px;font-weight:800;letter-spa
 #glist .wbf .wbstn{display:flex;align-items:center;gap:6px}
 #glist .wbf .wbstn span{font-size:9.5px;font-weight:800;letter-spacing:.1em;color:var(--muted)}
 #glist .wbf .wbstn input{width:84px;flex:none;height:30px;min-height:0;padding:0 6px;font-size:13px;text-align:center;border-radius:8px}
-#glist .wbf .wbtabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:4px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
-#glist .wbf .wbtabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:40px;padding:3px 2px;border:0;border-radius:10px;background:transparent;color:var(--muted);font-family:inherit;font-size:9.5px;font-weight:800;letter-spacing:.04em;line-height:1.15;cursor:pointer}
+#glist .wbf .wbtabs{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;padding:3px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+#glist .wbf .wbtabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:40px;padding:3px 2px;border:0;border-radius:10px;background:transparent;color:var(--muted);font-family:inherit;font-size:8.5px;font-weight:800;letter-spacing:.01em;line-height:1.15;cursor:pointer}
 #glist .wbf .wbtabs button.on{background:#0A1F4D;color:#fff;box-shadow:0 3px 10px rgba(10,31,77,.3)}
 :root[data-theme="dark"] #glist .wbf .wbtabs button.on{background:var(--cyan);color:#06122E}
 #glist .wbf .wbtabs button:focus-visible,#glist .wbf .wbup button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
@@ -942,13 +942,15 @@ em.prov{display:block;font-style:normal;font-size:9px;font-weight:800;letter-spa
 #wsm .wschp div{text-align:center;padding:6px 2px;border-radius:10px;background:var(--surface);border:1px solid var(--line)}
 #wsm .wschp b{font-size:14px}
 #wsm .wsw{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;margin:0 8px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
-#wsm table{border-collapse:separate;border-spacing:0;width:100%;min-width:640px;font-size:11px;font-weight:700}
+#wsm table{border-collapse:separate;border-spacing:0;width:100%;min-width:900px;font-size:11px;font-weight:700}
 #wsm th{position:sticky;top:0;z-index:2;background:#0A1F4D;color:#fff;font-size:9px;letter-spacing:.06em;padding:6px 4px;text-align:center;line-height:1.2}
 #wsm td{padding:4px;text-align:center;border-bottom:1px solid var(--line);white-space:nowrap}
 #wsm td.ws1{position:sticky;left:0;z-index:1;text-align:left;background:var(--surface);min-width:108px;font-size:11.5px;letter-spacing:.02em}
 #wsm th:first-child{left:0;z-index:3}
 #wsm td small{display:block;font-size:8.5px;font-weight:700;color:var(--muted);letter-spacing:.04em}
-#wsm tr.ov td{background:rgba(229,72,77,.12)}#wsm td.bad{color:#E5484D}
+#wsm td.bad{color:#E5484D;font-weight:900}
+#wsm tr.ov{--rt:rgba(229,72,77,.18)}#wsm tr.un{--rt:rgba(43,138,62,.18)}#wsm tr.bv{--rt:rgba(120,130,150,.30)}
+#wsm tr.ov td,#wsm tr.un td,#wsm tr.bv td{background:linear-gradient(var(--rt),var(--rt)),var(--surface)}
 #wsm .gin.wsi{width:64px;padding:5px 3px;font-size:12px;letter-spacing:0;text-align:center;border-radius:7px}
 #wsm .gin.wsi.bad{border-color:#E5484D;box-shadow:0 0 0 1px #E5484D}
 #wsm tfoot td{position:sticky;bottom:0;z-index:2;background:#E7F3F9;color:#0A1F4D;border-top:2px solid #0A1F4D;font-weight:900}
@@ -956,7 +958,7 @@ em.prov{display:block;font-style:normal;font-size:9px;font-weight:800;letter-spa
 #wsm .wsft{padding:8px 12px;text-align:center;font-size:10.5px;font-weight:900;letter-spacing:.06em;background:var(--surface);border-top:1px solid var(--line)}
 .wsvb{width:100%;margin-top:8px;height:38px;border:1.5px solid #0A6FD8;border-radius:10px;background:transparent;color:#0A6FD8;font-family:inherit;font-size:12px;font-weight:900;letter-spacing:.08em;cursor:pointer}
 .wsvb[hidden]{display:none}
-#wsm tr.chk td{background:rgba(230,119,0,.16)}
+#wsm tr.chk td.ws1{box-shadow:inset 3px 0 0 #e67700}
 #wsm .wswn{margin:0 8px 6px;padding:6px 10px;border-radius:8px;background:rgba(230,119,0,.14);border:1px solid #e67700;color:#b35900;font-size:10px;font-weight:900;letter-spacing:.05em;text-align:center}
 #wsm .wswn.ok{background:rgba(43,138,62,.12);border-color:#2b8a3e;color:#2b8a3e}
 #wsl{position:fixed;inset:0;z-index:60;background:rgba(6,18,46,.72);display:flex;align-items:center;justify-content:center}
@@ -965,6 +967,28 @@ em.prov{display:block;font-style:normal;font-size:9px;font-weight:800;letter-spa
 #wsl i{display:block;height:8px;border-radius:5px;background:var(--line);overflow:hidden}
 #wsl u{display:block;height:100%;width:0;background:#00A9CE;transition:width .3s;text-decoration:none}
 #wsl small{display:block;margin-top:10px;font-size:9px;font-weight:800;letter-spacing:.1em;color:var(--muted)}
+#wsm .wsa{display:flex;align-items:center;justify-content:center;gap:4px}
+#wsm .wsr{display:flex;flex-direction:column;gap:1px;font-size:8px;font-weight:800;text-align:left;letter-spacing:.02em}
+#wsm .wsr label{display:flex;align-items:center;gap:2px;white-space:nowrap;cursor:pointer}
+#wsm .wsr input{width:12px;height:12px;margin:0;accent-color:#0A6FD8}
+#wsm td.nn{font-weight:900}
+#wsm .wsed{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;padding:0;border:0;border-radius:7px;background:#0A6FD8;color:#fff;cursor:pointer}
+#wsm .wsed svg{width:15px;height:15px}
+#wsm .wslg{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 12px;padding:0 8px 6px;font-size:8.5px;font-weight:800;letter-spacing:.06em;color:var(--muted)}
+#wsm .wslg span{display:flex;align-items:center;gap:4px}
+#wsm .wslg i{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid var(--line)}
+#wsm .wslg .r{background:rgba(229,72,77,.3)}#wsm .wslg .g{background:rgba(43,138,62,.3)}#wsm .wslg .y{background:rgba(120,130,150,.45)}
+#wse{position:fixed;inset:0;z-index:50;background:rgba(6,18,46,.72);display:flex;align-items:center;justify-content:center;padding:12px}
+#wse .wseb{width:min(100%,340px);max-height:92vh;overflow:auto;padding:14px;border-radius:14px;background:var(--surface);color:var(--text);box-shadow:0 8px 30px rgba(0,0,0,.45)}
+#wse .wseb>b{display:block;font-size:12px;letter-spacing:.1em;margin-bottom:10px}
+#wse .wseg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#wse .wseg label:first-child{grid-column:1/3}
+#wse .wseg small{display:block;font-size:8.5px;font-weight:800;letter-spacing:.1em;color:var(--muted);margin-bottom:2px}
+#wse .gin{width:100%;height:36px;padding:0 10px;font-size:14px;letter-spacing:.03em;border-radius:8px;text-align:left}
+#wse .wsem{min-height:16px;margin-top:8px;font-size:10px;font-weight:900;letter-spacing:.06em;color:#E5484D;text-align:center}
+#wse .wsebt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+#wse .wsebt button{height:38px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--text);font-family:inherit;font-size:11px;font-weight:900;letter-spacing:.08em;cursor:pointer}
+#wse .wsebt .wseo{background:#0A1F4D;border-color:#0A1F4D;color:#fff}
 /* WEIGHBRIDGE POSITION view (all division, one screen) */
 .wbv{display:flex;flex-direction:column;gap:6px;width:100%;min-width:0}
 .wbv .wbvs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
@@ -1280,14 +1304,15 @@ function showWeighbridge(){
   nin=function(i,ph,lb){return '<input id='+i+' class=gin type=text inputmode=decimal maxlength=7 autocomplete=off aria-label="'+lb+'" placeholder="'+ph+'">'},
   qrow=function(l,w,t){return '<b>'+l+'</b>'+nin(w,'0',l+' WAGONS')+nin(t,'0.00',l+' TONNES')},
   sfld=function(l,i,ph){return '<div class=fld><div class=stl>'+l+'</div><input id='+i+' class=gin type=text maxlength=4 autocomplete=off autocapitalize=characters placeholder="'+ph+'"></div>'},
-  ffld=function(l,i){return '<div class=fld><div class=stl>'+l+'</div><div class=wbup><button type=button id='+i+'_cb>'+ic('<path d="M4 8h3l2-3h6l2 3h3v11H4z"></path><circle cx=12 cy=13 r=3.5></circle>')+'<span>TAKE PHOTO</span></button><button type=button id='+i+'_fb>'+ic('<path d="M6 3h9l4 4v14H6zM14 3v5h5M12 17v-6m-3 3 3-3 3 3"></path>')+'<span>PDF / JPG</span></button></div><input type=file id='+i+'_cam class=vh accept="image/jpeg" capture=environment><input type=file id='+i+'_file class=vh accept=".pdf,.jpg,.jpeg,application/pdf,image/jpeg"><div id='+i+'_n class=wbfn>NO FILE SELECTED</div>'+(i==='wl'?'<button type=button id=wl_vs class=wsvb hidden>VIEW GENERATED SHEET</button>':'')+'</div>'},
+  ffld=function(l,i){return '<div class=fld><div class=stl>'+l+'</div><div class=wbup><button type=button id='+i+'_cb>'+ic('<path d="M4 8h3l2-3h6l2 3h3v11H4z"></path><circle cx=12 cy=13 r=3.5></circle>')+'<span>TAKE PHOTO</span></button><button type=button id='+i+'_fb>'+ic('<path d="M6 3h9l4 4v14H6zM14 3v5h5M12 17v-6m-3 3 3-3 3 3"></path>')+'<span>PDF / JPG</span></button></div><input type=file id='+i+'_cam class=vh accept="image/jpeg" capture=environment><input type=file id='+i+'_file class=vh accept=".pdf,.jpg,.jpeg,application/pdf,image/jpeg"><div id='+i+'_n class=wbfn>NO FILE SELECTED</div>'+(i==='wa'?'<button type=button id=wa_vs class=wsvb hidden>VIEW GENERATED SHEET</button>':'')+'</div>'},
   TABS=[['wc','CALIBRATION','<circle cx=12 cy=9 r=6></circle><path d="m9.5 9 1.8 1.8L15 7.5M8.5 14 7 22l5-3 5 3-1.5-8"></path>','CALIBRATION DETAILS'],
    ['ws','STATUS','<path d="M3 12h4l3-8 4 16 3-8h4"></path>','WEIGHBRIDGE STATUS'],
-   ['wl','LAST WEIGHMENT','<path d="M12 3v3M5 7h14M7 7l-3.5 7a3.5 3.5 0 0 0 7 0zM17 7l-3.5 7a3.5 3.5 0 0 0 7 0zM8 21h8M12 6v15"></path>','LAST WEIGHMENT'],
+   ['wl','WEIGHMENT','<path d="M12 3v3M5 7h14M7 7l-3.5 7a3.5 3.5 0 0 0 7 0zM17 7l-3.5 7a3.5 3.5 0 0 0 7 0zM8 21h8M12 6v15"></path>','WEIGHMENT'],
+   ['wa','LOAD ADJ. / OFF LOAD','<path d="M7 4v13m0 0-3-3m3 3 3-3M17 20V7m0 0-3 3m3-3 3 3"></path>','LOAD ADJUSTMENT / OFF LOAD'],
    ['wr','REPORT','<path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h6M9 17h6"></path>','REPORT']],
   sec=function(k,body){var id=TABS[k][0];return '<section class=wbp id=wbp_'+id+' role=tabpanel aria-labelledby=wbt_'+id+' hidden>'+body+'<div id='+id+'M class=umsg role=status></div><div class=wbact><button type=button class=gbtn id='+id+'C>CLEAR</button><button type=button class="gbtn pri" id='+id+'S>SUBMIT</button></div></section>'};
  gl.innerHTML='<div class=wbf><div class=wbhd><h3>WEIGHBRIDGE</h3><label class=wbstn><span>STATION</span><input id=wbN class="'+(adm?'gin':'gina')+'" type=text maxlength=4 autocomplete=off autocapitalize=characters value="'+esc(stn)+'"'+(adm?' placeholder="ENTER"':' readonly')+'></label></div>'
-  +'<div class=wbtabs role=tablist>'+TABS.map(function(t){return '<button type=button role=tab id=wbt_'+t[0]+' data-k='+t[0]+' aria-controls=wbp_'+t[0]+'>'+ic(t[2])+'<span>'+t[1]+'</span></button>'}).join('')+'</div>'
+  +'<div class=wbtabs role=tablist>'+TABS.map(function(t){return '<button type=button role=tab id=wbt_'+t[0]+' data-k='+t[0]+' aria-controls=wbp_'+t[0]+' title="'+t[3]+'">'+ic(t[2])+'<span>'+t[1]+'</span></button>'}).join('')+'</div>'
   +sec(0,ffld('CALIBRATION CERTIFICATE','wc')+dfld('CALIBRATION VALID UPTO','wcV','wcVp',false))
   +sec(1,'<div class=fld><div class=stl>CURRENT STATUS</div><div class=wbst>'+ropts('wbs',['WORKING','OUT OF ORDER'],0)+'</div></div><div id=wsX class=wbx hidden><div class=wb2>'+dfld('FAILURE DATE','wsD','wsDp',true)+'<div class=fld><div class=stl>TIME (24 HRS)</div><input id=wsT class=gin type=text inputmode=numeric maxlength=5 autocomplete=off placeholder="HH:MM"></div></div><div class=fld><div class=stl>REASON OF FAILURE</div><textarea id=wsR class=gin rows=3 maxlength=200 autocapitalize=characters placeholder="WRITE REASON"></textarea></div></div><div id=wsY class=wbx hidden><div class=wb2>'+dfld('WORKING RESTORED DATE','wsRd','wsRdp',true)+'<div class=fld><div class=stl>TIME (24 HRS)</div><input id=wsRt class=gin type=text inputmode=numeric maxlength=5 autocomplete=off placeholder="HH:MM"></div></div></div>')
   +sec(2,dfld('DATE OF WEIGHMENT','wlD','wlDp',true)+'<div class="wb2 wb3">'+sfld('STATION FROM','wlF','E.G. TCLS')+sfld('STATION TO','wlT','E.G. QRP')+'<div class=fld><div class=stl>TOTAL WAGONS</div><input id=wlTw class=gin type=text inputmode=numeric maxlength=3 autocomplete=off placeholder="E.G. 59"></div></div>'
@@ -1296,6 +1321,7 @@ function showWeighbridge(){
    +'<div class=wb2><div class=fld><div class=stl>DETENTION HH:MM</div><input id=wlDf class="gina" style="text-align:center" type=text readonly placeholder="--:--"></div><div class=fld><div class=stl>R/OFF HRS.</div><input id=wlH class="gina" style="text-align:center" type=text readonly placeholder="--"></div></div>'
    +'<div class=wbq><i></i><i>WGNS</i><i>TONNES</i>'+qrow('OVERLOAD','wlOw','wlOt')+qrow('LOAD ADJUSTMENT','wlAw','wlAt')+qrow('OFF LOAD','wlXw','wlXt')+'</div>'
    +ffld('WEIGHMENT SHEET','wl'))
+  +'<section class=wbp id=wbp_wa role=tabpanel aria-labelledby=wbt_wa hidden><div class=stl>LOAD ADJUSTMENT / OFF LOAD</div>'+ffld('WEIGHMENT SHEET PHOTO','wa')+'<div id=waM class=umsg role=status></div><div class=wbact style="grid-template-columns:1fr"><button type=button class=gbtn id=waC>CLEAR</button></div></section>'
   +'<section class=wbp id=wbp_wr role=tabpanel aria-labelledby=wbt_wr hidden><div class=wb2>'+dfld('FROM DATE','wrF','wrFp',true)+dfld('TO DATE','wrT','wrTp',true)+'</div><div id=wrSum role=status></div><div class=wbv><div class=wbvw id=wrBody></div></div></section></div>';
  gl.hidden=false;document.querySelector('.card').hidden=true;
  var tab=function(k){WB_TAB=k;TABS.forEach(function(t){var on=t[0]===k;$('wbp_'+t[0]).hidden=!on;var b=$('wbt_'+t[0]);b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});if(k==='wr'&&window._wbRpt)window._wbRpt()};
@@ -1309,14 +1335,14 @@ function showWeighbridge(){
    ['_cam','_file'].forEach(function(k){$(id+k).onchange=function(){var f=this.files[0];if(!f)return;
     if(!(/[.](pdf|jpe?g)$/i.test(f.name)||/^(application\/pdf|image\/jpe?g)$/i.test(f.type))){this.value='';M(id,'ONLY PDF OR JPG FILE IS ALLOWED',true);return}
     FL[id]=f;M(id,'');$(id+'_n').textContent=f.name||'PHOTO CAPTURED';$(id+(k==='_cam'?'_file':'_cam')).value='';
-    if(id==='wl')wsAuto(f,{n:($('wbN').value||'').trim().toUpperCase(),r:($('wlF').value||'')+' - '+($('wlT').value||''),l:$('wlD').value})}});
+    if(id==='wa')wsAuto(f,{n:($('wbN').value||'').trim().toUpperCase(),r:($('wlF').value||'')+' - '+($('wlT').value||''),l:$('wlD').value})}});
    $(id+'_cb').onclick=function(){$(id+'_cam').click()};$(id+'_fb').onclick=function(){$(id+'_file').click()};
   },
-  fclr=function(id){FL[id]=null;if(id==='wl'){window._wsLast=null;wsBtn()}$(id+'_cam').value='';$(id+'_file').value='';$(id+'_n').textContent=none},
+  fclr=function(id){FL[id]=null;if(id==='wa'){window._wsLast=null;wsBtn()}$(id+'_cam').value='';$(id+'_file').value='';$(id+'_n').textContent=none},
   name=function(id){var n=$('wbN').value.trim().toUpperCase();if(!n){M(id,adm?'ENTER STATION CODE':'STATION NOT FOUND FOR THIS LOGIN',true);return ''}return n},
   num=function(i,re){var v=$(i).value.trim();return v===''?'0':(re.test(v)?v:null)},
   W=/^\d{1,3}$/,T=/^\d{1,4}(\.\d{1,2})?$/,H=/^\d{1,3}(\.\d{1,2})?$/;
- dfmt('wcV','wcVp');dfmt('wsD','wsDp');dfmt('wlD','wlDp');dfmt('wlFd','wlFdp');dfmt('wsRd','wsRdp');dfmt('wlTd','wlTdp');fbind('wc');fbind('wl');
+ dfmt('wcV','wcVp');dfmt('wsD','wsDp');dfmt('wlD','wlDp');dfmt('wlFd','wlFdp');dfmt('wsRd','wsRdp');dfmt('wlTd','wlTdp');fbind('wc');fbind('wl');fbind('wa');$('waC').onclick=function(){fclr('wa');M('wa','')};
  $('wbN').oninput=function(){this.value=this.value.toUpperCase().replace(/[^A-Z]/g,'')};
  $('wlF').oninput=$('wlT').oninput=function(){this.value=this.value.toUpperCase().replace(/[^A-Z]/g,'')};
  ['wlTw','wlOw','wlAw','wlXw'].forEach(function(i){$(i).oninput=function(){this.value=this.value.replace(/\D/g,'').slice(0,3)}});
@@ -1411,7 +1437,7 @@ function showWeighbridge(){
   if(rs.length<3){M('ws','WRITE REASON OF FAILURE',true);return}
   wbSave('ws',{action:'status',station:n,status:'OUT OF ORDER',failDate:fd,failTime:ft,reason:rs},null,function(){o.s='OUT OF ORDER';o.fd=fd;o.ft=ft;o.rs=rs;stSync()});
  };
- // 3 LAST WEIGHMENT
+ // 3 WEIGHMENT
  $('wlC').onclick=function(){['wlF','wlT','wlTw','wlD','wlDp','wlOw','wlOt','wlAw','wlAt','wlXw','wlXt','wlH','wlFd','wlFdp','wlFt','wlTd','wlTdp','wlTt','wlDf'].forEach(function(i){$(i).value=''});dflt();fclr('wl');M('wl','')};
  $('wlS').onclick=function(){
   var n=name('wl');if(!n)return;
@@ -3809,6 +3835,13 @@ function showBif(){
 /* WEIGHMENT SHEET: photo of the weighbridge printout -> wagon wise data (read in the browser) -> LOAD ADJ. / OFFLOAD boxes against every wagon */
 var WS_TESS='https://cdn.jsdelivr.net/npm/tesseract.js@7.0.0/dist/tesseract.min.js',WS_LANG='https://cdn.jsdelivr.net/npm/@tesseract.js-data/eng@1.0.0/4.0.0',
  WS_RLY=['CR','WR','NR','ER','SR','SC','SE','SEC','NC','NE','NF','NW','EC','ECO','WC','SW','KR'];
+/* warnings shown under the chips: row count, net / U-load totals against the sheet, rows still marked CHECK */
+function wsWarn(S){var W=S.W,sm=function(k){var a=0;W.forEach(function(w){a+=w[k]});return a},wn=[],ck=W.filter(function(w){return w[9]}).length;
+ if(S.pw&&S.pw!==W.length)wn.push('SHEET SHOWS '+S.pw+' WAGONS BUT '+W.length+' ROWS WERE READ');
+ if(S.pnet!=null&&Math.abs(sm(5)-S.pnet)>0.11)wn.push('NET TOTAL DOES NOT MATCH THE SHEET TOTAL');
+ if(S.pul!=null&&Math.abs(sm(7)-S.pul)>0.11)wn.push('U/LOAD TOTAL DOES NOT MATCH THE SHEET TOTAL');
+ if(ck)wn.push(ck+' ROW(S) MARKED CHECK - COMPARE WITH THE PHOTO');
+ return wn}
 /* text of the sheet -> {W:[type,rly,no,gross,tare,net,oload,uload,pcc,check], header, totals, warnings} */
 function wsParse(t){
  var G=function(re){var m=re.exec(t);return m?m[1].trim():''},W=[],seen={},m,
@@ -3820,18 +3853,15 @@ function wsParse(t){
  var sum=function(k){var a=0;W.forEach(function(w){a+=w[k]});return a.toFixed(2)},
   tm=/\bTotal\s+(\d+\.\d\d)\s+(\d+\.\d\d)\s+(\d+\.\d\d)\s+(\d+\.\d\d)\s+(\d+\.\d\d)\s+(\d+\.\d\d)/.exec(t),
   pw=+G(/Total\s+Wagon\s+Weighted\s*[:;]\s*(\d+)/i)||0,ck=W.filter(function(w){return w[9]}).length,wn=[];
- if(pw&&pw!==W.length)wn.push('SHEET SHOWS '+pw+' WAGONS BUT '+W.length+' ROWS WERE READ');
- if(tm&&Math.abs(+sum(5)-+tm[4])>0.11)wn.push('NET TOTAL DOES NOT MATCH THE SHEET TOTAL');
- if(tm&&Math.abs(+sum(7)-+tm[6])>0.11)wn.push('U/LOAD TOTAL DOES NOT MATCH THE SHEET TOTAL');
- if(ck)wn.push(ck+' ROW(S) MARKED CHECK - COMPARE WITH THE PHOTO');
  var ow=G(/Overloaded\s+Wagons\s*[:;]\s*(\d+)/i),uw=G(/Underloaded\s+Wagons\s*[:;]\s*(\d+)/i),ln=/Direction\s*[:;]?\s*(.+)/.exec(t);
- return {W:W,wn:wn,
+ var S={W:W,pw:pw,pnet:tm?+tm[4]:null,pul:tm?+tm[6]:null,wn:[],
   rake:G(/Rake\s*No\s*[:;]\s*(\S+)/i),fois:G(/Rake\s*ID\s*[:;]\s*(\w+)/i),stn:G(/\b([A-Za-z]{2,5})\s+WEIGHBRIDGE/i).toUpperCase(),
   dt:G(/(\d\d\/\d\d\/\d{4})/),src:G(/\n\s*S\w{3,6}\s*[:;+]?\s+([A-Z]{3,5})\b/),dst:G(/Destination\s*[:;]?\s*([A-Z]{2,5})\b/),
   prod:G(/Product\s*[:;+]?\s*([A-Za-z][A-Za-z ]*?)(?:\s{2,}|\n|$)/).toUpperCase(),ln:ln?ln[1].split(/\s{2,}/)[0].replace(/^[:;+\s]+/,'').trim():'',
   tin:G(/Time\s*In\s*[:;]\s*(\d\d:\d\d:\d\d)/i),tout:G(/(?:Drawn|prawn|Dr\w{3})\s*Out\s*[:;]?\s*(\d\d:\d\d:\d\d)/i),
   ow:ow!==''?ow:String(W.filter(function(w){return w[6]>0}).length),uw:uw!==''?uw:String(W.filter(function(w){return w[7]>0&&w[5]>0}).length),
-  tot:tm?tm.slice(1,7):[sum(8),sum(3),sum(4),sum(5),sum(6),sum(7)]}
+  tot:tm?tm.slice(1,7):[sum(8),sum(3),sum(4),sum(5),sum(6),sum(7)]};
+ S.wn=wsWarn(S);return S
 }
 function wsImg(file){return new Promise(function(ok,no){var u=URL.createObjectURL(file),im=new Image();
  im.onload=function(){var k=Math.min(1,2400/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c)};
@@ -3841,7 +3871,7 @@ function wsLoad(t,pc){var l=document.getElementById('wsl');
  if(!l){l=document.createElement('div');l.id='wsl';l.innerHTML='<div class=wslb role=status><b></b><i><u></u></i><small>PLEASE WAIT</small></div>';document.body.appendChild(l)}
  l.querySelector('b').textContent=t;l.querySelector('u').style.width=(pc||0)+'%'}
 /* LAST WEIGHMENT form: sheet photo chosen -> generate and show the sheet before SUBMIT (nothing is saved) */
-function wsBtn(){var b=document.getElementById('wl_vs');if(!b)return;var L=window._wsLast;b.hidden=!L;b.onclick=function(){var L=window._wsLast;if(L)wsOpen(L.x,L.S)}}
+function wsBtn(){var b=document.getElementById('wa_vs');if(!b)return;var L=window._wsLast;b.hidden=!L;b.onclick=function(){var L=window._wsLast;if(L)wsOpen(L.x,L.S)}}
 function wsAuto(f,x){
  window._wsLast=null;wsBtn();
  if(!/^image\/(jpe?g|png)$/i.test(f.type||'')&&!/[.](jpe?g|png)$/i.test(f.name||'')){wbToast('SHEET VIEW IS AVAILABLE FOR JPG PHOTO ONLY');return}
@@ -3856,35 +3886,88 @@ function wsRead(file,x){
   window._wsLast={S:S,x:x};wsBtn();wsOpen(x,S)})
  .catch(function(){try{if(wk)wk.terminate()}catch(e){}wsLoad(null);wbToast('SHEET NOT READ - CHECK INTERNET AND TRY AGAIN')})
 }
-function wsClose(){var m=document.getElementById('wsm');if(m)m.remove();if(window._wsOff){window._wsOff();window._wsOff=null}}
+function wsClose(){var e=document.getElementById('wse');if(e)e.remove();var m=document.getElementById('wsm');if(m)m.remove();if(window._wsOff){window._wsOff();window._wsOff=null}}
+/* edit one wagon row (when the photo was read wrongly) */
+function wsEdit(S,i,done){
+ var o=document.getElementById('wse');if(o)o.remove();
+ var w=S.W[i],e=document.createElement('div'),
+  F=[['WAGON NO',2,11,0],['TYPE',0,10,0],['RLY',1,4,0],['PCC',8,7,1],['GROSS',3,7,1],['TARE',4,7,1],['NET',5,7,1],['O/LOAD',6,7,1],['U/LOAD',7,7,1]];
+ e.id='wse';
+ e.innerHTML='<div class=wseb role=dialog aria-modal=true aria-label="EDIT WAGON"><b>EDIT WAGON '+(i+1)+'</b><div class=wseg>'+F.map(function(f){var v=f[3]?(+w[f[1]]).toFixed(2):String(w[f[1]]);
+  return '<label><small>'+f[0]+'</small><input class=gin type=text data-n='+f[1]+' data-t='+f[3]+' maxlength='+f[2]+' autocomplete=off inputmode='+(f[3]?'decimal':f[1]===2?'numeric':'text')+' value="'+esc(v)+'"></label>'}).join('')
+  +'</div><div class=wsem role=alert></div><div class=wsebt><button type=button class=wsec>CANCEL</button><button type=button class=wseo>OK</button></div></div>';
+ document.body.appendChild(e);
+ var q=function(c){return e.querySelector(c)},I=e.querySelectorAll('input');
+ e.oninput=function(ev){var t=ev.target;if(t.tagName!=='INPUT')return;var n=+t.getAttribute('data-n'),v=t.value;
+  if(t.getAttribute('data-t')==='1'){v=v.replace(/[^0-9.]/g,'');var p=v.indexOf('.');if(p>-1)v=v.slice(0,p+1)+v.slice(p+1).replace(/\./g,'').slice(0,2)}
+  else if(n===2)v=v.replace(/\D/g,'');else v=v.toUpperCase().replace(/[^A-Z0-9]/g,'');
+  t.value=v};
+ q('.wsec').onclick=function(){e.remove()};
+ q('.wseo').onclick=function(){
+  var V={},er='';[].forEach.call(I,function(t){V[t.getAttribute('data-n')]=t.value.trim()});
+  if(!/^\d{11}$/.test(V[2]))er='WAGON NO MUST BE 11 DIGITS';
+  else if(!/^[A-Z0-9]{2,10}$/.test(V[0]))er='ENTER WAGON TYPE';
+  else if(!/^[A-Z]{1,4}$/.test(V[1]))er='ENTER OWNING RAILWAY';
+  else [3,4,5,6,7,8].some(function(k){if(!/^\d{1,4}(\.\d{1,2})?$/.test(V[k])){er='ENTER A VALID NUMBER IN EVERY WEIGHT BOX';return true}});
+  if(er){q('.wsem').textContent=er;return}
+  w[0]=V[0];w[1]=V[1];w[2]=V[2];[3,4,5,6,7,8].forEach(function(k){w[k]=+V[k]});w[9]=false;w[10]=true;
+  e.remove();done()};
+ e.addEventListener('click',function(ev){if(ev.target===e)e.remove()});
+ I[0].focus()}
 function wsOpen(x,S){
  wsClose();x=x||{};
  var f2=function(v){return (+v).toFixed(2)},m=document.createElement('div'),fr=String(x.r||'').split(' - '),nz=function(a,b){return a||b||'--'};m.id='wsm';
+ var A=S.W.map(function(){return {v:'',m:''}}),X=S.W.map(function(){return ''}),
+  val=function(t){var v=parseFloat(t);return isNaN(v)?0:v},
+  /* row colour: brake van grey, overloaded red, underloaded green */
+  cls=function(i){var w=S.W[i];return (/^BV/i.test(w[0])?'bv':w[6]>0?'ov':w[7]>0?'un':'')+(w[9]?' chk':'')},
+  /* net after the entries: LOAD adds, UNLOAD and OFFLOAD remove */
+  nn=function(i){var a=val(A[i].v);return S.W[i][5]+(A[i].m==='L'?a:A[i].m==='U'?-a:0)-val(X[i])},
+  has=function(i){return val(A[i].v)>0||val(X[i])>0},
+  ico='<svg viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2 stroke-linecap=round stroke-linejoin=round aria-hidden=true><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"></path></svg>',
+  inp=function(k,i,v,lb){return '<input class="gin wsi" data-k='+k+' data-i='+i+' type=text inputmode=decimal maxlength=5 autocomplete=off placeholder="0.00" value="'+esc(v)+'" aria-label="'+lb+'">'},
+  rowHtml=function(i){var w=S.W[i],a=A[i];
+   return '<td class=ws1><small>'+(i+1)+(w[9]?' &middot; CHECK':w[10]?' &middot; EDITED':'')+'</small>'+esc(w[2])+'<small>'+esc(w[0])+' &middot; '+esc(w[1])+'</small></td><td>'+f2(w[8])+'</td><td>'+f2(w[3])+'</td><td>'+f2(w[4])+'</td><td>'+f2(w[5])+'</td><td'+(w[6]>0?' class=bad':'')+'>'+f2(w[6])+'</td><td>'+f2(w[7])+'</td>'
+    +'<td><div class=wsa>'+inp('a',i,a.v,'LOAD ADJUSTMENT WAGON '+esc(w[2]))+'<span class=wsr><label><input type=radio name=wsr'+i+' value=L'+(a.m==='L'?' checked':'')+'>LOAD</label><label><input type=radio name=wsr'+i+' value=U'+(a.m==='U'?' checked':'')+'>UNLOAD</label></span></div></td>'
+    +'<td>'+inp('x',i,X[i],'OFFLOAD WAGON '+esc(w[2]))+'</td><td class=nn></td>'
+    +'<td><button type=button class=wsed data-i='+i+' title="EDIT WAGON" aria-label="EDIT WAGON '+esc(w[2])+'">'+ico+'</button></td>'};
  var info=[['RAKE NO',nz(S.rake)],['FOIS RAKE ID',nz(S.fois)],['WEIGHBRIDGE',nz(S.stn,x.n)],['DATE',nz(S.dt,x.l)],['SOURCE',nz(S.src,fr[0])],['DESTINATION',nz(S.dst,fr[1])],['PRODUCT',nz(S.prod)],['DIRECTION',nz(S.ln)],['TIME IN',nz(S.tin)],['DRAWN OUT',nz(S.tout)]];
- var th=['WAGON','PCC','GROSS','TARE','NET','O/LOAD','U/LOAD','LOAD ADJ.<br>(T)','OFFLOAD<br>(T)'];
- var body=S.W.map(function(w,i){var ov=w[6]>0,ck=w[9];
-  return '<tr'+(ov?' class=ov':ck?' class=chk':'')+'><td class=ws1><small>'+(i+1)+(ck?' &middot; CHECK':'')+'</small>'+esc(w[2])+'<small>'+esc(w[0])+' &middot; '+esc(w[1])+'</small></td><td>'+f2(w[8])+'</td><td>'+f2(w[3])+'</td><td>'+f2(w[4])+'</td><td>'+f2(w[5])+'</td><td'+(ov?' class=bad':'')+'>'+f2(w[6])+'</td><td>'+f2(w[7])+'</td>'
-   +'<td><input class="gin wsi" data-k=a data-i='+i+' type=text inputmode=decimal maxlength=5 autocomplete=off placeholder="0.00" aria-label="LOAD ADJUSTMENT WAGON '+esc(w[2])+'"></td>'
-   +'<td><input class="gin wsi" data-k=x data-i='+i+' type=text inputmode=decimal maxlength=5 autocomplete=off placeholder="0.00" aria-label="OFFLOAD WAGON '+esc(w[2])+'"></td></tr>'}).join('');
+ var th=['WAGON','PCC','GROSS','TARE','NET','O/LOAD','U/LOAD','LOAD ADJ.<br>(T)','OFFLOAD<br>(T) -','NEW NET<br>(T)','EDIT'];
  m.innerHTML='<div class=wsh><b>WEIGHMENT SHEET</b><span>FROM PHOTO</span><button type=button class=wsx aria-label=CLOSE>&#10005;</button></div>'
   +'<div class=wsinf>'+info.map(function(r){return '<div><small>'+r[0]+'</small>'+esc(r[1])+'</div>'}).join('')+'</div>'
   +'<div class=wschp><div><b>'+S.W.length+'</b><small>WAGONS</small></div><div><b>'+esc(S.ow)+'</b><small>OVERLOADED</small></div><div><b>'+esc(S.uw)+'</b><small>UNDERLOADED</small></div><div><b>'+esc(S.tot[3])+'</b><small>NET (T)</small></div></div>'
-  +(S.wn.length?'<div class=wswn>'+S.wn.map(function(t){return '<div>'+esc(t)+'</div>'}).join('')+'</div>':'<div class="wswn ok">ALL ROWS AND TOTALS MATCH THE SHEET</div>')
-  +'<div class=wsw><table><thead><tr>'+th.map(function(t){return '<th>'+t+'</th>'}).join('')+'</tr></thead><tbody>'+body+'</tbody>'
-  +'<tfoot><tr><td class=ws1>TOTAL</td><td>'+esc(S.tot[0])+'</td><td>'+esc(S.tot[1])+'</td><td>'+esc(S.tot[2])+'</td><td>'+esc(S.tot[3])+'</td><td>'+esc(S.tot[4])+'</td><td>'+esc(S.tot[5])+'</td><td id=wsTa>0.00</td><td id=wsTx>0.00</td></tr></tfoot></table></div>'
-  +'<div class=wsft id=wsFt>LOAD ADJ.: 0 WGN / 0.00 T &nbsp;|&nbsp; OFFLOAD: 0 WGN / 0.00 T</div>';
+  +'<div class=wswn id=wsWn></div>'
+  +'<div class=wslg><span><i class=r></i>OVERLOADED</span><span><i class=g></i>UNDERLOADED</span><span><i class=y></i>BRAKE VAN (BVCM)</span></div>'
+  +'<div class=wsw><table><thead><tr>'+th.map(function(t){return '<th>'+t+'</th>'}).join('')+'</tr></thead><tbody>'
+  +S.W.map(function(w,i){return '<tr data-i='+i+' class="'+cls(i)+'">'+rowHtml(i)+'</tr>'}).join('')+'</tbody>'
+  +'<tfoot><tr><td class=ws1>TOTAL</td><td>'+esc(S.tot[0])+'</td><td>'+esc(S.tot[1])+'</td><td>'+esc(S.tot[2])+'</td><td>'+esc(S.tot[3])+'</td><td>'+esc(S.tot[4])+'</td><td>'+esc(S.tot[5])+'</td><td id=wsTa>+0.00 / -0.00</td><td id=wsTx>-0.00</td><td id=wsTn>0.00</td><td></td></tr></tfoot></table></div>'
+  +'<div class=wsft id=wsFt></div>';
  document.body.appendChild(m);
- var q=function(c){return m.querySelector(c)};
- var calc=function(){var t={a:0,x:0},n={a:0,x:0};
-  m.querySelectorAll('.wsi').forEach(function(e){var v=parseFloat(e.value),k=e.getAttribute('data-k'),w=S.W[+e.getAttribute('data-i')];
-   e.classList.toggle('bad',!isNaN(v)&&v>w[5]);
-   if(!isNaN(v)&&v>0){t[k]+=v;n[k]++}});
-  q('#wsTa').textContent=t.a.toFixed(2);q('#wsTx').textContent=t.x.toFixed(2);
-  q('#wsFt').innerHTML='LOAD ADJ.: '+n.a+' WGN / '+t.a.toFixed(2)+' T &nbsp;|&nbsp; OFFLOAD: '+n.x+' WGN / '+t.x.toFixed(2)+' T'};
- q('.wsw').oninput=function(e){var i=e.target;if(!i.classList.contains('wsi'))return;
-  var v=i.value.replace(/[^0-9.]/g,''),p=v.indexOf('.');if(p>-1)v=v.slice(0,p+1)+v.slice(p+1).replace(/\./g,'').slice(0,2);i.value=v;calc()};
+ var q=function(c){return m.querySelector(c)},tr=function(i){return m.querySelector('tr[data-i="'+i+'"]')};
+ var banner=function(){var wn=wsWarn(S),b=q('#wsWn');b.className='wswn'+(wn.length?'':' ok');
+  b.innerHTML=wn.length?wn.map(function(t){return '<div>'+esc(t)+'</div>'}).join(''):'ALL ROWS AND TOTALS MATCH THE SHEET'},
+  upd=function(i){var r=tr(i),w=S.W[i],a=val(A[i].v),bad=(A[i].m==='U'?a:0)+val(X[i])>w[5]+0.001,c=r.querySelector('.nn'),v=nn(i);
+   r.querySelectorAll('.wsi').forEach(function(e){e.classList.toggle('bad',bad)});
+   c.textContent=has(i)?f2(v):'--';c.classList.toggle('bad',has(i)&&((w[8]>0&&v>w[8]+0.001)||v<-0.001))},
+  tot=function(){var L=0,U=0,O=0,nl=0,nu=0,no=0,N=0;
+   S.W.forEach(function(w,i){var a=val(A[i].v),o=val(X[i]);if(a>0){if(A[i].m==='L'){L+=a;nl++}else if(A[i].m==='U'){U+=a;nu++}}if(o>0){O+=o;no++}N+=nn(i)});
+   q('#wsTa').textContent='+'+L.toFixed(2)+' / -'+U.toFixed(2);q('#wsTx').textContent='-'+O.toFixed(2);q('#wsTn').textContent=N.toFixed(2);
+   q('#wsFt').innerHTML='LOAD (+): '+nl+' WGN / '+L.toFixed(2)+' T &nbsp;|&nbsp; UNLOAD (-): '+nu+' WGN / '+U.toFixed(2)+' T &nbsp;|&nbsp; OFFLOAD (-): '+no+' WGN / '+O.toFixed(2)+' T'};
+ banner();S.W.forEach(function(w,i){upd(i)});tot();
+ var W_=q('.wsw');
+ W_.oninput=function(e){var t=e.target;if(!t.classList.contains('wsi'))return;
+  var v=t.value.replace(/[^0-9.]/g,''),p=v.indexOf('.');if(p>-1)v=v.slice(0,p+1)+v.slice(p+1).replace(/\./g,'').slice(0,2);t.value=v;
+  var i=+t.getAttribute('data-i');
+  if(t.getAttribute('data-k')==='a'){A[i].v=v;
+   /* nothing chosen yet: overloaded wagon starts as UNLOAD, any other wagon as LOAD (can be changed) */
+   if(val(v)>0&&!A[i].m){A[i].m=S.W[i][6]>0?'U':'L';var r=tr(i).querySelector('input[type=radio][value='+A[i].m+']');if(r)r.checked=true}}
+  else X[i]=v;
+  upd(i);tot()};
+ W_.onchange=function(e){var t=e.target;if(t.type!=='radio')return;var i=+t.name.slice(3);A[i].m=t.value;upd(i);tot()};
+ W_.onclick=function(e){var b=e.target.closest('.wsed');if(!b)return;var i=+b.getAttribute('data-i');
+  wsEdit(S,i,function(){var r=tr(i);r.className=cls(i);r.innerHTML=rowHtml(i);upd(i);tot();banner()})};
  q('.wsx').onclick=wsClose;
- var key=function(e){if(e.key==='Escape')wsClose()};document.addEventListener('keydown',key);
+ var key=function(e){if(e.key!=='Escape')return;var d=document.getElementById('wse');if(d)d.remove();else wsClose()};document.addEventListener('keydown',key);
  window._wsOff=function(){document.removeEventListener('keydown',key)};
 }
 /* EN-ROUTE WEIGHMENT RAKE - PLACEMENT / RELEASE MEMO (2 copies on one A4 page), filled from a weighment entry */
