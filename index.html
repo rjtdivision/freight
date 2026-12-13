@@ -838,6 +838,59 @@ em.prov{display:block;font-style:normal;font-size:9px;font-weight:800;letter-spa
 .dold .r b{text-align:right;font-size:12.5px;font-weight:900;color:var(--badc);white-space:nowrap}
 .dold .r b small{display:block;font-size:8.5px;color:var(--muted);letter-spacing:.06em}
 @media(max-width:380px){.dc2 .dbd{flex-direction:column;align-items:stretch}.ring{margin:0 auto}}
+.wbt{width:100%;border-collapse:collapse}.wbt th,.wbt td{padding:9px 6px;font-size:11px;font-weight:800;text-align:center;border-bottom:1px solid var(--line);white-space:nowrap}.wbt th{font-size:9.5px;letter-spacing:.05em;color:var(--muted)}.wbt tr:last-child td{border-bottom:0}.wbt .ok{color:#2b8a3e}.wbt .bad{color:#E5484D}.wbt small{display:block;font-size:9px;color:var(--muted);font-weight:700}
+/* WEIGHBRIDGE form - 3 tabs, one mobile screen */
+#glist .wbf{display:flex;flex-direction:column;gap:6px;width:100%;max-width:520px;margin:0 auto;min-width:0}
+#glist .wbf .wbhd{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#glist .wbf h3{margin:0;font-size:13.5px}
+#glist .wbf [hidden]{display:none!important}
+#glist .wbf svg{width:18px;height:18px;flex:none}
+#glist .wbf .wbstn{display:flex;align-items:center;gap:6px}
+#glist .wbf .wbstn span{font-size:9.5px;font-weight:800;letter-spacing:.1em;color:var(--muted)}
+#glist .wbf .wbstn input{width:84px;flex:none;height:30px;min-height:0;padding:0 6px;font-size:13px;text-align:center;border-radius:8px}
+#glist .wbf .wbtabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+#glist .wbf .wbtabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:40px;padding:3px 2px;border:0;border-radius:10px;background:transparent;color:var(--muted);font-family:inherit;font-size:9.5px;font-weight:800;letter-spacing:.04em;line-height:1.15;cursor:pointer}
+#glist .wbf .wbtabs button.on{background:#0A1F4D;color:#fff;box-shadow:0 3px 10px rgba(10,31,77,.3)}
+:root[data-theme="dark"] #glist .wbf .wbtabs button.on{background:var(--cyan);color:#06122E}
+#glist .wbf .wbtabs button:focus-visible,#glist .wbf .wbup button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+#glist .wbf .wbp{display:flex;flex-direction:column;gap:8px;padding:10px;border:1px solid var(--line);border-radius:14px;background:var(--surface);box-shadow:0 6px 18px rgba(0,40,100,.1)}
+#glist .wbf .fld{gap:3px;min-width:0}
+#glist .wbf .stl{font-size:9.5px;letter-spacing:.09em;margin:0}
+#glist .wbf .wbp .gin{width:100%;min-width:0;height:36px;min-height:0;padding:0 10px;font-size:13px;letter-spacing:.03em;border-radius:8px;text-align:left}
+#glist .wbf .wbp textarea.gin{height:64px;padding:8px 10px;resize:none;line-height:1.35}
+#glist .wbf .dwrap{gap:4px}
+#glist .wbf .dpk{width:36px;min-width:36px;border-radius:8px}
+#glist .wbf .wb2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#glist .wbf .wb2.wbd{grid-template-columns:1.6fr 1fr}
+#glist .wbf .wbx{display:flex;flex-direction:column;gap:8px}
+#glist .wbf .wbup{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#glist .wbf .wbup button{display:flex;align-items:center;justify-content:center;gap:7px;height:40px;border:1.5px dashed var(--cyan);border-radius:10px;background:rgba(0,190,230,.07);color:var(--text);font-family:inherit;font-size:11px;font-weight:800;letter-spacing:.05em;cursor:pointer}
+#glist .wbf .wbfn{font-size:10px;font-weight:700;color:var(--muted);text-align:center;word-break:break-all;line-height:1.3}
+#glist .wbf .wbst{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#glist .wbf .wbst .ro span{height:40px;min-height:0;padding:0 4px;border-radius:10px;font-size:11.5px;font-weight:800}
+#glist .wbf .wbst .ro input:checked+span{border-color:#2b8a3e;background:rgba(43,138,62,.12);color:#2b8a3e}
+#glist .wbf .wbst .ro input:checked+span::before{background:#2b8a3e;border-color:#2b8a3e}
+#glist .wbf .wbst .ro+.ro input:checked+span{border-color:#E5484D;background:rgba(229,72,77,.1);color:#E5484D}
+#glist .wbf .wbst .ro+.ro input:checked+span::before{background:#E5484D;border-color:#E5484D}
+#glist .wbf .wbq{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:5px 6px;align-items:center;padding:7px 8px;border:1px solid var(--line);border-radius:10px}
+#glist .wbf .wbq i{font-style:normal;font-size:9px;font-weight:800;letter-spacing:.1em;color:var(--muted);text-align:center}
+#glist .wbf .wbq b{font-size:9.5px;letter-spacing:.04em;line-height:1.25}
+#glist .wbf .wbp .wbq .gin{height:32px;text-align:center}
+#glist .wbf .umsg{margin:0;font-size:10.5px;line-height:1.3;text-align:center}
+#glist .wbf .umsg:empty{display:none}
+#glist .wbf .wbact{display:grid;grid-template-columns:1fr 2fr;gap:8px}
+#glist .wbf .wbact .gbtn{width:100%;height:40px;min-height:0;margin:0;padding:0;justify-content:center;font-size:12px;letter-spacing:.1em;border-radius:10px}
+#glist .wbf .wbact .gbtn::after{content:none}
+/* last weighment has the most fields: tighter rows */
+#glist .wbf #wbp_wl{gap:5px;padding:8px}
+#glist .wbf #wbp_wl .fld{gap:2px}
+#glist .wbf #wbp_wl .wb2{gap:6px}
+#glist .wbf #wbp_wl .gin{height:30px}
+#glist .wbf #wbp_wl .dpk{width:32px;min-width:32px;height:30px}
+#glist .wbf #wbp_wl .wbq{gap:3px 6px;padding:4px 6px}
+#glist .wbf #wbp_wl .wbq .gin{height:27px}
+#glist .wbf #wbp_wl .wbup button{height:32px}
+#glist .wbf #wbp_wl .wbact .gbtn{height:34px}
 </style>
 </head>
 <body>
@@ -1004,12 +1057,13 @@ function updateBack(){
 function hpush(s){SF=SF.slice(0,C+1);SF.push(s);C++;try{if(HOK)history.pushState({i:C},'')}catch(e){}updateBack()}
 function render(s){
  if((s.t==='SUPER ADMIN'&&!isAdm())||(RO()&&roBlock(s))){s={t:'HOME',s:''};SF[C]=s}
+ if(s.t==='OUTWARD'&&s.s&&!isAdm()){s={t:'OUTWARD',s:''};SF[C]=s}
  NP=true;
  logOpen(s);
  var ks=Object.keys(icons);
  nav.querySelectorAll('button').forEach(function(b,i){b.classList.toggle('on',ks[i]===s.t)});
  title.textContent=s.t;show(s.t);
- if(s.t==='EDIT DATA'||(s.s==='ed'&&(s.t==='ADMIN'||s.t==='SUPER ADMIN')))showEditData();else if(s.s==='stamp')showStamp();else if(s.s==='bif')showBif();else if(s.s==='upload')showUpload();else if(s.s==='fh')showFreeHours();else if(s.s==='sp')showStationProfile();else if(s.s==='cc')showCommodityClass();else if(s.s==='tally')showTally();else if(s.s==='plc')showPlacement();else if(s.s==='wtr')showWtr();else if(s.s==='db')showDelivery();else if(s.t==='INWARD'&&/^m[0-5]$/.test(s.s))showMemo(+s.s.slice(1));else if(s.s==='al'&&isAdm())showActLog();else if(s.s==='ud'&&isAdm())showUserList();else if(s.s==='dr'&&isAdm())showDemRate();else if(s.s==='sc'&&isAdm())showShuntRate();else if(s.s==='en'&&isAdm())showEntries();else if(s.s==='uf'&&isAdm())showUploadFigures();else if(s.s==='ax'&&isAdm())showAppAccess();else if(s.s==='imp'&&isAdm())showImport();else if(s.t==='FIGURES'&&s.s==='ap')showApPeriodical();else if(s.t==='FIGURES'&&s.s==='if')showInwardFig();else if(s.t==='FIGURES'&&s.s==='ic')showInwardFig('c');else if(s.t==='FIGURES'&&s.s==='as')showAdvStmt();else if(s.t==='FIGURES'&&/^(ds|ws|ss)$/.test(s.s))showChgStmt(s.s,s.fy);
+ if(s.s==='wb'&&(s.t==='ADMIN'||(s.t==='SUPER ADMIN'&&isAdm())))showWeighbridge();else if(s.t==='OUTWARD'&&/^(upload|tally|plc|wtr|m[0-5])$/.test(s.s))showOutUI(s.s);else if(s.t==='EDIT DATA'||(s.s==='ed'&&(s.t==='ADMIN'||s.t==='SUPER ADMIN')))showEditData();else if(s.s==='stamp')showStamp();else if(s.s==='bif')showBif();else if(s.s==='upload')showUpload();else if(s.s==='fh')showFreeHours();else if(s.s==='sp')showStationProfile();else if(s.s==='cc')showCommodityClass();else if(s.s==='tally')showTally();else if(s.s==='plc')showPlacement();else if(s.s==='wtr')showWtr();else if(s.s==='db')showDelivery();else if(s.t==='INWARD'&&/^m[0-5]$/.test(s.s))showMemo(+s.s.slice(1));else if(s.s==='al'&&isAdm())showActLog();else if(s.s==='ud'&&isAdm())showUserList();else if(s.s==='dr'&&isAdm())showDemRate();else if(s.s==='sc'&&isAdm())showShuntRate();else if(s.s==='en'&&isAdm())showEntries();else if(s.s==='uf'&&isAdm())showUploadFigures();else if(s.s==='ax'&&isAdm())showAppAccess();else if(s.s==='imp'&&isAdm())showImport();else if(s.t==='FIGURES'&&s.s==='ap')showApPeriodical();else if(s.t==='FIGURES'&&s.s==='if')showInwardFig();else if(s.t==='FIGURES'&&s.s==='ic')showInwardFig('c');else if(s.t==='FIGURES'&&s.s==='as')showAdvStmt();else if(s.t==='FIGURES'&&/^(ds|ws|ss)$/.test(s.s))showChgStmt(s.s,s.fy);
  else if(s.s==='result'){if(UW.manual)processManual();else if(UW.rows.length&&UW.station)processWgn(UW.station);else showUpload()}
  NP=false;updateBack();
 }
@@ -1025,6 +1079,139 @@ window.addEventListener('popstate',function(e){var i=e.state&&e.state.i!=null?e.
  m.addEventListener('touchend',function(e){var t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;if(Math.abs(dy)>60||Math.abs(dx)<90)return;if(dx>0&&x0<50)nav2(-1);else if(dx<0&&x0>innerWidth-50)nav2(1)},{passive:true});
 })();
 var inwardItems=[["UPLOAD WGN NO.","M12 16V4m0 0l-4 4m4-4l4 4M4 20h16"],["INWARD TALLY","M9 11l3 3 8-8M5 5h6M5 12h2M5 19h14"],["PLACEMENT PARTICULARS","M8 3L4 21M16 3l4 18M7 7h10M6 12h12M5 17h14"],["W.T.R.","M6 3h9l4 4v14H6zM14 3v5h5M9 13h6M9 17h6"],["DELIVERY BOOK","M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19a2 2 0 0 1 2-2h13"]];
+var outwardItems=[inwardItems[0],inwardItems[2],inwardItems[3],["OUTWARD TALLY",inwardItems[1][1]]];
+var WB_ITEM=['WEIGHBRIDGE','<path d="M12 3v3M5 7h14M7 7l-3.5 7a3.5 3.5 0 0 0 7 0L7 7zM17 7l-3.5 7a3.5 3.5 0 0 0 7 0L17 7zM8 21h8M12 6v15"/>','wb'];
+var WB_ROWS=[{n:'HAPA',v:'31/12/2027',s:'WORKING',l:'12/12/2026',r:'TCLS - QRP'}];
+function wbDt(x){var m=/^(\d{2})\/(\d{2})\/(\d{4})$/.exec(x);if(!m)return null;var d=+m[1],mo=+m[2],y=+m[3],t=new Date(y,mo-1,d);return(y<2000||t.getFullYear()!==y||t.getMonth()!==mo-1||t.getDate()!==d)?null:t}
+function wbToast(m){var t=document.getElementById('toast');if(!t)return;if(!wbToast.o)wbToast.o=t.textContent;t.textContent=m;toast();clearTimeout(wbToast.t);wbToast.t=setTimeout(function(){t.textContent=wbToast.o},2200)}
+function wbCard(){
+ var td=new Date();td.setHours(0,0,0,0);
+ var rows=WB_ROWS.map(function(x){var vd=wbDt(x.v),ex=vd&&vd<td,ok=x.s==='WORKING';
+  return '<tr><td>'+esc(x.n)+'</td><td class="'+(ex?'bad':'')+'">'+esc(x.v)+(ex?'<small>EXPIRED</small>':'')+'</td><td class="'+(ok?'ok':'bad')+'">'+esc(x.s)+(!ok&&x.fd?'<small>SINCE '+esc(x.fd)+' '+esc(x.ft||'')+'</small>':'')+'</td><td>'+esc(x.l||'--')+'</td><td>'+esc(x.r||'--')+'</td></tr>'}).join('');
+ return '<div class=dsec>WEIGHBRIDGE POSITION</div><div class=dc2 data-go="'+(isAdm()?'SUPER ADMIN':'ADMIN')+'|wb" style="--c:#0A1F4D"><div class=tw style="max-height:none;border:0;border-radius:0"><table class=wbt><thead><tr><th>WEIGHBRIDGE</th><th>CALIBRATION VALID UPTO</th><th>STATUS</th><th>LAST WEIGHMENT</th><th>RAKE FROM - TO</th></tr></thead><tbody>'+(rows||'<tr><td colspan=5>NO WEIGHBRIDGE ADDED YET</td></tr>')+'</tbody></table></div></div>'}
+function wbRow(n){var o=WB_ROWS.filter(function(x){return x.n===n})[0];if(!o){o={n:n,v:'--',s:'WORKING',l:'--',r:'--'};WB_ROWS.push(o)}return o}
+var WB_TAB='wc';
+function showWeighbridge(){
+ var gl=document.getElementById('glist'),$=function(x){return document.getElementById(x)};
+ gl.classList.add('wide','pl');document.querySelector('main').classList.add('top');
+ var adm=isAdm(),stn=String((USER&&USER.station)||'').trim().toUpperCase();
+ var ic=function(p){return '<svg viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2 stroke-linecap=round stroke-linejoin=round aria-hidden=true>'+p+'</svg>'},
+  cal=ic('<rect x=3 y=5 width=18 height=16 rx=2></rect><path d="M3 10h18M8 3v4m8-4v4"></path>'),
+  dfld=function(l,i,pk,mx){return '<div class=fld><div class=stl>'+l+'</div><div class=dwrap><input id='+i+' class=gin type=text inputmode=numeric maxlength=10 autocomplete=off placeholder="DD/MM/YYYY"><span class=dpk>'+cal+'<input id='+pk+' type=date tabindex=-1'+(mx?' max="'+tdToday()+'"':'')+'></span></div></div>'},
+  nin=function(i,ph,lb){return '<input id='+i+' class=gin type=text inputmode=decimal maxlength=7 autocomplete=off aria-label="'+lb+'" placeholder="'+ph+'">'},
+  qrow=function(l,w,t){return '<b>'+l+'</b>'+nin(w,'0',l+' WAGONS')+nin(t,'0.00',l+' TONNES')},
+  sfld=function(l,i,ph){return '<div class=fld><div class=stl>'+l+'</div><input id='+i+' class=gin type=text maxlength=4 autocomplete=off autocapitalize=characters placeholder="'+ph+'"></div>'},
+  ffld=function(l,i){return '<div class=fld><div class=stl>'+l+'</div><div class=wbup><button type=button id='+i+'_cb>'+ic('<path d="M4 8h3l2-3h6l2 3h3v11H4z"></path><circle cx=12 cy=13 r=3.5></circle>')+'<span>TAKE PHOTO</span></button><button type=button id='+i+'_fb>'+ic('<path d="M6 3h9l4 4v14H6zM14 3v5h5M12 17v-6m-3 3 3-3 3 3"></path>')+'<span>PDF / JPG</span></button></div><input type=file id='+i+'_cam class=vh accept="image/jpeg" capture=environment><input type=file id='+i+'_file class=vh accept=".pdf,.jpg,.jpeg,application/pdf,image/jpeg"><div id='+i+'_n class=wbfn>NO FILE SELECTED</div></div>'},
+  TABS=[['wc','CALIBRATION','<circle cx=12 cy=9 r=6></circle><path d="m9.5 9 1.8 1.8L15 7.5M8.5 14 7 22l5-3 5 3-1.5-8"></path>','CALIBRATION DETAILS'],
+   ['ws','STATUS','<path d="M3 12h4l3-8 4 16 3-8h4"></path>','WEIGHBRIDGE STATUS'],
+   ['wl','LAST WEIGHMENT','<path d="M12 3v3M5 7h14M7 7l-3.5 7a3.5 3.5 0 0 0 7 0zM17 7l-3.5 7a3.5 3.5 0 0 0 7 0zM8 21h8M12 6v15"></path>','LAST WEIGHMENT']],
+  sec=function(k,body){var id=TABS[k][0];return '<section class=wbp id=wbp_'+id+' role=tabpanel aria-labelledby=wbt_'+id+' hidden>'+body+'<div id='+id+'M class=umsg role=status></div><div class=wbact><button type=button class=gbtn id='+id+'C>CLEAR</button><button type=button class="gbtn pri" id='+id+'S>SUBMIT</button></div></section>'};
+ gl.innerHTML='<div class=wbf><div class=wbhd><h3>WEIGHBRIDGE</h3><label class=wbstn><span>STATION</span><input id=wbN class="'+(adm?'gin':'gina')+'" type=text maxlength=4 autocomplete=off autocapitalize=characters value="'+esc(stn)+'"'+(adm?' placeholder="ENTER"':' readonly')+'></label></div>'
+  +'<div class=wbtabs role=tablist>'+TABS.map(function(t){return '<button type=button role=tab id=wbt_'+t[0]+' data-k='+t[0]+' aria-controls=wbp_'+t[0]+'>'+ic(t[2])+'<span>'+t[1]+'</span></button>'}).join('')+'</div>'
+  +sec(0,ffld('CALIBRATION CERTIFICATE','wc')+dfld('CALIBRATION VALID UPTO','wcV','wcVp',false))
+  +sec(1,'<div class=fld><div class=stl>CURRENT STATUS</div><div class=wbst>'+ropts('wbs',['WORKING','OUT OF ORDER'],0)+'</div></div><div id=wsX class=wbx hidden><div class=wb2>'+dfld('FAILURE DATE','wsD','wsDp',true)+'<div class=fld><div class=stl>TIME (24 HRS)</div><input id=wsT class=gin type=text inputmode=numeric maxlength=5 autocomplete=off placeholder="HH:MM"></div></div><div class=fld><div class=stl>REASON OF FAILURE</div><textarea id=wsR class=gin rows=3 maxlength=200 placeholder="WRITE REASON"></textarea></div></div><div id=wsY class=wbx hidden><div class=wb2>'+dfld('WORKING RESTORED DATE','wsRd','wsRdp',true)+'<div class=fld><div class=stl>TIME (24 HRS)</div><input id=wsRt class=gin type=text inputmode=numeric maxlength=5 autocomplete=off placeholder="HH:MM"></div></div></div>')
+  +sec(2,'<div class=wb2>'+sfld('STATION FROM','wlF','E.G. TCLS')+sfld('STATION TO','wlT','E.G. QRP')+'</div>'+dfld('DATE OF WEIGHMENT','wlD','wlDp',true)
+   +'<div class="wb2 wbd">'+dfld('DETENTION FROM DATE','wlFd','wlFdp',true)+'<div class=fld><div class=stl>FROM TIME (24 HRS)</div><input id=wlFt class=gin type=text inputmode=numeric maxlength=5 autocomplete=off placeholder="HH:MM"></div></div>'
+   +'<div class="wb2 wbd">'+dfld('DETENTION TO DATE','wlTd','wlTdp',true)+'<div class=fld><div class=stl>TO TIME (24 HRS)</div><input id=wlTt class=gin type=text inputmode=numeric maxlength=5 autocomplete=off placeholder="HH:MM"></div></div>'
+   +'<div class=fld><div class=stl style="text-align:center">DETENTION</div><div class=wb2><div class=fld><div class=stl style="text-align:center">HH:MM</div><input id=wlDf class="gina" style="text-align:center" type=text readonly placeholder="--:--"></div><div class=fld><div class=stl style="text-align:center">R/OFF HRS.</div><input id=wlH class="gina" style="text-align:center" type=text readonly placeholder="--"></div></div></div>'
+   +'<div class=wbq><i></i><i>WGNS</i><i>TONNES</i>'+qrow('OVERLOAD','wlOw','wlOt')+qrow('LOAD ADJUSTMENT','wlAw','wlAt')+qrow('OFF LOAD','wlXw','wlXt')+'</div>'
+   +ffld('WEIGHMENT SHEET','wl'))+'</div>';
+ gl.hidden=false;document.querySelector('.card').hidden=true;
+ var tab=function(k){WB_TAB=k;TABS.forEach(function(t){var on=t[0]===k;$('wbp_'+t[0]).hidden=!on;var b=$('wbt_'+t[0]);b.classList.toggle('on',on);b.setAttribute('aria-selected',on)})};
+ TABS.forEach(function(t){$('wbt_'+t[0]).onclick=function(){tab(t[0])}});tab(WB_TAB);
+ var M=function(id,t,e){var m=$(id+'M');m.textContent=t;m.className='umsg'+(e?' err':'')},
+  dfmt=function(i,pk){$(i).oninput=function(){var v=this.value.replace(/\D/g,'').slice(0,8);this.value=v.slice(0,2)+(v.length>2?'/'+v.slice(2,4):'')+(v.length>4?'/'+v.slice(4):'')};$(pk).onchange=function(){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(this.value);if(m)$(i).value=m[3]+'/'+m[2]+'/'+m[1]}},
+  oos=function(){var r=document.querySelector('input[name=wbs]:checked');return !!r&&r.value==='OUT OF ORDER'},
+  FL={},none='NO FILE SELECTED',
+  fbind=function(id){
+   ['_cam','_file'].forEach(function(k){$(id+k).onchange=function(){var f=this.files[0];if(!f)return;
+    if(!(/[.](pdf|jpe?g)$/i.test(f.name)||/^(application\/pdf|image\/jpe?g)$/i.test(f.type))){this.value='';M(id,'ONLY PDF OR JPG FILE IS ALLOWED',true);return}
+    FL[id]=f;M(id,'');$(id+'_n').textContent=f.name||'PHOTO CAPTURED';$(id+(k==='_cam'?'_file':'_cam')).value=''}});
+   $(id+'_cb').onclick=function(){$(id+'_cam').click()};$(id+'_fb').onclick=function(){$(id+'_file').click()};
+  },
+  fclr=function(id){FL[id]=null;$(id+'_cam').value='';$(id+'_file').value='';$(id+'_n').textContent=none},
+  name=function(id){var n=$('wbN').value.trim().toUpperCase();if(!n){M(id,adm?'ENTER STATION CODE':'STATION NOT FOUND FOR THIS LOGIN',true);return ''}return n},
+  num=function(i,re){var v=$(i).value.trim();return v===''?'0':(re.test(v)?v:null)},
+  W=/^\d{1,3}$/,T=/^\d{1,4}(\.\d{1,2})?$/,H=/^\d{1,3}(\.\d{1,2})?$/;
+ dfmt('wcV','wcVp');dfmt('wsD','wsDp');dfmt('wlD','wlDp');dfmt('wlFd','wlFdp');dfmt('wsRd','wsRdp');dfmt('wlTd','wlTdp');fbind('wc');fbind('wl');
+ $('wbN').oninput=function(){this.value=this.value.toUpperCase().replace(/[^A-Z]/g,'')};
+ $('wlF').oninput=$('wlT').oninput=function(){this.value=this.value.toUpperCase().replace(/[^A-Z]/g,'')};
+ ['wlOw','wlAw','wlXw'].forEach(function(i){$(i).oninput=function(){this.value=this.value.replace(/\D/g,'').slice(0,3)}});
+ ['wlOt','wlAt','wlXt'].forEach(function(i){$(i).oninput=function(){var v=this.value.replace(/[^0-9.]/g,''),p=v.indexOf('.');if(p>-1)v=v.slice(0,p+1)+v.slice(p+1).replace(/\./g,'').slice(0,2);this.value=v}});
+ var tfmt=function(){var v=this.value.replace(/\D/g,'').slice(0,4);this.value=v.slice(0,2)+(v.length>2?':'+v.slice(2):'');wlDet()},
+  wlDet=function(){var tm=/^([01]\d|2[0-3]):[0-5]\d$/,a=wbDt($('wlFd').value),b=wbDt($('wlTd').value),ft=$('wlFt').value,tt=$('wlTt').value,df=$('wlDf'),h=$('wlH');
+   if(!a||!b||!tm.test(ft)||!tm.test(tt)){df.value='';h.value='';return null}
+   var mn=Math.round((new Date(b.getFullYear(),b.getMonth(),b.getDate(),+tt.slice(0,2),+tt.slice(3)).getTime()-new Date(a.getFullYear(),a.getMonth(),a.getDate(),+ft.slice(0,2),+ft.slice(3)).getTime())/60000);
+   if(mn<0){df.value='';h.value='';return -1}
+   df.value=String(Math.floor(mn/60)).padStart(2,'0')+':'+String(mn%60).padStart(2,'0');h.value=Math.ceil(mn/60)+' HRS.';return mn};
+ $('wlFt').oninput=$('wlTt').oninput=tfmt;
+ ['wlFd','wlTd'].forEach(function(i){var o=$(i).oninput;$(i).oninput=function(){o.call(this);wlDet()};$(i+'p').addEventListener('change',wlDet)});
+ $('wsT').oninput=function(){var v=this.value.replace(/\D/g,'').slice(0,4);this.value=v.slice(0,2)+(v.length>2?':'+v.slice(2):'')};
+ var pad2=function(x){return String(x).padStart(2,'0')},
+  tdD=function(){var n=new Date();return pad2(n.getDate())+'/'+pad2(n.getMonth()+1)+'/'+n.getFullYear()},
+  setD=function(i,pk){$(i).value=tdD();$(pk).value=tdToday()},
+  curSt=function(){var n=$('wbN').value.trim().toUpperCase(),o=WB_ROWS.filter(function(x){return x.n===n})[0];return o?o.s:'WORKING'},
+  stShow=function(){var c=curSt(),o=oos();$('wsX').hidden=!(o&&c!=='OUT OF ORDER');$('wsY').hidden=!(!o&&c==='OUT OF ORDER')},
+  stSync=function(){var c=curSt();
+   document.querySelectorAll('input[name=wbs]').forEach(function(r){r.disabled=(r.value===c);r.checked=(r.value===c)});
+   ['wsT','wsR','wsRt'].forEach(function(i){$(i).value=''});setD('wsD','wsDp');setD('wsRd','wsRdp');stShow()},
+  dflt=function(){setD('wlD','wlDp');setD('wlFd','wlFdp');setD('wlTd','wlTdp')};
+ document.querySelectorAll('input[name=wbs]').forEach(function(r){r.onchange=function(){stShow();M('ws','')}});
+ $('wsRt').oninput=function(){var v=this.value.replace(/\D/g,'').slice(0,4);this.value=v.slice(0,2)+(v.length>2?':'+v.slice(2):'')};
+ var wbn=$('wbN').oninput;$('wbN').oninput=function(){wbn.call(this);stSync()};
+ dflt();stSync();
+ var done=function(id){M(id,'SUBMITTED - UI PREVIEW ONLY, NOT SAVED TO DATABASE YET');wbToast('WEIGHBRIDGE - UI ONLY. SAVING NOT CONNECTED YET')};
+ // 1 CALIBRATION
+ $('wcC').onclick=function(){fclr('wc');$('wcV').value='';$('wcVp').value='';M('wc','')};
+ $('wcS').onclick=function(){
+  var n=name('wc');if(!n)return;
+  if(!FL.wc){M('wc','UPLOAD CALIBRATION CERTIFICATE (PDF OR JPG)',true);return}
+  var v=$('wcV').value.trim();if(!wbDt(v)){M('wc','ENTER VALIDITY DATE AS DD/MM/YYYY',true);return}
+  wbRow(n).v=v;done('wc');
+ };
+ // 2 STATUS
+ $('wsC').onclick=function(){stSync();M('ws','')};
+ $('wsS').onclick=function(){
+  var n=name('ws');if(!n)return;var o=wbRow(n),tm=/^([01]\d|2[0-3]):[0-5]\d$/,now=new Date(),t0=new Date();t0.setHours(0,0,0,0);
+  var fut=function(d,t){return d.getTime()===t0.getTime()&&(+t.slice(0,2)>now.getHours()||(+t.slice(0,2)===now.getHours()&&+t.slice(3)>now.getMinutes()))};
+  if(!oos()){
+   if(o.s!=='OUT OF ORDER'){M('ws','CLICK OUT OF ORDER TO CHANGE STATUS',true);return}
+   var rd=$('wsRd').value.trim(),rt=$('wsRt').value.trim(),d=wbDt(rd);
+   if(!d){M('ws','ENTER DATE AS DD/MM/YYYY',true);return}
+   if(d>t0){M('ws','DATE CANNOT BE IN FUTURE',true);return}
+   if(!tm.test(rt)){M('ws','ENTER TIME AS HH:MM (24 HRS)',true);return}
+   if(fut(d,rt)){M('ws','TIME CANNOT BE IN FUTURE',true);return}
+   var fdd=wbDt(o.fd);
+   if(fdd&&o.ft){var ms=function(x,t){return new Date(x.getFullYear(),x.getMonth(),x.getDate(),+t.slice(0,2),+t.slice(3)).getTime()};if(ms(d,rt)<ms(fdd,o.ft)){M('ws','WORKING TIME CANNOT BE BEFORE FAILURE TIME',true);return}}
+   o.s='WORKING';o.rd=rd;o.rt=rt;o.fd=o.ft=o.rs=undefined;done('ws');stSync();return}
+  if(o.s==='OUT OF ORDER'){M('ws','STATUS IS ALREADY OUT OF ORDER',true);return}
+  var fd=$('wsD').value.trim(),ft=$('wsT').value.trim(),rs=$('wsR').value.trim().toUpperCase(),d=wbDt(fd);
+  if(!d){M('ws','ENTER FAILURE DATE AS DD/MM/YYYY',true);return}
+  if(d>t0){M('ws','FAILURE DATE CANNOT BE IN FUTURE',true);return}
+  if(!tm.test(ft)){M('ws','ENTER FAILURE TIME AS HH:MM (24 HRS)',true);return}
+  if(fut(d,ft)){M('ws','FAILURE TIME CANNOT BE IN FUTURE',true);return}
+  if(rs.length<3){M('ws','WRITE REASON OF FAILURE',true);return}
+  o.s='OUT OF ORDER';o.fd=fd;o.ft=ft;o.rs=rs;done('ws');stSync();
+ };
+ // 3 LAST WEIGHMENT
+ $('wlC').onclick=function(){['wlF','wlT','wlD','wlDp','wlOw','wlOt','wlAw','wlAt','wlXw','wlXt','wlH','wlFd','wlFdp','wlFt','wlTd','wlTdp','wlTt','wlDf'].forEach(function(i){$(i).value=''});dflt();fclr('wl');M('wl','')};
+ $('wlS').onclick=function(){
+  var n=name('wl');if(!n)return;
+  var f=$('wlF').value.trim(),t=$('wlT').value.trim(),dt=$('wlD').value.trim();
+  if(f.length<2){M('wl','ENTER STATION FROM',true);return}
+  if(t.length<2){M('wl','ENTER STATION TO',true);return}
+  var d=wbDt(dt),t0=new Date();t0.setHours(0,0,0,0);
+  if(!d){M('wl','ENTER DATE OF WEIGHMENT AS DD/MM/YYYY',true);return}
+  if(d>t0){M('wl','WEIGHMENT DATE CANNOT BE IN FUTURE',true);return}
+  var chk=[['wlOw',W,'OVERLOAD WGNS'],['wlOt',T,'OVERLOAD TONNES'],['wlAw',W,'LOAD ADJUSTMENT WGNS'],['wlAt',T,'LOAD ADJUSTMENT TONNES'],['wlXw',W,'OFF LOAD WGNS'],['wlXt',T,'OFF LOAD TONNES']];
+  for(var i=0;i<chk.length;i++){if(num(chk[i][0],chk[i][1])===null){M('wl','INVALID '+chk[i][2],true);return}}
+  var dm=wlDet();
+  if(dm===null){M('wl','ENTER DETENTION FROM AND TO DATE AND TIME',true);return}
+  if(dm<0){M('wl','DETENTION TO CANNOT BE BEFORE FROM',true);return}
+  if(!FL.wl){M('wl','UPLOAD WEIGHMENT SHEET (PDF, JPG OR PHOTO)',true);return}
+  var o=wbRow(n);o.l=dt;o.r=f+' - '+t;done('wl');
+ };
+}
 var UW={rows:[]};
 function stmsg(t){umsg(t,true)}
 function stationPanel(){return '<div class=gpanel><div id=stmsg class=umsg></div><button type=button class="gbtn pri" id=prc>PROCESS</button></div>'}
@@ -1489,7 +1676,7 @@ function bindTally(){
   $('lastno').textContent='LAST '+lf+(stn?' ('+stn+')':'')+' DELIVERY NO.: '+lastNo(lf);
   $('dnerr').textContent=dnErr($('dno').value.trim(),lf);
   var ok=!rrParse($('rrn').value).err&&!vDate(rrd.value.trim())&&/^\d+(\.\d)?$/.test($('cwt').value.trim())&&$('frt').value!=='';
-  $('sts').value=ok?'INWARD':'';
+  $('sts').value=ok?(TL.out?'OUTWARD':'INWARD'):'';
  };
  var setAuto=function(){dnCustom=false;$('dno').readOnly=true;$('dedit').classList.remove('on')};
  $('dedit').onclick=function(){
@@ -1903,7 +2090,8 @@ function wtrPanel(d){
   +v('PLACEMENT DATE',pl.date)+v('PLACEMENT TIME',pl.time)
   +'<tr><td>RELEASE DATE</td><td><div class=dwrap><input id=wtRd class=gin type=text inputmode=numeric maxlength=10 autocomplete=off placeholder="DD/MM/YYYY" aria-label="Release date" value="'+esc(d.RELEASE_DATE||'')+'"><span class=dpk><svg width=22 height=22 viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2 stroke-linecap=round stroke-linejoin=round><rect x=3 y=5 width=18 height=16 rx=2></rect><path d="M3 10h18M8 3v4m8-4v4"></path></svg><input id=wtRp type=date tabindex=-1 max="'+tdToday()+'" aria-label="Pick release date"></span></div></td></tr>'
   +'<tr><td>RELEASE TIME (24 HRS)</td><td><input id=wtRt class=gin type=text inputmode=numeric maxlength=5 autocomplete=off placeholder="HH:MM" aria-label="Release time" value="'+esc(d.RELEASE_TIME||'')+'"></td></tr>'
-  +'<tr><td>TOTAL DETENTION (HRS)</td><td id=wtDet>--</td></tr>'
+  +'<tr><td>FROM (PLACEMENT)</td><td id=wtDf>--</td></tr><tr><td>TO (RELEASE)</td><td id=wtDt>--</td></tr>'
+  +'<tr><td>TOTAL DETENTION (HH:MM)</td><td id=wtDet>--</td></tr><tr><td>DETENTION HRS. (ROUNDED UP)</td><td id=wtDr>--</td></tr>'
   +v('FREE HRS',fh)
   +'<tr><td><button type=button id=wtNb class=wnb disabled>NIGHT INCENTIVE</button></td><td id=wtNv>LOADING...</td></tr>'+b('NET DETENTION','wtNet')+b('DEMURRAGE HRS.','wtDh')
   +(isCont(d)?'<tr><td>DEMURRAGE APPLICABLE</td><td><label class=ro><input type=checkbox id=wtDc'+(parseFloat(d.DEMURRAGE_AMOUNT)>0?' checked':'')+'><span>YES</span></label></td></tr>':'')
@@ -1953,6 +2141,10 @@ function wtrBind(d,rid,M,edit){
  var calc=function(){
   var ms=(dm.test(rd.value)&&tm.test(rt.value))?wtrDT(rd.value,rt.value):null,mn;
   if(pl.ms!==null&&ms!==null){mn=Math.round((ms-pl.ms)/60000);det.textContent=mn<0?'--':String(Math.floor(mn/60)).padStart(2,'0')+':'+String(mn%60).padStart(2,'0')}else det.textContent='--';
+  var df=$('wtDf'),dt2=$('wtDt'),dr=$('wtDr');
+  if(df)df.textContent=pl.date?pl.date+' '+(pl.time||''):'--';
+  if(dt2)dt2.textContent=(dm.test(rd.value)&&tm.test(rt.value))?rd.value+' '+rt.value:'--';
+  if(dr)dr.textContent=(pl.ms!==null&&ms!==null&&mn>=0)?Math.ceil(mn/60)+' HRS.':'--';
   wtrDem();
  };
  var da=$('wtDa'),dcb=$('wtDc');if(dcb)dcb.onchange=function(){wtrDem()};
@@ -4116,12 +4308,14 @@ function show(k){
  if(dsh){dsh.hidden=(k!=="HOME");if(k==="HOME"){document.querySelector("main").classList.add("top");try{dashLoad()}catch(e){}}}
  if(k==="ADMIN"){
   var au=[['EDIT DATA','<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/>','ed'],['STAMP','<rect x="4" y="14" width="16" height="6" rx="1"/><path d="M8 14v-2.5a4 4 0 0 1 8 0V14M4 20h16"/>','stamp'],['COMMODITY BIFURCATION','<path d="M12 3v6m0 0l-6 5m6-5l6 5M6 14v6m12-6v6"/>','bif']];
+  if(!isAdm())au.push(WB_ITEM);
   gl.innerHTML='<h3>ADMIN</h3>'+au.map(function(i){return '<button class="gbtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+i[1]+'</svg><span>'+i[0]+'</span></button>'}).join("");
   gl.querySelectorAll(".gbtn").forEach(function(g,k){g.onclick=function(){go({t:'ADMIN',s:au[k][2]})}});
   gl.hidden=false;card.hidden=true;return;
  }
  if(k==="SUPER ADMIN"){
   var ai=[['FREE HOURS','<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>','fh'],['STATION PROFILE','<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>','sp'],['COMMODITY CLASS','<path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 12l9 4 9-4"/><path d="M3 17l9 4 9-4"/>','cc'],['ACTIVITY LOG','<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h6M9 16h6"/>','al'],['USER DETAILS','<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5c2 .7 3.5 2.6 3.5 5.5"/>','ud'],['DEMURRAGE RATE','<path d="M6 3h12M6 8h12M9 8c5 0 5 7 0 7H6l8 6"/>','dr'],['SHUNTING CHARGE','<path d="M4 8h14m0 0l-4-4m4 4l-4 4M20 16H6m0 0l4-4m-4 4l4 4"/>','sc'],['STAMP','<rect x="4" y="14" width="16" height="6" rx="1"/><path d="M8 14v-2.5a4 4 0 0 1 8 0V14M4 20h16"/>','stamp'],['EDIT / DELETE ENTRIES','<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/>','en'],['EDIT DATA','<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/>','ed'],['UPLOAD FIGURES','<path d="M12 16V4m0 0l-4 4m4-4l4 4M4 20h16"/>','uf'],['IMPORT OLD DATA','<path d="M12 4v12m0 0l-4-4m4 4l4-4M4 20h16"/>','imp'],['SPLASH / LOGIN','<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>','ax']];
+  ai.push(WB_ITEM);
   gl.innerHTML='<h3>SUPER ADMIN</h3>'+ai.map(function(i){return '<button class="gbtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+i[1]+'</svg><span>'+i[0]+'</span></button>'}).join("");
   gl.querySelectorAll(".gbtn").forEach(function(g,k){g.onclick=function(){go({t:'SUPER ADMIN',s:ai[k][2]})}});
   gl.hidden=false;card.hidden=true;return;
@@ -4133,7 +4327,10 @@ function show(k){
   gl.hidden=false;card.hidden=true;return;
  }
  if(k==="OUTWARD"){
-  gl.innerHTML='<h3>OUTWARD</h3><div class=gpanel style="text-align:center;padding:40px 16px;font-weight:800;font-size:16px;letter-spacing:.14em">UNDER PROGRESS</div>';
+  gl.innerHTML='<h3>OUTWARD</h3>'+outwardItems.map(function(i){return '<button class="gbtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="'+i[1]+'"/></svg><span>'+i[0]+'</span></button>'}).join("");
+  gl.querySelectorAll(".gbtn").forEach(function(g,i){g.onclick=function(){go({t:'OUTWARD',s:['upload','plc','wtr','tally'][i]})}});if(RO())gl.querySelectorAll('.gbtn').forEach(function(g){g.style.display='none'});
+  gl.insertAdjacentHTML('beforeend',memoBar(true));gl.querySelectorAll('.mbtn').forEach(function(b,i){b.onclick=function(){go({t:'OUTWARD',s:'m'+i})}});
+  if(!isAdm())gl.querySelectorAll('.gbtn,.mbtn').forEach(function(g){g.disabled=true;g.title='DISABLED';g.style.opacity='.45';g.style.cursor='not-allowed';g.style.pointerEvents='none'});
   gl.hidden=false;card.hidden=true;return;
  }
  if(k==="INWARD"){
@@ -4204,7 +4401,8 @@ function RO(){return !!(USER&&USER._ro)}
 function roBlock(s){var t=s&&s.t,k=(s&&s.s)||'';
  if(t==='ADMIN'||t==='SUPER ADMIN'||t==='EDIT DATA')return true;
  if(t==='INWARD')return /^(upload|tally|plc|wtr|db|result)$/.test(k);
- return /^(ed|stamp|bif|fh|sp|cc|al|ud|dr|sc|en|uf|ax|imp)$/.test(k)}
+ if(t==='OUTWARD')return /^(upload|tally|plc|wtr)$/.test(k);
+ return /^(wb|ed|stamp|bif|fh|sp|cc|al|ud|dr|sc|en|uf|ax|imp)$/.test(k)}
 function roToast(){var t=document.getElementById('toast');if(!t)return;if(!roToast.o)roToast.o=t.textContent;t.textContent='VIEW ONLY - GUEST CANNOT ENTER, EDIT OR DELETE';toast();clearTimeout(roToast.t);roToast.t=setTimeout(function(){t.textContent=roToast.o},1900)}
 function $a(x){return document.getElementById(x)}
 function authMsg(t,e){var m=$a(!$a('sf').hidden?'sm':!$a('rf').hidden?'rm':'am');if(m){m.textContent=t;m.className='umsg'+(e?' err':'')}}
@@ -5009,7 +5207,7 @@ function dashDraw(){
  else if(DASH.items)body='<div class=dmsg>NO RAKE DATA YET</div>';
  else body='<div class="dmsg'+(DASH.err?' err':'')+'">'+esc(DASH.err||'LOADING...')+'</div>';
  b.innerHTML='<div class=dh><div><h3>DASHBOARD</h3><small>'+esc(sc)+(DASH.items?' | '+DASH.items.length+' RAKES':'')+tm+'</small></div><button type=button id=dRf aria-label="Refresh" title="Refresh"'+(DASH.busy?' disabled':'')+'><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.9-3M4 4v4h4M4 13a8 8 0 0 0 14.9 3M20 20v-4h-4"/></svg></button></div>'
-  +(DASH.err&&DASH.items?'<div class="dmsg err">'+esc(DASH.err)+'</div>':'')+body;
+  +(DASH.err&&DASH.items?'<div class="dmsg err">'+esc(DASH.err)+'</div>':'')+body+(USER?wbCard():'');
 }
 function dashLoad(force){
  var b=document.getElementById('dash');if(!b)return;
@@ -5079,6 +5277,66 @@ function dashLoad(force){
   try{render(SF[0])}catch(e){}
  };
 })();
+function showOutUpload(){
+ var gl=document.getElementById('glist');
+ gl.classList.add('wide','pl');document.querySelector('main').classList.add('top');
+ gl.innerHTML='<h3>UPLOAD WGN NO.</h3><div class="upc"><div class="gpanel"><div class="uins"><div class="uih">&#9888; INSTRUCTION</div><p>Upload here the <b>Vehicle Guidance</b> file of the rake, downloaded from <b>Loads on Run</b> in the <b>FOIS Web Portal</b>.</p></div><label class="drop" for="csvIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0l-4 4m4-4l4 4M4 20h16"/></svg><span id="fname">CHOOSE .CSV FILE</span></label><input type="file" id="csvIn" class="vh" accept=".csv,text/csv"><div id=stwrap></div><div id="umsg" class="umsg"></div><div class="urow" id=urow hidden><button type="button" class="gbtn" id="ubk">BACK</button><button type="button" class="gbtn pri" id="usb">SUBMIT</button></div></div><div class="orsep"><span>OR &nbsp;-&nbsp; PASTE WAGON LIST</span></div><div class="gpanel"><div class="uins alt"><p style="margin-top:0">Copy <b>RLY, TYPE and WAGON NO.</b> (3 columns) from Excel and paste in the box below, one wagon per line. Other details will be entered manually.</p></div><textarea id="pasteBox" class="pbox" spellcheck="false" autocapitalize="characters" placeholder="SC&#9;BCNAM1&#9;30099764385&#10;NF&#9;BCNAM1&#9;30059962257&#10;NE&#9;BCNAHSM1&#9;31042419307"></textarea><div id="xmsg" class="umsg"></div><div class="urow"><span id="pcnt" class="pcnt">WAGONS : 0</span><button type="button" class="gbtn" id="pclr">CLEAR</button><button type="button" class="gbtn pri" id="psub">SUBMIT</button></div></div><div id="ures"></div></div>';
+ var inp=document.getElementById('csvIn');
+ var pb=document.getElementById('pasteBox'),pc=document.getElementById('pcnt'),px=document.getElementById('xmsg');
+ var resetCsv=function(){inp.value='';document.getElementById('fname').textContent='CHOOSE .CSV FILE';document.getElementById('stwrap').innerHTML='';UW.rows=[];UW.manual=null;document.getElementById('urow').hidden=true;umsg('');document.getElementById('ures').innerHTML=''};
+ var clearPaste=function(){pb.value='';pc.textContent='WAGONS : 0';px.textContent='';px.className='umsg'};
+ pb.oninput=function(){var n=pb.value.split(/\r?\n/).filter(function(l){return l.trim()}).length;pc.textContent='WAGONS : '+n;px.textContent='';px.className='umsg';
+  if(inp.files&&inp.files[0]&&pb.value.trim()){var v=pb.value;resetCsv();pb.value=v;pc.textContent='WAGONS : '+n;px.textContent='CSV FILE REMOVED - ONLY ONE OF CSV OR PASTE IS ALLOWED';px.className='umsg'}};
+ document.getElementById('pclr').onclick=function(){pb.value='';pc.textContent='WAGONS : 0';px.textContent=''};
+ document.getElementById('psub').onclick=function(){if(inp.files&&inp.files[0])resetCsv();var r=parsePaste(pb.value);if(r.err){px.textContent=r.err;px.className='umsg err';return}px.textContent='';UW.rows=[];UW.station='';UW.manual={w:r.w,f:null};outToast()};
+ inp.onchange=function(){var f=inp.files[0];document.getElementById('fname').textContent=f?f.name:'CHOOSE .CSV FILE';umsg('');document.getElementById('ures').innerHTML='';var had=pb.value.trim();if(f&&had){clearPaste();px.textContent='PASTED WAGON LIST CLEARED - CSV FILE SELECTED';px.className='umsg'}loadStations(f)};
+ document.getElementById('ubk').onclick=function(){show('OUTWARD');updateBack()};
+ document.getElementById('usb').onclick=function(){
+  var f=inp.files[0];
+  if(!f){umsg('PLEASE SELECT A .CSV FILE',true);return}
+  if(!/[.]csv$/i.test(f.name)){umsg('ONLY .CSV FILE IS ALLOWED',true);return}
+  if(pb.value.trim())clearPaste();
+  var r=new FileReader();
+  r.onload=function(){var s=document.getElementById('stIn');if(!s||!s.value){umsg('NO STATION CODE FOUND IN FILE',true);return}outToast()};
+  r.onerror=function(){umsg('COULD NOT READ THE FILE',true)};
+  r.readAsText(f);
+ };
+}
+
+/* ===== OUTWARD (UI ONLY - same layout as INWARD; no data saving connected yet) ===== */
+var OUT_DEMO={RAKE_ID:'OUTWARD RAKE (UI PREVIEW)',RAKE_TYPE:'--',WAGON_CODE:'BCNHL',TYPE_OF_WAGON:'OPEN WAGON',NO_OF_WAGONS:3,STATION_FROM:'--',STATION_TO:'--',INVOICE_NO:'--',INVOICE_DATE:'--',ACTUAL_WEIGHT_TONNE:'--',COMMODITY_CODE:'--',CONSIGNER:'--',CONSIGNEE:'--',WAGON_SUMMARY:[{RLY:'WR',TYPE:'BCNHL',NO:'31042419307'},{RLY:'WR',TYPE:'BCNHL',NO:'31042419308'},{RLY:'WR',TYPE:'BCNHL',NO:'31042419309'}]};
+function outToast(){var t=document.getElementById('toast');if(!t)return;if(!outToast.o)outToast.o=t.textContent;t.textContent='OUTWARD - UI ONLY. SAVING NOT CONNECTED YET';toast();clearTimeout(outToast.t);outToast.t=setTimeout(function(){t.textContent=outToast.o},1900)}
+function outLock(id){var b=document.getElementById(id);if(!b)return;var n=b.cloneNode(true);b.parentNode.replaceChild(n,b);n.onclick=outToast}
+function showOutUI(k){
+ var gl=document.getElementById('glist'),$=function(x){return document.getElementById(x)},D=OUT_DEMO,NOTE='UI PREVIEW ONLY - OUTWARD DATA NOT CONNECTED YET';
+ gl.classList.add('wide','pl');document.querySelector('main').classList.add('top');
+ gl.hidden=false;document.querySelector('.card').hidden=true;
+ var sel=function(id){return '<select id='+id+' class=gin><option value="" selected disabled>SELECT RAKE ID</option><option>'+esc(D.RAKE_ID)+'</option></select>'};
+ if(k==='upload'){showOutUpload();return}
+ if(k==='tally'){
+  TL={out:true};
+  gl.innerHTML='<h3>OUTWARD TALLY</h3><div class=gpanel><div class=stl>SELECT RAKE ID</div>'+sel('rkSel')+'<div id=tmsg class=umsg>'+NOTE+'</div><div id=rkInfo></div><div id=tlist></div><div id=tform class=wcw></div></div>';
+  $('rkSel').onchange=function(){
+   TL={out:true,rake:D,orig:null,dn:{LOCAL:'NONE',FOREIGN:'NONE',used:[]}};
+   $('rkInfo').innerHTML=rakeInfo(D);$('tform').innerHTML=tallyForm();bindTally();$('cls').value='--';var dw=$('dno').closest('.fld');if(dw)dw.style.display='none';outLock('tsub');
+  };
+  return;
+ }
+ if(k==='plc'){
+  gl.innerHTML='<h3>PLACEMENT PARTICULARS</h3><div class=gpanel><div class=stl>SELECT RAKE ID</div>'+sel('plSel')+'<div id=plm class=umsg>'+NOTE+'</div><div id=plInfo class=wcw></div><div id=plBox class=wcw></div></div>';
+  $('plSel').onchange=function(){$('plInfo').innerHTML=rakeInfo(D);plTable($('plBox'),D,['1','2','3'],'',D.RAKE_ID);outLock('plsub')};
+  return;
+ }
+ if(k==='wtr'){
+  gl.innerHTML='<h3>W.T.R.</h3><div class=gpanel><div class=stl>SELECT RAKE ID</div>'+sel('wtSel')+'<div id=wtm class=umsg>'+NOTE+'</div><div id=wtInfo class=wcw></div></div>';
+  $('wtSel').onchange=function(){$('wtInfo').innerHTML=rakeInfo(D,1)+wtrPanel(D);var f=$('wtFd');if(f)f.textContent='--';var v=$('wtNv');if(v)v.textContent='--';outLock('wtSub')};
+  return;
+ }
+ var n=+k.slice(1),mf=function(l,x){return '<label><b>'+l+'</b>'+x+'</label>'},so=function(id){return '<select class=gin id='+id+'><option>ALL</option></select>'},di=function(id){return '<input class=gin id='+id+' type=text inputmode=numeric maxlength=10 placeholder="DD/MM/YYYY">'};
+ gl.innerHTML='<h3>'+esc(MEMOT[n]||'')+'</h3><div class=gpanel><div class=alb><button type=button class=gbtn id=mmr style="min-height:44px;flex:1">REFRESH</button></div><div class=mflt>'+(n===5?mf('PAYMENT','<select class=gin id=mfP><option>ALL</option><option>OUTSTANDING</option><option>CLEARED</option></select>'):'')+mf('FROM STATION',so('mfF'))+mf('CONSIGNEE',so('mfC'))+mf('RELEASE DATE FROM',di('mfD1'))+mf('RELEASE DATE TO',di('mfD2'))+'</div><div id=mmm class=umsg>'+NOTE+'</div><div class=alc id=mmc></div><div class=mcards id=mmt></div></div>';
+ $('mmr').onclick=outToast;
+}
+
 /* ===== VIEW-ONLY GUARD: a guest can never save, edit or delete (outermost fetch wrapper) ===== */
 (function(){
  var f0=window.fetch;
