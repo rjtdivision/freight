@@ -942,7 +942,7 @@ em.prov{display:block;font-style:normal;font-size:9px;font-weight:800;letter-spa
 #wsm .wschp div{text-align:center;padding:6px 2px;border-radius:10px;background:var(--surface);border:1px solid var(--line)}
 #wsm .wschp b{font-size:14px}
 #wsm .wsw{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;margin:0 8px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
-#wsm table{border-collapse:separate;border-spacing:0;width:100%;min-width:900px;font-size:11px;font-weight:700}
+#wsm table{border-collapse:separate;border-spacing:0;width:100%;min-width:600px;font-size:11px;font-weight:700}
 #wsm th{position:sticky;top:0;z-index:2;background:#0A1F4D;color:#fff;font-size:9px;letter-spacing:.06em;padding:6px 4px;text-align:center;line-height:1.2}
 #wsm td{padding:4px;text-align:center;border-bottom:1px solid var(--line);white-space:nowrap}
 #wsm td.ws1{position:sticky;left:0;z-index:1;text-align:left;background:var(--surface);min-width:108px;font-size:11.5px;letter-spacing:.02em}
@@ -958,6 +958,13 @@ em.prov{display:block;font-style:normal;font-size:9px;font-weight:800;letter-spa
 #wsm .wsft{padding:8px 12px;text-align:center;font-size:10.5px;font-weight:900;letter-spacing:.06em;background:var(--surface);border-top:1px solid var(--line)}
 .wsvb{width:100%;margin-top:8px;height:38px;border:1.5px solid #0A6FD8;border-radius:10px;background:transparent;color:#0A6FD8;font-family:inherit;font-size:12px;font-weight:900;letter-spacing:.08em;cursor:pointer}
 .wsvb[hidden]{display:none}
+.wbv .wsgo{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;padding:0;border:0;border-radius:7px;background:#0A6FD8;color:#fff;cursor:pointer}
+.wbv .wsgo svg{width:17px;height:17px}
+.wbv .wsgo:disabled{opacity:.5}
+.wbv .wsgo.sv{background:#2b8a3e}
+.wbv td.wsc{white-space:nowrap}
+.wbv .wsgo+.wsgo{margin-left:3px}
+#waSum{font-size:9px;font-weight:800;letter-spacing:.05em;color:var(--muted);text-align:center;margin:4px 0}
 #wsm tr.chk td.ws1{box-shadow:inset 3px 0 0 #e67700}
 #wsm .wswn{margin:0 8px 6px;padding:6px 10px;border-radius:8px;background:rgba(230,119,0,.14);border:1px solid #e67700;color:#b35900;font-size:10px;font-weight:900;letter-spacing:.05em;text-align:center}
 #wsm .wswn.ok{background:rgba(43,138,62,.12);border-color:#2b8a3e;color:#2b8a3e}
@@ -972,6 +979,15 @@ em.prov{display:block;font-style:normal;font-size:9px;font-weight:800;letter-spa
 #wsm .wsr label{display:flex;align-items:center;gap:2px;white-space:nowrap;cursor:pointer}
 #wsm .wsr input{width:12px;height:12px;margin:0;accent-color:#0A6FD8}
 #wsm td.nn{font-weight:900}
+#wsm .wssv{width:100%;height:42px;border:0;border-radius:10px;background:#0A1F4D;color:#fff;font-family:inherit;font-size:13px;font-weight:900;letter-spacing:.12em;cursor:pointer}
+:root[data-theme="dark"] #wsm .wssv{background:var(--cyan);color:#06122E}
+#wsm .wssv:disabled{opacity:.6}
+#wsPop{position:absolute;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.5);padding:20px}
+#wsPop .wspb{width:100%;max-width:320px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 16px;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.35)}
+#wsPop b{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;font-size:26px;color:#fff}
+#wsPop b.ok{background:#2b8a3e}#wsPop b.er{background:#E5484D}
+#wsPop p{margin:10px 0 14px;font-size:12px;font-weight:800;letter-spacing:.04em;line-height:1.4}
+#wsPop button{width:100%;height:38px;border:0;border-radius:10px;background:#0A6FD8;color:#fff;font-family:inherit;font-size:12px;font-weight:900;letter-spacing:.1em;cursor:pointer}
 #wsm .wsed{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;padding:0;border:0;border-radius:7px;background:#0A6FD8;color:#fff;cursor:pointer}
 #wsm .wsed svg{width:15px;height:15px}
 #wsm .wslg{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 12px;padding:0 8px 6px;font-size:8.5px;font-weight:800;letter-spacing:.06em;color:var(--muted)}
@@ -1321,10 +1337,10 @@ function showWeighbridge(){
    +'<div class=wb2><div class=fld><div class=stl>DETENTION HH:MM</div><input id=wlDf class="gina" style="text-align:center" type=text readonly placeholder="--:--"></div><div class=fld><div class=stl>R/OFF HRS.</div><input id=wlH class="gina" style="text-align:center" type=text readonly placeholder="--"></div></div>'
    +'<div class=wbq><i></i><i>WGNS</i><i>TONNES</i>'+qrow('OVERLOAD','wlOw','wlOt')+qrow('LOAD ADJUSTMENT','wlAw','wlAt')+qrow('OFF LOAD','wlXw','wlXt')+'</div>'
    +ffld('WEIGHMENT SHEET','wl'))
-  +'<section class=wbp id=wbp_wa role=tabpanel aria-labelledby=wbt_wa hidden><div class=stl>LOAD ADJUSTMENT / OFF LOAD</div>'+ffld('WEIGHMENT SHEET PHOTO','wa')+'<div id=waM class=umsg role=status></div><div class=wbact style="grid-template-columns:1fr"><button type=button class=gbtn id=waC>CLEAR</button></div></section>'
+  +'<section class=wbp id=wbp_wa role=tabpanel aria-labelledby=wbt_wa hidden><div class=stl>LOAD ADJUSTMENT / OFF LOAD</div><div id=waSum role=status></div><div class=wbv><div class=wbvw id=waBody></div></div><div id=waM class=umsg role=status></div></section>'
   +'<section class=wbp id=wbp_wr role=tabpanel aria-labelledby=wbt_wr hidden><div class=wb2>'+dfld('FROM DATE','wrF','wrFp',true)+dfld('TO DATE','wrT','wrTp',true)+'</div><div id=wrSum role=status></div><div class=wbv><div class=wbvw id=wrBody></div></div></section></div>';
  gl.hidden=false;document.querySelector('.card').hidden=true;
- var tab=function(k){WB_TAB=k;TABS.forEach(function(t){var on=t[0]===k;$('wbp_'+t[0]).hidden=!on;var b=$('wbt_'+t[0]);b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});if(k==='wr'&&window._wbRpt)window._wbRpt()};
+ var tab=function(k){WB_TAB=k;TABS.forEach(function(t){var on=t[0]===k;$('wbp_'+t[0]).hidden=!on;var b=$('wbt_'+t[0]);b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});if((k==='wr'||k==='wa')&&window._wbRpt)window._wbRpt()};
  window._wbRpt=null;
  TABS.forEach(function(t){$('wbt_'+t[0]).onclick=function(){tab(t[0])}});tab(WB_TAB='wc');
  var M=function(id,t,e){var m=$(id+'M');m.textContent=t;m.className='umsg'+(e?' err':'')},
@@ -1342,7 +1358,7 @@ function showWeighbridge(){
   name=function(id){var n=$('wbN').value.trim().toUpperCase();if(!n){M(id,adm?'ENTER STATION CODE':'STATION NOT FOUND FOR THIS LOGIN',true);return ''}return n},
   num=function(i,re){var v=$(i).value.trim();return v===''?'0':(re.test(v)?v:null)},
   W=/^\d{1,3}$/,T=/^\d{1,4}(\.\d{1,2})?$/,H=/^\d{1,3}(\.\d{1,2})?$/;
- dfmt('wcV','wcVp');dfmt('wsD','wsDp');dfmt('wlD','wlDp');dfmt('wlFd','wlFdp');dfmt('wsRd','wsRdp');dfmt('wlTd','wlTdp');fbind('wc');fbind('wl');fbind('wa');$('waC').onclick=function(){fclr('wa');M('wa','')};
+ dfmt('wcV','wcVp');dfmt('wsD','wsDp');dfmt('wlD','wlDp');dfmt('wlFd','wlFdp');dfmt('wsRd','wsRdp');dfmt('wlTd','wlTdp');fbind('wc');fbind('wl');
  $('wbN').oninput=function(){this.value=this.value.toUpperCase().replace(/[^A-Z]/g,'')};
  $('wlF').oninput=$('wlT').oninput=function(){this.value=this.value.toUpperCase().replace(/[^A-Z]/g,'')};
  ['wlTw','wlOw','wlAw','wlXw'].forEach(function(i){$(i).oninput=function(){this.value=this.value.replace(/\D/g,'').slice(0,3)}});
@@ -1375,10 +1391,43 @@ function showWeighbridge(){
    L.forEach(function(x){tw+=+x.tw||0});rptList=L;
    $('wrSum').textContent=(n||'ALL STATIONS')+' | WEIGHMENTS: '+L.length+' | TOTAL WGNS: '+tw+(L.length?'':'');
    $('wrBody').innerHTML=wbWghTable(L,true)};
- window._wbRpt=rptDraw;
+ var waList=[],
+  waIco='<svg viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2 stroke-linecap=round stroke-linejoin=round aria-hidden=true><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M7 12h10"></path></svg>',
+  waSv='<svg viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2 stroke-linecap=round stroke-linejoin=round aria-hidden=true><ellipse cx=12 cy=6 rx=7 ry=3></ellipse><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"></path></svg>',
+  waSaved=function(x){return !!(x.oc||(window._wbOcr&&window._wbOcr[[x.n,x.l,x.r].join('|')]))},
+  waDraw=function(){var B=$('waBody');if(!B)return;
+   var n=$('wbN').value.trim().toUpperCase(),q=function(w,t){return (w==null||w==='')?'--':esc(w)+' WGN<small>'+esc(t||'0')+' T</small>'};
+   waList=WB_LOG.filter(function(x){return !n||x.n===n}).sort(function(a,b){return (wbDt(b.l)||0)-(wbDt(a.l)||0)});
+   $('waSum').textContent=(n||'ALL STATIONS')+' | WEIGHMENTS: '+waList.length+(waList.length?' | TAP THE ICON TO READ THE SHEET':'');
+   B.innerHTML='<table class=c7><thead><tr><th style="width:14%">WEIGH.<br>DATE</th><th style="width:14%">FROM<br>- TO</th><th style="width:10%">TOTAL<br>WGNS</th><th style="width:15%">OVER<br>LOAD</th><th style="width:15%">LOAD<br>ADJ.</th><th style="width:14%">OFF<br>LOAD</th><th style="width:18%">SHEET</th></tr></thead><tbody>'
+    +(waList.map(function(x,i){return '<tr><td>'+esc(wbSD(x.l))+'<small>'+esc(x.n)+'</small></td><td>'+esc(x.r||'--')+'</td><td>'+esc(x.tw||'--')+'</td><td>'+q(x.ow,x.ot)+'</td><td>'+q(x.aw,x.at)+'</td><td>'+q(x.xw,x.xt)+'</td><td class=wsc><button type=button class=wsgo data-i='+i+' title="READ WEIGHMENT SHEET" aria-label="READ WEIGHMENT SHEET">'+waIco+'</button>'+(waSaved(x)?'<button type=button class="wsgo sv" data-i='+i+' title="OPEN SAVED SHEET DATA" aria-label="OPEN SAVED SHEET DATA">'+waSv+'</button>':'')+'</td></tr>'}).join('')||'<tr><td colspan=7>NO WEIGHMENT ENTRY YET</td></tr>')+'</tbody></table>'},
+  waRead=function(x,b){
+   var info={n:x.n,r:x.r,l:x.l,lu:x.lu},key=[x.n,x.l,x.r].join('|'),C=window._wbFiles=window._wbFiles||{};
+   if(C[key]){M('wa','');wsAuto(C[key],info);return}
+   var m=/\/d\/([\w-]+)|[?&]id=([\w-]+)/.exec(x.lu||''),id=m&&(m[1]||m[2]);
+   if(!id||!wbApiOn()){M('wa','NO WEIGHMENT SHEET FILE FOUND FOR THIS ENTRY',true);return}
+   M('wa','LOADING SHEET FROM DRIVE... PLEASE WAIT');b.disabled=true;
+   fetch(WB_API+'?action=file&id='+encodeURIComponent(id)+'&t='+Date.now()).then(function(r){return r.json()}).then(function(j){
+    if(!j||!j.ok||!j.data)throw new Error('NF');
+    var bin=atob(j.data),u=new Uint8Array(bin.length),k;for(k=0;k<bin.length;k++)u[k]=bin.charCodeAt(k);
+    var f=new File([u],j.name||'sheet.jpg',{type:j.mime||'image/jpeg'});C[key]=f;M('wa','');wsAuto(f,info)})
+   .catch(function(){M('wa','SHEET FILE COULD NOT BE LOADED FROM DRIVE',true)})
+   .then(function(){b.disabled=false})};
+ var waOpenSaved=function(x,b){
+   var info={n:x.n,r:x.r,l:x.l,lu:x.lu},key=[x.n,x.l,x.r].join('|'),C=window._wbOcr=window._wbOcr||{};
+   if(C[key]){M('wa','');wsOpen(info,C[key],true);return}
+   if(!x.lu||!wbApiOn()){M('wa','SAVED DATA NOT FOUND FOR THIS ENTRY',true);return}
+   M('wa','LOADING SAVED DATA... PLEASE WAIT');b.disabled=true;
+   fetch(WB_API+'?action=ocr&u='+encodeURIComponent(x.lu)+'&t='+Date.now()).then(function(r){return r.json()}).then(function(j){
+    if(!j||!j.ok||!j.data)throw new Error('NF');
+    var S=JSON.parse(j.data);S.wn=[];C[key]=S;M('wa','');wsOpen(info,S,true)})
+   .catch(function(){M('wa','SAVED DATA COULD NOT BE LOADED',true)})
+   .then(function(){b.disabled=false})};
+ $('waBody').onclick=function(e){var b=e.target.closest('.wsgo');if(!b)return;var x=waList[+b.getAttribute('data-i')];if(!x)return;if(b.classList.contains('sv'))waOpenSaved(x,b);else waRead(x,b)};
+ window._wbRpt=function(){rptDraw();waDraw()};
  $('wrBody').onclick=function(e){var k=e.target.closest('.ermb');if(k&&rptList[+k.getAttribute('data-i')])ermOpen(rptList[+k.getAttribute('data-i')])};
  ['wrF','wrT'].forEach(function(i){dfmt(i,i+'p');var o=$(i).oninput;$(i).oninput=function(){o.call(this);rptDraw()};$(i+'p').addEventListener('change',rptDraw)});
- var wbn=$('wbN').oninput;$('wbN').oninput=function(){wbn.call(this);stSync();rptDraw()};
+ var wbn=$('wbN').oninput;$('wbN').oninput=function(){wbn.call(this);stSync();window._wbRpt()};
  dflt();stSync();
  var busy={},
   rdFile=function(f){return new Promise(function(res,rej){
@@ -1459,6 +1508,7 @@ function showWeighbridge(){
   if(!FL.wl){M('wl','UPLOAD WEIGHMENT SHEET (PDF, JPG OR PHOTO)',true);return}
   var v=function(i){return $(i).value.trim()||'0'},o=wbRow(n);
   wbSave('wl',{action:'weighment',station:n,date:dt,from:f,to:t,totalWgns:tw,detFromDate:$('wlFd').value.trim(),detFromTime:$('wlFt').value.trim(),detToDate:$('wlTd').value.trim(),detToTime:$('wlTt').value.trim(),detention:$('wlDf').value,roundHrs:Math.ceil(dm/60),ow:v('wlOw'),ot:v('wlOt'),aw:v('wlAw'),at:v('wlAt'),xw:v('wlXw'),xt:v('wlXt')},FL.wl,function(j){
+   (window._wbFiles=window._wbFiles||{})[[n,dt,f+' - '+t].join('|')]=FL.wl;
    var nd=wbDt(dt),od=wbDt(o.l);if(!od||nd>=od){o.l=dt;o.r=f+' - '+t;o.lu=j.fileUrl}
    $('wlC').onclick()});
  };
@@ -3914,58 +3964,53 @@ function wsEdit(S,i,done){
   e.remove();done()};
  e.addEventListener('click',function(ev){if(ev.target===e)e.remove()});
  I[0].focus()}
-function wsOpen(x,S){
+function wsOpen(x,S,saved){
  wsClose();x=x||{};
  var f2=function(v){return (+v).toFixed(2)},m=document.createElement('div'),fr=String(x.r||'').split(' - '),nz=function(a,b){return a||b||'--'};m.id='wsm';
- var A=S.W.map(function(){return {v:'',m:''}}),X=S.W.map(function(){return ''}),
-  val=function(t){var v=parseFloat(t);return isNaN(v)?0:v},
-  /* row colour: brake van grey, overloaded red, underloaded green */
+ var /* row colour: brake van grey, overloaded red, underloaded green */
   cls=function(i){var w=S.W[i];return (/^BV/i.test(w[0])?'bv':w[6]>0?'ov':w[7]>0?'un':'')+(w[9]?' chk':'')},
-  /* net after the entries: LOAD adds, UNLOAD and OFFLOAD remove */
-  nn=function(i){var a=val(A[i].v);return S.W[i][5]+(A[i].m==='L'?a:A[i].m==='U'?-a:0)-val(X[i])},
-  has=function(i){return val(A[i].v)>0||val(X[i])>0},
   ico='<svg viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2 stroke-linecap=round stroke-linejoin=round aria-hidden=true><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"></path></svg>',
-  inp=function(k,i,v,lb){return '<input class="gin wsi" data-k='+k+' data-i='+i+' type=text inputmode=decimal maxlength=5 autocomplete=off placeholder="0.00" value="'+esc(v)+'" aria-label="'+lb+'">'},
-  rowHtml=function(i){var w=S.W[i],a=A[i];
+  rowHtml=function(i){var w=S.W[i];
    return '<td class=ws1><small>'+(i+1)+(w[9]?' &middot; CHECK':w[10]?' &middot; EDITED':'')+'</small>'+esc(w[2])+'<small>'+esc(w[0])+' &middot; '+esc(w[1])+'</small></td><td>'+f2(w[8])+'</td><td>'+f2(w[3])+'</td><td>'+f2(w[4])+'</td><td>'+f2(w[5])+'</td><td'+(w[6]>0?' class=bad':'')+'>'+f2(w[6])+'</td><td>'+f2(w[7])+'</td>'
-    +'<td><div class=wsa>'+inp('a',i,a.v,'LOAD ADJUSTMENT WAGON '+esc(w[2]))+'<span class=wsr><label><input type=radio name=wsr'+i+' value=L'+(a.m==='L'?' checked':'')+'>LOAD</label><label><input type=radio name=wsr'+i+' value=U'+(a.m==='U'?' checked':'')+'>UNLOAD</label></span></div></td>'
-    +'<td>'+inp('x',i,X[i],'OFFLOAD WAGON '+esc(w[2]))+'</td><td class=nn></td>'
     +'<td><button type=button class=wsed data-i='+i+' title="EDIT WAGON" aria-label="EDIT WAGON '+esc(w[2])+'">'+ico+'</button></td>'};
  var info=[['RAKE NO',nz(S.rake)],['FOIS RAKE ID',nz(S.fois)],['WEIGHBRIDGE',nz(S.stn,x.n)],['DATE',nz(S.dt,x.l)],['SOURCE',nz(S.src,fr[0])],['DESTINATION',nz(S.dst,fr[1])],['PRODUCT',nz(S.prod)],['DIRECTION',nz(S.ln)],['TIME IN',nz(S.tin)],['DRAWN OUT',nz(S.tout)]];
- var th=['WAGON','PCC','GROSS','TARE','NET','O/LOAD','U/LOAD','LOAD ADJ.<br>(T)','OFFLOAD<br>(T) -','NEW NET<br>(T)','EDIT'];
- m.innerHTML='<div class=wsh><b>WEIGHMENT SHEET</b><span>FROM PHOTO</span><button type=button class=wsx aria-label=CLOSE>&#10005;</button></div>'
+ var th=['WAGON','PCC','GROSS','TARE','NET','O/LOAD','U/LOAD','EDIT'];
+ m.innerHTML='<div class=wsh><b>WEIGHMENT SHEET</b><span>'+(saved?'SAVED DATA':'FROM PHOTO')+'</span><button type=button class=wsx aria-label=CLOSE>&#10005;</button></div>'
   +'<div class=wsinf>'+info.map(function(r){return '<div><small>'+r[0]+'</small>'+esc(r[1])+'</div>'}).join('')+'</div>'
   +'<div class=wschp><div><b>'+S.W.length+'</b><small>WAGONS</small></div><div><b>'+esc(S.ow)+'</b><small>OVERLOADED</small></div><div><b>'+esc(S.uw)+'</b><small>UNDERLOADED</small></div><div><b>'+esc(S.tot[3])+'</b><small>NET (T)</small></div></div>'
   +'<div class=wswn id=wsWn></div>'
   +'<div class=wslg><span><i class=r></i>OVERLOADED</span><span><i class=g></i>UNDERLOADED</span><span><i class=y></i>BRAKE VAN (BVCM)</span></div>'
   +'<div class=wsw><table><thead><tr>'+th.map(function(t){return '<th>'+t+'</th>'}).join('')+'</tr></thead><tbody>'
   +S.W.map(function(w,i){return '<tr data-i='+i+' class="'+cls(i)+'">'+rowHtml(i)+'</tr>'}).join('')+'</tbody>'
-  +'<tfoot><tr><td class=ws1>TOTAL</td><td>'+esc(S.tot[0])+'</td><td>'+esc(S.tot[1])+'</td><td>'+esc(S.tot[2])+'</td><td>'+esc(S.tot[3])+'</td><td>'+esc(S.tot[4])+'</td><td>'+esc(S.tot[5])+'</td><td id=wsTa>+0.00 / -0.00</td><td id=wsTx>-0.00</td><td id=wsTn>0.00</td><td></td></tr></tfoot></table></div>'
-  +'<div class=wsft id=wsFt></div>';
+  +'<tfoot><tr><td class=ws1>TOTAL</td><td>'+esc(S.tot[0])+'</td><td>'+esc(S.tot[1])+'</td><td>'+esc(S.tot[2])+'</td><td>'+esc(S.tot[3])+'</td><td>'+esc(S.tot[4])+'</td><td>'+esc(S.tot[5])+'</td><td></td></tr></tfoot></table></div>'
+  +'<div class=wsft><button type=button class=wssv id=wsSave>SAVE</button></div>';
  document.body.appendChild(m);
  var q=function(c){return m.querySelector(c)},tr=function(i){return m.querySelector('tr[data-i="'+i+'"]')};
  var banner=function(){var wn=wsWarn(S),b=q('#wsWn');b.className='wswn'+(wn.length?'':' ok');
-  b.innerHTML=wn.length?wn.map(function(t){return '<div>'+esc(t)+'</div>'}).join(''):'ALL ROWS AND TOTALS MATCH THE SHEET'},
-  upd=function(i){var r=tr(i),w=S.W[i],a=val(A[i].v),bad=(A[i].m==='U'?a:0)+val(X[i])>w[5]+0.001,c=r.querySelector('.nn'),v=nn(i);
-   r.querySelectorAll('.wsi').forEach(function(e){e.classList.toggle('bad',bad)});
-   c.textContent=has(i)?f2(v):'--';c.classList.toggle('bad',has(i)&&((w[8]>0&&v>w[8]+0.001)||v<-0.001))},
-  tot=function(){var L=0,U=0,O=0,nl=0,nu=0,no=0,N=0;
-   S.W.forEach(function(w,i){var a=val(A[i].v),o=val(X[i]);if(a>0){if(A[i].m==='L'){L+=a;nl++}else if(A[i].m==='U'){U+=a;nu++}}if(o>0){O+=o;no++}N+=nn(i)});
-   q('#wsTa').textContent='+'+L.toFixed(2)+' / -'+U.toFixed(2);q('#wsTx').textContent='-'+O.toFixed(2);q('#wsTn').textContent=N.toFixed(2);
-   q('#wsFt').innerHTML='LOAD (+): '+nl+' WGN / '+L.toFixed(2)+' T &nbsp;|&nbsp; UNLOAD (-): '+nu+' WGN / '+U.toFixed(2)+' T &nbsp;|&nbsp; OFFLOAD (-): '+no+' WGN / '+O.toFixed(2)+' T'};
- banner();S.W.forEach(function(w,i){upd(i)});tot();
+  b.innerHTML=wn.length?wn.map(function(t){return '<div>'+esc(t)+'</div>'}).join(''):'ALL ROWS AND TOTALS MATCH THE SHEET'};
+ banner();
  var W_=q('.wsw');
- W_.oninput=function(e){var t=e.target;if(!t.classList.contains('wsi'))return;
-  var v=t.value.replace(/[^0-9.]/g,''),p=v.indexOf('.');if(p>-1)v=v.slice(0,p+1)+v.slice(p+1).replace(/\./g,'').slice(0,2);t.value=v;
-  var i=+t.getAttribute('data-i');
-  if(t.getAttribute('data-k')==='a'){A[i].v=v;
-   /* nothing chosen yet: overloaded wagon starts as UNLOAD, any other wagon as LOAD (can be changed) */
-   if(val(v)>0&&!A[i].m){A[i].m=S.W[i][6]>0?'U':'L';var r=tr(i).querySelector('input[type=radio][value='+A[i].m+']');if(r)r.checked=true}}
-  else X[i]=v;
-  upd(i);tot()};
- W_.onchange=function(e){var t=e.target;if(t.type!=='radio')return;var i=+t.name.slice(3);A[i].m=t.value;upd(i);tot()};
  W_.onclick=function(e){var b=e.target.closest('.wsed');if(!b)return;var i=+b.getAttribute('data-i');
-  wsEdit(S,i,function(){var r=tr(i);r.className=cls(i);r.innerHTML=rowHtml(i);upd(i);tot();banner()})};
+  wsEdit(S,i,function(){var r=tr(i);r.className=cls(i);r.innerHTML=rowHtml(i);banner()})};
+ /* popup message */
+ var pop=function(t,ok){var o=q('#wsPop');if(o)o.remove();var d=document.createElement('div');d.id='wsPop';
+  d.innerHTML='<div class=wspb role=alertdialog aria-modal=true><b class="'+(ok?'ok':'er')+'">'+(ok?'&#10003;':'!')+'</b><p>'+esc(t)+'</p><button type=button>OK</button></div>';
+  m.appendChild(d);d.querySelector('button').onclick=function(){d.remove()}};
+ /* SAVE: the whole sheet (with any corrections) goes to the weighment row in the Google Sheet as JSON */
+ q('#wsSave').onclick=function(){var b=this;
+  if(USER&&USER._g){pop('GUEST LOGIN - VIEW ONLY, CANNOT SAVE');return}
+  if(!wbApiOn()||!x.lu||!x.n){pop('CANNOT SAVE - WEIGHMENT ENTRY NOT FOUND. CLOSE AND OPEN AGAIN');return}
+  var js={v:1,W:S.W,pw:S.pw,pnet:S.pnet,pul:S.pul,rake:S.rake,fois:S.fois,stn:S.stn,dt:S.dt,src:S.src,dst:S.dst,prod:S.prod,ln:S.ln,tin:S.tin,tout:S.tout,ow:S.ow,uw:S.uw,tot:S.tot};
+  b.disabled=true;b.textContent='SAVING...';
+  fetch(WB_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'ocrsave',station:x.n,lu:x.lu,json:JSON.stringify(js),by:(USER&&USER.name)||'',email:(USER&&USER.email)||''})})
+  .then(function(r){return r.json()}).then(function(j){
+   if(!j||!j.ok)throw new Error((j&&j.error)||'SAVE FAILED');
+   (window._wbOcr=window._wbOcr||{})[[x.n,x.l,x.r].join('|')]=js;
+   WB_LOG.forEach(function(e){if(e.lu===x.lu)e.oc=1});
+   try{if(window._wbRpt)window._wbRpt()}catch(e){}try{wbLoad()}catch(e){}
+   pop('SUCCESSFULLY SAVED. NEXT TIME USE THE SAVED-DATA ICON, NO NEED TO READ THE PHOTO AGAIN.',true)})
+  .catch(function(e){pop('NOT SAVED - '+String(e&&e.message||e).slice(0,80).toUpperCase())})
+  .then(function(){b.disabled=false;b.textContent='SAVE'})};
  q('.wsx').onclick=wsClose;
  var key=function(e){if(e.key!=='Escape')return;var d=document.getElementById('wse');if(d)d.remove();else wsClose()};document.addEventListener('keydown',key);
  window._wsOff=function(){document.removeEventListener('keydown',key)};
