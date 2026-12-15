@@ -1249,12 +1249,13 @@ function render(s){
  ermClose();
  if((s.t==='SUPER ADMIN'&&!isAdm())||(RO()&&roBlock(s))){s={t:'HOME',s:''};SF[C]=s}
  if(s.t==='OUTWARD'&&s.s&&!isAdm()){s={t:'OUTWARD',s:''};SF[C]=s}
+ SEC=(s.t==='OUTWARD')?'OUTWARD':'INWARD';RAKE_API=(SEC==='OUTWARD')?OUT_API:RAKE_API_IN;
  NP=true;
  logOpen(s);
  var ks=Object.keys(icons);
  nav.querySelectorAll('button').forEach(function(b,i){b.classList.toggle('on',ks[i]===s.t)});
  title.textContent=s.t;show(s.t);
- if(s.t==='HOME'&&s.s==='wbv')showWbView();else if(s.s==='wb'&&(s.t==='ADMIN'||(s.t==='SUPER ADMIN'&&isAdm())))showWeighbridge();else if(s.t==='OUTWARD'&&/^(upload|tally|plc|wtr|m[0-5])$/.test(s.s))showOutUI(s.s);else if(s.t==='EDIT DATA'||(s.s==='ed'&&(s.t==='ADMIN'||s.t==='SUPER ADMIN')))showEditData();else if(s.s==='stamp')showStamp();else if(s.s==='bif')showBif();else if(s.s==='upload')showUpload();else if(s.s==='fh')showFreeHours();else if(s.s==='sp')showStationProfile();else if(s.s==='cc')showCommodityClass();else if(s.s==='tally')showTally();else if(s.s==='plc')showPlacement();else if(s.s==='wtr')showWtr();else if(s.s==='db')showDelivery();else if(s.t==='INWARD'&&/^m[0-5]$/.test(s.s))showMemo(+s.s.slice(1));else if(s.s==='al'&&isAdm())showActLog();else if(s.s==='ud'&&isAdm())showUserList();else if(s.s==='dr'&&isAdm())showDemRate();else if(s.s==='sc'&&isAdm())showShuntRate();else if(s.s==='en'&&isAdm())showEntries();else if(s.s==='uf'&&isAdm())showUploadFigures();else if(s.s==='ax'&&isAdm())showAppAccess();else if(s.s==='imp'&&isAdm())showImport();else if(s.t==='FIGURES'&&s.s==='ap')showApPeriodical();else if(s.t==='FIGURES'&&s.s==='if')showInwardFig();else if(s.t==='FIGURES'&&s.s==='ic')showInwardFig('c');else if(s.t==='FIGURES'&&s.s==='as')showAdvStmt();else if(s.t==='FIGURES'&&/^(ds|ws|ss)$/.test(s.s))showChgStmt(s.s,s.fy);
+ if(s.t==='HOME'&&s.s==='wbv')showWbView();else if(s.s==='wb'&&(s.t==='ADMIN'||(s.t==='SUPER ADMIN'&&isAdm())))showWeighbridge();else if(s.t==='EDIT DATA'||(s.s==='ed'&&(s.t==='ADMIN'||s.t==='SUPER ADMIN')))showEditData();else if(s.s==='stamp')showStamp();else if(s.s==='bif')showBif();else if(s.s==='upload')showUpload();else if(s.s==='fh')showFreeHours();else if(s.s==='sp')showStationProfile();else if(s.s==='cc')showCommodityClass();else if(s.s==='tally')showTally();else if(s.s==='plc')showPlacement();else if(s.s==='wtr')showWtr();else if(s.s==='db')showDelivery();else if((s.t==='INWARD'||s.t==='OUTWARD')&&/^m[0-5]$/.test(s.s))showMemo(+s.s.slice(1));else if(s.s==='al'&&isAdm())showActLog();else if(s.s==='ud'&&isAdm())showUserList();else if(s.s==='dr'&&isAdm())showDemRate();else if(s.s==='sc'&&isAdm())showShuntRate();else if(s.s==='en'&&isAdm())showEntries();else if(s.s==='uf'&&isAdm())showUploadFigures();else if(s.s==='ax'&&isAdm())showAppAccess();else if(s.s==='imp'&&isAdm())showImport();else if(s.t==='FIGURES'&&s.s==='ap')showApPeriodical();else if(s.t==='FIGURES'&&s.s==='if')showInwardFig();else if(s.t==='FIGURES'&&s.s==='ic')showInwardFig('c');else if(s.t==='FIGURES'&&s.s==='as')showAdvStmt();else if(s.t==='FIGURES'&&/^(ds|ws|ss)$/.test(s.s))showChgStmt(s.s,s.fy);
  else if(s.s==='result'){if(UW.manual)processManual();else if(UW.rows.length&&UW.station)processWgn(UW.station);else showUpload()}
  NP=false;updateBack();
 }
@@ -1605,7 +1606,7 @@ function processWgn(st){
  var fh=freeHours(rt,wc);
  var wc0=g(f[0],'WAGON TYPE').toUpperCase(),TY={BO:'OPEN WAGON',BC:'COVER WAGON',BT:'TANK WAGON',BL:'CONTAINER'},tn=TY[wc0.substring(0,2)];
  var tcell=tn?tn:'<select id=wtype class=gin><option value="" selected disabled>SELECT TYPE</option>'+['OPEN WAGON','COVER WAGON','TANK WAGON','CONTAINER'].map(function(v){return '<option>'+v+'</option>'}).join('')+'</select>';
- var R=[['RAKE ID',rid],['RAKE TYPE',rt],['WAGON CODE',wty],['TYPE OF WAGON','',tcell],['STATION FROM',from],['STATION TO',st],['NO. OF WAGONS',wc],['INVOICE NO.',invD],['INVOICE DATE',idate],['ACTUAL WEIGHT (TONNE)',wt.toFixed(2)],['CONSIGNER',g(f[0],'CNSR')],['CONSIGNEE',g(f[0],'CNSG')],['COMMODITY CODE',g(f[0],'CMDT'),esc(g(f[0],'CMDT'))+' <button type=button id=ccv class=wnb disabled>(...)</button>']];
+ var R=[['RAKE ID',rid],['RAKE TYPE',rt],['WAGON CODE',wty],['TYPE OF WAGON','',tcell],['STATION FROM',from],['STATION TO',st],['NO. OF WAGONS',wc],['INVOICE NO.',invD],['INVOICE DATE',idate],['ACTUAL WEIGHT (TONNE)',wt.toFixed(2)],['CONSIGNER',g(f[0],'CNSR')],['CONSIGNEE',g(f[0],'CNSG')],['COMMODITY CODE',cmAll(f,g),esc(cmAll(f,g))+' <button type=button id=ccv class=wnb disabled>(...)</button>']];
  var gl=document.getElementById('glist');
  gl.innerHTML='<h3>UPLOAD WGN NO.</h3><div class=gpanel><table class=sum>'+R.map(function(a){return '<tr><td>'+a[0]+'</td><td>'+(a[2]||esc(a[1]))+'</td></tr>'}).join('')
  +'<tr><td>WAGON SUMMARY</td><td><textarea id=wj class=gin>'+esc(wsum)+'</textarea></td></tr><tr><td>FREE HOURS</td><td id=fhv>--</td></tr><tr><td>TYPE OF LOADING</td><td id=tlv>--</td></tr></table><div id=rsm class=umsg></div><div class=urow><button type=button class="gbtn" id=sbk>BACK</button><button type=button class="gbtn pri" id=ssb>SUBMIT</button></div></div>';
@@ -1615,22 +1616,22 @@ $('ssb').onclick=function(){
  var btn=this,msg=function(t,e){var m=$('rsm');if(!m)return;m.textContent=t;m.className='umsg'+(e?' err':'')};
  var ty=tn||(wsel?wsel.value:'');
  if(!ty){msg('SELECT TYPE OF WAGON FIRST',true);return}
- if(!/^https:\/\//.test(RAKE_API)){msg('INWARD_NO SHEET NOT CONNECTED',true);return}
+ if(!/^https:\/\//.test(RAKE_API)){msg((SEC+'_NO SHEET NOT CONNECTED'),true);return}
  var ws;try{ws=JSON.parse($('wj').value)}catch(e){ws=f.map(function(r){return {RLY:g(r,'WAGON RLY'),TYPE:g(r,'WAGON TYPE'),NO:g(r,'WAGON NO')}})}
  var rd=document.querySelector('input[name=tl]:checked'),tl=rd?rd.value:$('tlv').textContent.trim();if(tl==='--')tl='';
  var fv=calcFH(),d=new Date();
- var data={RAKE_ID:rid,RAKE_TYPE:rt,WAGON_CODE:wty,TYPE_OF_WAGON:ty,STATION_FROM:from,STATION_TO:st,NO_OF_WAGONS:wc,INVOICE_NO:invD,INVOICE_DATE:idate,ACTUAL_WEIGHT_TONNE:+wt.toFixed(2),CONSIGNER:g(f[0],'CNSR'),CONSIGNEE:g(f[0],'CNSG'),COMMODITY_CODE:g(f[0],'CMDT'),WAGON_SUMMARY:ws,FREE_HOURS:typeof fv==='number'?fv:null,TYPE_OF_LOADING:tl,SUBMITTED_AT:p2(d.getDate())+'/'+p2(d.getMonth()+1)+'/'+d.getFullYear()+' '+p2(d.getHours())+':'+p2(d.getMinutes())+':'+p2(d.getSeconds())};
+ var data={RAKE_ID:rid,RAKE_TYPE:rt,WAGON_CODE:wty,TYPE_OF_WAGON:ty,STATION_FROM:from,STATION_TO:st,NO_OF_WAGONS:wc,INVOICE_NO:invD,INVOICE_DATE:idate,ACTUAL_WEIGHT_TONNE:+wt.toFixed(2),CONSIGNER:g(f[0],'CNSR'),CONSIGNEE:g(f[0],'CNSG'),COMMODITY_CODE:cmAll(f,g),WAGON_SUMMARY:ws,FREE_HOURS:typeof fv==='number'?fv:null,TYPE_OF_LOADING:tl,SUBMITTED_AT:p2(d.getDate())+'/'+p2(d.getMonth()+1)+'/'+d.getFullYear()+' '+p2(d.getHours())+':'+p2(d.getMinutes())+':'+p2(d.getSeconds())};
  btn.disabled=true;msg('SAVING...');
  fetch(RAKE_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'saveRake',rakeId:rid,data:data})})
  .then(function(r){return r.json()}).then(function(j){
   if(!j||!j.ok)throw new Error('SRV:'+((j&&j.error)||'failed'));
   if(j.duplicate||j.updated){msg('DUPLICATE ENTRY - NOT SAVED',true);dupPopup(rid)}
-  else if(j.duplicate===false){msg('SAVED TO GOOGLE SHEET');sokPop('SUBMITTED SUCCESSFULLY','RAKE DETAILS SAVED TO GOOGLE SHEET. NEXT: INWARD TALLY.',function(){go({t:'INWARD',s:'tally'})})}
+  else if(j.duplicate===false){msg('SAVED TO GOOGLE SHEET');sokPop('SUBMITTED SUCCESSFULLY','RAKE DETAILS SAVED TO GOOGLE SHEET. NEXT: '+SEC+' TALLY.',function(){go({t:SEC,s:'tally'})})}
   else msg('SCRIPT IS OUTDATED - DEPLOY THE NEW VERSION IN APPS SCRIPT',true);
  }).catch(function(e){var m=String(e&&e.message||'');msg(m.indexOf('SRV:')===0?'NOT SAVED - '+m.slice(4).toUpperCase().slice(0,80):'NOT SAVED - CHECK INTERNET AND TRY AGAIN',true)}).then(function(){btn.disabled=false});
 };
  setLoading(tn||'');var wsel=$('wtype');window.RS={tn:tn||'',code:wty,rt:rt,wc:wc};updFH();if(wsel)wsel.onchange=function(){setLoading(wsel.value);updFH()};$('tlv').onchange=updFH;
- ccResolve(String(g(f[0],'CMDT')).trim().toUpperCase());window.scrollTo(0,0);UW.station=st;if(!NP)hpush({t:'INWARD',s:'result'});updateBack();
+ ccResolve(String(cmAll(f,g)).trim().toUpperCase());window.scrollTo(0,0);UW.station=st;if(!NP)hpush({t:SEC,s:'result'});updateBack();
 }
 
 
@@ -1735,7 +1736,7 @@ function processManual(){
   if(!cr){msg('ENTER CONSIGNER',true);return}
   if(!cg){msg('ENTER CONSIGNEE',true);return}
   if(!cc){msg('ENTER COMMODITY CODE',true);return}
-  if(!/^https:\/\//.test(RAKE_API)){msg('INWARD_NO SHEET NOT CONNECTED',true);return}
+  if(!/^https:\/\//.test(RAKE_API)){msg((SEC+'_NO SHEET NOT CONNECTED'),true);return}
   var ws;try{ws=JSON.parse($('wj').value)}catch(e){ws=w}
   var rt=v('mrt'),rid=fr+to+dt.split('/').join('')+inv.split('-').join('');
   var rd=document.querySelector('input[name=tl]:checked'),tl=rd?rd.value:$('tlv').textContent.trim();if(tl==='--')tl='';
@@ -1746,11 +1747,11 @@ function processManual(){
   .then(function(r){return r.json()}).then(function(j){
    if(!j||!j.ok)throw new Error('SRV:'+((j&&j.error)||'failed'));
    if(j.duplicate||j.updated){msg('DUPLICATE ENTRY - NOT SAVED',true);dupPopup(rid)}
-   else if(j.duplicate===false){msg('SAVED TO GOOGLE SHEET');sokPop('SUBMITTED SUCCESSFULLY','RAKE DETAILS SAVED TO GOOGLE SHEET. NEXT: INWARD TALLY.',function(){go({t:'INWARD',s:'tally'})})}
+   else if(j.duplicate===false){msg('SAVED TO GOOGLE SHEET');sokPop('SUBMITTED SUCCESSFULLY','RAKE DETAILS SAVED TO GOOGLE SHEET. NEXT: '+SEC+' TALLY.',function(){go({t:SEC,s:'tally'})})}
    else msg('SCRIPT IS OUTDATED - DEPLOY THE NEW VERSION IN APPS SCRIPT',true);
   }).catch(function(e){var m=String(e&&e.message||'');msg(m.indexOf('SRV:')===0?'NOT SAVED - '+m.slice(4).toUpperCase().slice(0,80):'NOT SAVED - CHECK INTERNET AND TRY AGAIN',true)}).then(function(){btn.disabled=false});
  };
- window.scrollTo(0,0);if(!NP)hpush({t:'INWARD',s:'result'});updateBack();
+ window.scrollTo(0,0);if(!NP)hpush({t:SEC,s:'result'});updateBack();
 }
 function loadStations(f){
  var w=document.getElementById('stwrap');w.innerHTML='';UW.rows=[];UW.manual=null;document.getElementById('urow').hidden=true;
@@ -1809,7 +1810,7 @@ function showUpload(){
  document.getElementById('pclr').onclick=function(){pb.value='';pc.textContent='WAGONS : 0';px.textContent=''};
  document.getElementById('psub').onclick=function(){if(inp.files&&inp.files[0])resetCsv();var r=parsePaste(pb.value);if(r.err){px.textContent=r.err;px.className='umsg err';return}px.textContent='';UW.rows=[];UW.station='';UW.manual={w:r.w,f:null};processManual()};
  inp.onchange=function(){var f=inp.files[0];document.getElementById('fname').textContent=f?f.name:'CHOOSE .CSV FILE';umsg('');document.getElementById('ures').innerHTML='';var had=pb.value.trim();if(f&&had){clearPaste();px.textContent='PASTED WAGON LIST CLEARED - CSV FILE SELECTED';px.className='umsg'}loadStations(f)};
- document.getElementById('ubk').onclick=function(){show('INWARD');updateBack()};
+ document.getElementById('ubk').onclick=function(){show(SEC);updateBack()};
  document.getElementById('usb').onclick=function(){
   var f=inp.files[0];
   if(!f){umsg('PLEASE SELECT A .CSV FILE',true);return}
@@ -1831,6 +1832,9 @@ function setLoading(t){
 function ropts(n,a,d){return a.map(function(v,i){return '<label class=ro><input type=radio name='+n+' value="'+v+'"'+(i===d?' checked':'')+'><span>'+v+'</span></label>'}).join('')}
 var FH_API='https://script.google.com/macros/s/AKfycbxmUkSdjtjGCsYgGC5uejgWbD4_ILIcOJZH0KEotFpewY96LBH22qaEudM2tMy16AN3_w/exec';
 var RAKE_API='https://script.google.com/macros/s/AKfycbyOmezCYttMZ7viPQI5vOOKlgz7SJ-wvXbolA1axbfQv7GNTIJdc9cGUvTWSRd62hsAkA/exec';
+var RAKE_API_IN=RAKE_API;   // INWARD_NO sheet script
+var OUT_API='https://script.google.com/macros/s/AKfycbwDyKgotSRPCoJEkSmFWPxEXQVXnkl18c6PdGPSPbvhAW273RDnKpls6RChlaVaXECV/exec';   // PASTE: Web app URL of the OUTWARD_NO sheet script (same code as INWARD script, TAB_NAME='OUTWARD_NO')
+var SEC='INWARD';   // current section: INWARD or OUTWARD (decides which sheet is used)
 var FH_EDIT=false;
 var FS={},PEND={},fhTimer=0,fhBusy=false;
 try{FS=JSON.parse(localStorage.getItem('fhs')||'{}')||{}}catch(e){FS={}}
@@ -2026,7 +2030,7 @@ function bindTally(){
   $('lastno').textContent='LAST '+lf+(stn?' ('+stn+')':'')+' DELIVERY NO.: '+lastNo(lf);
   $('dnerr').textContent=dnErr($('dno').value.trim(),lf);
   var ok=!rrParse($('rrn').value).err&&!vDate(rrd.value.trim())&&/^\d+(\.\d)?$/.test($('cwt').value.trim())&&$('frt').value!=='';
-  $('sts').value=ok?(TL.out?'OUTWARD':'INWARD'):'';
+  $('sts').value=ok?'INWARD':'';
  };
  var setAuto=function(){dnCustom=false;$('dno').readOnly=true;$('dedit').classList.remove('on')};
  $('dedit').onclick=function(){
@@ -2068,7 +2072,7 @@ function bindTally(){
   var st=$('sts').value,dv=function(v){return v===''?'--':String(v)};
   var lf=lfv(),rid=$('rkSel').value,total=(+fr||0)+(+gs||0),p=function(n){return String(n).padStart(2,'0')},nw=new Date();
   var entry={RR_NUMBER:rn,RR_DATE:dt,CHARGE_WEIGHT:cw===''?'':+cw,FREIGHT:fr===''?'':+fr,GST:gs===''?'':+gs,TOTAL:total,LOCAL_FOREIGN:lf,DELIVERY_NO:dn,CLASS:$('cls').value,STATUS:st,TALLY_AT:p(nw.getDate())+'/'+p(nw.getMonth()+1)+'/'+nw.getFullYear()+' '+p(nw.getHours())+':'+p(nw.getMinutes())+':'+p(nw.getSeconds())};
-  if(!/^https:\/\//.test(RAKE_API)){msg('INWARD_NO SHEET NOT CONNECTED',true);return}
+  if(!/^https:\/\//.test(RAKE_API)){msg((SEC+'_NO SHEET NOT CONNECTED'),true);return}
   msg('');
   tcBox([['RAKE ID',rid],['RR NUMBER',dv(rn)],['RR DATE',dv(dt)],['CHARGE WEIGHT (CWT)',dv(cw)],['FREIGHT (EXCL. G.S.T.)',dv(fr)],['G.S.T.',dv(gs)],['TOTAL',String(total)],['LOCAL / FOREIGN',lf],['STATION TO',(TL.rake&&TL.rake.STATION_TO)||'--'],['DELIVERY NO.',dn],['CLASS',$('cls').value||'--'],['STATUS',dv(st)]],function(done){
    fetch(RAKE_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:TL.orig?'updateTally':'saveTally',edit:!!TL.edit,origDn:TL.orig||'',rakeId:rid,entry:entry})})
@@ -2099,11 +2103,11 @@ function showTally(){
  var gl=document.getElementById('glist');
  gl.classList.add('wide','pl');document.querySelector('main').classList.add('top');
  TL={};
- gl.innerHTML='<h3>INWARD TALLY</h3><div class=gpanel><div class=stl>SELECT RAKE ID</div><select id=rkSel class=gin disabled><option value="" selected disabled>LOADING...</option></select><div id=tmsg class=umsg></div><div id=rkInfo></div><div id=tlist></div><div id=tform class=wcw></div></div>';
+ gl.innerHTML='<h3>'+SEC+' TALLY</h3><div class=gpanel><div class=stl>SELECT RAKE ID</div><select id=rkSel class=gin disabled><option value="" selected disabled>LOADING...</option></select><div id=tmsg class=umsg></div><div id=rkInfo></div><div id=tlist></div><div id=tform class=wcw></div></div>';
  gl.hidden=false;document.querySelector('.card').hidden=true;
  var fail=function(t){var m=document.getElementById('tmsg');if(m){m.textContent=t;m.className='umsg err'}};
  var sel=document.getElementById('rkSel');
- if(!/^https:\/\//.test(RAKE_API)){sel.innerHTML='<option value="" selected disabled>NOT AVAILABLE</option>';fail('INWARD_NO SHEET NOT CONNECTED');return}
+ if(!/^https:\/\//.test(RAKE_API)){sel.innerHTML='<option value="" selected disabled>NOT AVAILABLE</option>';fail((SEC+'_NO SHEET NOT CONNECTED'));return}
  rakeList('PENDING').then(function(j){
   if(!j||!j.ok)throw new Error('SRV:'+((j&&j.error)||'failed'));
   if(!Array.isArray(j.ids)||j.filtered!==true)throw new Error('SRV:OUTDATED');
@@ -2270,8 +2274,8 @@ function plTable(box,d,lines,warn,rid,edit){
  bs.onclick=function(){
   if(!rid){msg('RAKE NOT SELECTED',true);return}
   var NOTIN='YOU HAVE NOT COMPLETED INWARD TALLY DATA. PLEASE FILL IT FIRST AND THEN SUBMIT THIS BUTTON TO CHANGE STATUS OF RAKE.';
-  if(!edit&&!(String(d.STATUS||'').trim().toUpperCase()==='PLACED'||plInward(d))){msg('');plPop('INWARD TALLY PENDING',NOTIN,function(){go({t:'INWARD',s:'tally'})});return}
-  if(!/^https:\/\//.test(RAKE_API)){msg('INWARD_NO SHEET NOT CONNECTED',true);return}
+  if(!edit&&!(String(d.STATUS||'').trim().toUpperCase()==='PLACED'||plInward(d))){msg('');plPop('INWARD TALLY PENDING',NOTIN,function(){go({t:SEC,s:'tally'})});return}
+  if(!/^https:\/\//.test(RAKE_API)){msg((SEC+'_NO SHEET NOT CONNECTED'),true);return}
   var out=[],n=now(),i,tr,a,b,l,e;
   for(i=0;i<tb.rows.length;i++){
    tr=tb.rows[i];a=tr.querySelector('.pd');b=tr.querySelector('.pt');l=tr.querySelector('.pl');
@@ -2285,7 +2289,7 @@ function plTable(box,d,lines,warn,rid,edit){
   bs.disabled=bc.disabled=true;msg('SAVING...');
   fetch(RAKE_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'savePlacement',rakeId:rid,placement:out,edit:!!edit})})
   .then(function(r){return r.json()}).then(function(j){
-   if(j&&j.notInward){bs.disabled=bc.disabled=false;msg('');plPop('INWARD TALLY PENDING',NOTIN,function(){go({t:'INWARD',s:'tally'})});return}
+   if(j&&j.notInward){bs.disabled=bc.disabled=false;msg('');plPop('INWARD TALLY PENDING',NOTIN,function(){go({t:SEC,s:'tally'})});return}
    if(!j||!j.ok)throw new Error('SRV:'+((j&&j.error)||'failed'));
    if(!j.saved)throw new Error('SRV:SCRIPT IS OUTDATED - DEPLOY THE NEW VERSION IN APPS SCRIPT');
    out.forEach(function(p,i){var x=w[i];if(x){x.PLACEMENT_DATE=p.DATE;x.PLACEMENT_TIME=p.TIME;x.LINE=p.LINE}});delete d.PLACEMENT;if(!edit)d.STATUS='PLACED';
@@ -2303,7 +2307,7 @@ function showPlacement(){
  var M=function(t,e){var m=$('plm');if(m&&tok===PLT){m.textContent=t;m.className='umsg'+(e?' err':'')}};
  var P=function(t,e){var b=$('plBox');if(b)b.innerHTML='<div class="umsg'+(e?' err':'')+'">'+esc(t)+'</div>'};
  var sel=$('plSel');
- if(!/^https:\/\//.test(RAKE_API)){sel.innerHTML='<option value="" selected disabled>NOT AVAILABLE</option>';M('INWARD_NO SHEET NOT CONNECTED',true);return}
+ if(!/^https:\/\//.test(RAKE_API)){sel.innerHTML='<option value="" selected disabled>NOT AVAILABLE</option>';M((SEC+'_NO SHEET NOT CONNECTED'),true);return}
  sel.onchange=function(){
   var id=this.value,info=$('plInfo'),box=$('plBox');
   info.innerHTML='';box.innerHTML='';
@@ -2348,7 +2352,7 @@ var WD=null,DR=null,WTF=null;
 var DB=[6,12,24,48,72,1e9],DL=['UPTO 6 HRS.','7 TO 12 HRS.','13 TO 24 HRS.','25 TO 48 HRS.','49 TO 72 HRS.','ABOVE 72 HRS.'];
 document.addEventListener('click',function(){dtipHide()});
 function drFetch(){
- if(!/^https:\/\//.test(RAKE_API))return Promise.reject(new Error('SRV:INWARD_NO SHEET NOT CONNECTED'));
+ if(!/^https:\/\//.test(RAKE_API))return Promise.reject(new Error(('SRV:'+SEC+'_NO SHEET NOT CONNECTED')));
  return fetch(RAKE_API+'?action=rates&t='+Date.now()).then(function(r){return r.json()}).then(function(j){
   if(!j||!j.ok)throw new Error('SRV:'+((j&&j.error)||'failed'));
   if(!Array.isArray(j.rates)||j.rates.length!==6)throw new Error('SRV:SCRIPT IS OUTDATED - DEPLOY THE NEW VERSION IN APPS SCRIPT');
@@ -2525,7 +2529,7 @@ function wtrBind(d,rid,M,edit){
   wtrFree(pl,d,ty,wh);
  }).catch(function(){if(WD!==me)return;nset('COULD NOT LOAD STATION PROFILE',false);wtrFreeMsg('STATION PROFILE NOT AVAILABLE')});
  bs.onclick=function(){
-  if(!/^https:\/\//.test(RAKE_API)){M('INWARD_NO SHEET NOT CONNECTED',true);return}
+  if(!/^https:\/\//.test(RAKE_API)){M((SEC+'_NO SHEET NOT CONNECTED'),true);return}
   if(pl.ms===null){M('PLACEMENT DATE AND TIME NOT FOUND FOR THIS RAKE',true);return}
   if(!dm.test(rd.value)){flash(rd);M('ENTER RELEASE DATE AS DD/MM/YYYY',true);return}
   var e=vDate(rd.value);
@@ -2553,7 +2557,7 @@ function showWtr(){
  gl.hidden=false;document.querySelector('.card').hidden=true;
  var M=function(t,e){var m=$('wtm');if(m&&tok===WTT){m.textContent=t;m.className='umsg'+(e?' err':'')}};
  var sel=$('wtSel');
- if(!/^https:\/\//.test(RAKE_API)){sel.innerHTML='<option value="" selected disabled>NOT AVAILABLE</option>';M('INWARD_NO SHEET NOT CONNECTED',true);return}
+ if(!/^https:\/\//.test(RAKE_API)){sel.innerHTML='<option value="" selected disabled>NOT AVAILABLE</option>';M((SEC+'_NO SHEET NOT CONNECTED'),true);return}
  sel.onchange=function(){
   var id=this.value,info=$('wtInfo');info.innerHTML='';M('');
   if(!id)return;
@@ -2606,7 +2610,9 @@ function tallyClass(id){
   set(cl,'NOT DEFINED');
  }).catch(function(){set('','NOT LOADED')});
 }
+function cmAll(f,g){var o=[];f.forEach(function(r){var c=String(g(r,'CMDT')||'').trim().toUpperCase();if(c&&o.indexOf(c)<0)o.push(c)});return o.join(' + ')}   // all different commodities of the rake: SALT + SODA
 function ccResolve(code){
+ code=String(code||'').split('+')[0].trim();   // class is looked up for the first commodity
  var set=function(t,ok,fn){var x=document.getElementById('ccv');if(!x)return;x.textContent=t;x.disabled=!fn;x.style.color=ok?'var(--ct)':'#E5484D';x.onclick=fn||null};
  var done=function(c){set('('+c+')',true,null);if(window.RS)window.RS.cls=c};
  if(!code){set('(NO CODE)',false,null);return}
@@ -2824,7 +2830,7 @@ function showInwardFig(mode){
   if(d.DEMURRAGE_AMOUNT==null||d.DEMURRAGE_AMOUNT===''||!Array.isArray(d.DEMURRAGE_SLABS)){bk=true}
   return {d:d,bk:bk}})};
  var load=function(force){
-  if(!/^https:\/\//.test(RAKE_API)){M('INWARD_NO SHEET NOT CONNECTED',true);return}
+  if(!/^https:\/\//.test(RAKE_API)){M((SEC+'_NO SHEET NOT CONNECTED'),true);return}
   var b=$('ifr');if(b)b.disabled=true;
   if(force)MAP={};else{try{MAP=JSON.parse(localStorage.getItem(CK)||'{}')||{}}catch(e){MAP={}}}
   if(Object.keys(MAP).length)redraw();else $('ifT').innerHTML='';
@@ -3187,7 +3193,7 @@ function showEditData(){
  var live=function(id){var s=$('rkSel');return tok===EDT&&s&&s.value===id};
  var M=function(t,e){var m=$('edm');if(m&&tok===EDT){m.textContent=t;m.className='umsg'+(e?' err':'')}};
  var sel=$('rkSel'),q=$('edq');
- if(!/^https:\/\//.test(RAKE_API)){sel.innerHTML='<option value="" selected disabled>NOT AVAILABLE</option>';M('INWARD_NO SHEET NOT CONNECTED',true);return}
+ if(!/^https:\/\//.test(RAKE_API)){sel.innerHTML='<option value="" selected disabled>NOT AVAILABLE</option>';M((SEC+'_NO SHEET NOT CONNECTED'),true);return}
  var tabs=function(){
   var h=$('edTabs'),a=[['TL','INWARD TALLY / RR'],['PL','PLACEMENT'],['RL','RELEASE'],['SH','SHUNTING']];
   if(isAdm())a.push(['RK','RAKE DETAILS']);
@@ -3345,7 +3351,7 @@ function dbBind(d,rid,M,nw){
   var x=nw?'0':w.value.trim();
   if(x===''&&!nw){wzAsk(function(){w.value='0';bs.onclick()});return}
   if(!/^\d{1,8}(\.\d{1,2})?$/.test(x)){w.classList.add('bad');M('ENTER WHARFAGE AMOUNT (NUMBERS ONLY, MAX 2 DECIMALS)',true);return}
-  if(!/^https:\/\//.test(RAKE_API)){M('INWARD_NO SHEET NOT CONNECTED',true);return}
+  if(!/^https:\/\//.test(RAKE_API)){M((SEC+'_NO SHEET NOT CONNECTED'),true);return}
   var n=Number(x),t=new Date(),p=function(q){return String(q).padStart(2,'0')},
    at=p(t.getDate())+'/'+p(t.getMonth()+1)+'/'+t.getFullYear()+' '+p(t.getHours())+':'+p(t.getMinutes())+':'+p(t.getSeconds());
   bs.disabled=true;M('SAVING...');
@@ -3365,7 +3371,7 @@ function showDelivery(){
  gl.hidden=false;document.querySelector('.card').hidden=true;
  var M=function(t,e){var m=$('dbm');if(m&&tok===DBT){m.textContent=t;m.className='umsg'+(e?' err':'')}};
  var sel=$('dbSel');
- if(!/^https:\/\//.test(RAKE_API)){sel.innerHTML='<option value="" selected disabled>NOT AVAILABLE</option>';M('INWARD_NO SHEET NOT CONNECTED',true);return}
+ if(!/^https:\/\//.test(RAKE_API)){sel.innerHTML='<option value="" selected disabled>NOT AVAILABLE</option>';M((SEC+'_NO SHEET NOT CONNECTED'),true);return}
  sel.onchange=function(){
   var id=this.value,info=$('dbInfo');info.innerHTML='';M('');
   if(!id)return;
@@ -3509,7 +3515,7 @@ function showMemo(n){
  };
  var load=function(force){
   BD={};
-  if(!/^https:\/\//.test(RAKE_API)){M('INWARD_NO SHEET NOT CONNECTED',true);return}
+  if(!/^https:\/\//.test(RAKE_API)){M((SEC+'_NO SHEET NOT CONNECTED'),true);return}
   var st=isAdm()?'':String(USER&&USER.station||'').trim().toUpperCase(),key='memo1_'+(st||'ALL'),old='';
   if(force===true)fcClear(true);else{try{old=localStorage.getItem(key)||'';if(old)render(JSON.parse(old))}catch(e){old=''}}
   M(old?'REFRESHING...':'LOADING...');$('mmr').disabled=true;
@@ -4521,7 +4527,7 @@ function smAsk(id,cb){
   if(smMs(n.cd,n.ct)===null)return bad('ENTER VALID COMMENCEMENT DATE (DD/MM/YYYY) AND TIME (HH:MM)');
   if(smMs(n.ed,n.et)===null)return bad('ENTER VALID COMPLETION DATE (DD/MM/YYYY) AND TIME (HH:MM)');
   if(!smDur(n))return bad('COMPLETION MUST BE AFTER COMMENCEMENT');
-  if(!/^https:\/\//.test(RAKE_API))return bad('INWARD_NO SHEET NOT CONNECTED');
+  if(!/^https:\/\//.test(RAKE_API))return bad((SEC+'_NO SHEET NOT CONNECTED'));
   var ok=$('smOk');ok.disabled=true;m.textContent='SAVING...';m.className='umsg';
   fetch(RAKE_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'saveShunting',rakeId:id,email:USER&&USER.email,cd:n.cd,ct:n.ct,ed:n.ed,et:n.et})})
   .then(function(r){return r.json()}).then(function(j){
@@ -4550,7 +4556,7 @@ function billOpen(id,thenPrint,kd){
  $('bzl').textContent='ZOOM 100%';
  $('bsz').style.display='none';$('a4').innerHTML='';
  var M=function(t,e){var m=$('bmsg');m.textContent=t;m.style.color=e?'#ffb4b4':'#fff'};
- if(!/^https:\/\//.test(RAKE_API)){M('INWARD_NO SHEET NOT CONNECTED',true);return}
+ if(!/^https:\/\//.test(RAKE_API)){M((SEC+'_NO SHEET NOT CONNECTED'),true);return}
  M('LOADING BILL...');
  var live=function(){return !o.hidden&&$('bmsg')};
  billData(id,true).then(function(r){
@@ -4599,7 +4605,7 @@ function showShuntRate(){
  gl.hidden=false;document.querySelector('.card').hidden=true;
  var M=function(t,e){var m=$('scm');if(m){m.textContent=t;m.className='umsg'+(e?' err':'')}},orig='',inp=$('scr'),sv=$('scs');
  if(!isAdm()){M('ADMIN ONLY',true);return}
- if(!/^https:\/\//.test(RAKE_API)){M('INWARD_NO SHEET NOT CONNECTED',true);return}
+ if(!/^https:\/\//.test(RAKE_API)){M((SEC+'_NO SHEET NOT CONNECTED'),true);return}
  M('LOADING...');
  fetch(RAKE_API+'?action=shuntRate&t='+Date.now()).then(function(r){return r.json()}).then(function(j){
   if(!j||!j.ok)throw new Error('SRV:'+((j&&j.error)||'failed'));
@@ -4758,7 +4764,7 @@ function showImport(){
   +'<div class=urow><button type=button class=gbtn id=imX>CLEAR</button><button type=button class="gbtn pri" id=imGo disabled>IMPORT</button></div></div>';
  gl.hidden=false;document.querySelector('.card').hidden=true;
  var M=function(t,e){var m=$('imM');if(m){m.textContent=t;m.className='umsg'+(e?' err':'')}};
- if(!/^https:\/\//.test(RAKE_API)){M('INWARD_NO SHEET NOT CONNECTED',true);return}
+ if(!/^https:\/\//.test(RAKE_API)){M((SEC+'_NO SHEET NOT CONNECTED'),true);return}
  var o=function(){return {cc:$('imCc').value.trim().toUpperCase(),to:$('imTo').value.trim().toUpperCase(),ln:$('imLn').value.trim().toUpperCase()}};
  var draw=function(){
   var rows=IMP.rows;
@@ -4857,7 +4863,7 @@ function showCommodityClass(){
   r.appendChild(a);r.appendChild(b);r.appendChild(d);l.appendChild(r);rows[code]={inp:b,orig:cls||''};
  };
  if(!ccOk()){M('COMMODITY SHEET NOT CONNECTED',true);return}
- if(!/^https:\/\//.test(RAKE_API)){M('INWARD_NO SHEET NOT CONNECTED',true);return}
+ if(!/^https:\/\//.test(RAKE_API)){M((SEC+'_NO SHEET NOT CONNECTED'),true);return}
  M('LOADING...');
  ccLoad().then(function(items){
   items.forEach(function(x){add(x.code,x.cls)});
@@ -5076,7 +5082,7 @@ function show(k){
  }
  if(k==="INWARD"){
   gl.innerHTML='<h3>INWARD</h3>'+inwardItems.map(function(i){return '<button class="gbtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="'+i[1]+'"/></svg><span>'+i[0]+'</span></button>'}).join("");
-  gl.querySelectorAll(".gbtn").forEach(function(g,i){g.onclick=i===0?function(){go({t:'INWARD',s:'upload'})}:i===1?function(){go({t:'INWARD',s:'tally'})}:i===2?function(){go({t:'INWARD',s:'plc'})}:i===3?function(){go({t:'INWARD',s:'wtr'})}:i===4?function(){go({t:'INWARD',s:'db'})}:toast});if(RO())gl.querySelectorAll('.gbtn').forEach(function(g){g.style.display='none'});
+  gl.querySelectorAll(".gbtn").forEach(function(g,i){g.onclick=i===0?function(){go({t:'INWARD',s:'upload'})}:i===1?function(){go({t:SEC,s:'tally'})}:i===2?function(){go({t:'INWARD',s:'plc'})}:i===3?function(){go({t:'INWARD',s:'wtr'})}:i===4?function(){go({t:'INWARD',s:'db'})}:toast});if(RO())gl.querySelectorAll('.gbtn').forEach(function(g){g.style.display='none'});
   gl.insertAdjacentHTML('beforeend',memoBar(true));gl.querySelectorAll('.mbtn').forEach(function(b,i){b.onclick=function(){go({t:'INWARD',s:'m'+i})}});
   gl.hidden=false;card.hidden=true;
  }else{gl.hidden=true;card.hidden=!!dsh}
@@ -5813,7 +5819,7 @@ function showChgStmt(k,fy0){
   };
  };
  var load=function(){
-  if(!/^https:\/\//.test(RAKE_API)){M('INWARD_NO SHEET NOT CONNECTED',true);return}
+  if(!/^https:\/\//.test(RAKE_API)){M((SEC+'_NO SHEET NOT CONNECTED'),true);return}
   var st=isAdm()?'':String(USER&&USER.station||'').trim().toUpperCase();M('LOADING...');$('csr').disabled=true;
   fetch(recentUrl(st)+'&t='+Date.now()).then(function(r){return r.json()}).then(function(j){
    if(tok!==MMT||!$('cst'))return;
@@ -5955,7 +5961,7 @@ function dashLoad(force){try{wbLoad()}catch(e){}
  if(!USER){DASH.items=null;DASH.err='';dashDraw();return}
  if(DASH.busy)return;
  if(!force&&DASH.items&&Date.now()-DASH.t<60000){dashDraw();return}
- if(!/^https:\/\//.test(RAKE_API)){DASH.err='INWARD_NO SHEET NOT CONNECTED';dashDraw();return}
+ if(!/^https:\/\//.test(RAKE_API)){DASH.err=(SEC+'_NO SHEET NOT CONNECTED');dashDraw();return}
  DASH.busy=true;DASH.err='';dashDraw();
  var st=isAdm()?'':String(USER.station||'').trim().toUpperCase();
  fetch(recentUrl(st).replace('limit=500','limit=1500')+'&t='+Date.now()).then(function(r){return r.json()}).then(function(j){
