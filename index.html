@@ -1091,23 +1091,13 @@ em.prov{display:block;font-style:normal;font-size:9px;font-weight:800;letter-spa
 #dhv .dhl b{white-space:nowrap;color:inherit;font-weight:700}#dhv .dhl small{font-size:9px;font-weight:500}
 #dhv .dhn{margin-top:6px;font-size:10px;color:#7a8799}</style>
 <style>.dmqrow{flex-wrap:wrap}.dmqrow::after{display:none}
-.dmq{flex:1 1 300px;min-width:0;height:38px;display:flex;align-items:stretch;overflow:hidden;background:linear-gradient(90deg,#0A1F4D,#10296a);border:1px solid #27428a;border-radius:10px;box-shadow:0 2px 8px rgba(10,31,77,.25);color:#dbe7ff;font-size:11.5px;font-weight:500;letter-spacing:.04em}
-.mql{flex:none;display:flex;align-items:center;gap:7px;padding:0 14px;background:#d6336c;color:#fff;font-size:10px;font-weight:800;letter-spacing:.14em}
-.mql i{width:7px;height:7px;border-radius:50%;background:#fff;animation:mqp 1.4s ease-in-out infinite}
-@keyframes mqp{50%{opacity:.25}}
-.mqv{flex:1;min-width:0;overflow:hidden;display:flex;align-items:center;container-type:inline-size;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22px,#000 calc(100% - 22px),transparent);mask-image:linear-gradient(90deg,transparent,#000 22px,#000 calc(100% - 22px),transparent)}
+.dmq{flex:1 1 280px;min-width:0;height:34px;display:flex;align-items:center;overflow:hidden;background:#0A1F4D;border:1px solid #1B3270;border-radius:10px;color:#ffd400;font-size:11.5px;font-weight:800;letter-spacing:.05em;container-type:inline-size}
 .mqt{display:flex;width:max-content;animation:dmq var(--d,40s) linear infinite}
 .dmq:hover .mqt{animation-play-state:paused}
 .mqs{flex:none;white-space:nowrap;padding-left:600px;padding-left:100cqw}
-.mqi{display:inline-flex;align-items:center;gap:9px;margin-right:26px;padding-right:26px;border-right:1px solid rgba(255,255,255,.16)}
-.mqn{font-style:normal;font-size:10px;font-weight:700;min-width:18px;height:18px;border-radius:9px;background:rgba(255,255,255,.14);color:#fff;display:inline-flex;align-items:center;justify-content:center;padding:0 5px}
-.mqc{background:var(--c,#0b7285);color:#fff;font-size:10px;font-weight:700;letter-spacing:.08em;padding:3px 8px;border-radius:6px}
-.mqa{color:#ffd43b;font-size:12.5px;font-weight:800}
-.mqp{color:#fff;font-weight:700;background:rgba(255,255,255,.12);padding:2px 8px;border-radius:6px}
-.mqr{color:#8fb3ff;font-weight:600}
-.mqd{color:#ffa8a8;background:rgba(255,107,107,.15);border:1px solid rgba(255,107,107,.4);font-size:10px;font-weight:700;letter-spacing:.06em;padding:2px 8px;border-radius:20px}
-.mqok{color:#69db7c;font-weight:700;letter-spacing:.08em}
-@media (prefers-reduced-motion:reduce){.mqv{overflow-x:auto}.mqt{animation:none}.mql i{animation:none}}</style>
+.mqi{margin-right:48px}.mqi b{color:#ffd400;font-weight:800}.mqi em{font-style:normal;color:#ffd400;font-weight:800}.mqp{font-style:normal;background:#ffd400;color:#0A1F4D;font-weight:800;padding:2px 7px;border-radius:6px;margin:0 2px}
+@keyframes dmq{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.dmq{overflow-x:auto}.mqt{animation:none}}</style>
 </head>
 <body>
 
@@ -6042,12 +6032,10 @@ function dMarquee(D){
  L.sort(function(a,b){return (b.o.d==null?-1:b.o.d)-(a.o.d==null?-1:a.o.d)});
  var tx=L.length?L.map(function(a,i){
   var x=a.o.x,pt=String(x.cnsg||x.cnsr||'').trim().toUpperCase(),d=a.o.d;
-  return '<span class=mqi><i class=mqn>'+(i+1)+'</i><span class=mqc style="--c:'+DCOL[a.t]+'">'+NM[a.t]+'</span><b class=mqa>Rs. '+fmtRs(a.o.due)+'</b>'
-   +(pt?'<span class=mqp>'+esc(pt)+'</span>':'')+'<span class=mqr>'+esc(x.from||'--')+' &#10140; '+esc(x.to||'--')+'</span>'
-   +(d==null?'':'<span class=mqd>OUTSTANDING SINCE '+d+(d===1?' DAY':' DAYS')+'</span>')+'</span>'
- }).join(''):'<span class=mqi><span class=mqok>&#10003; NO OUTSTANDING CHARGES - ALL PAID</span></span>';
+  return '<span class=mqi><b>'+(i+1)+'.</b> '+NM[a.t]+' : <em>Rs. '+fmtRs(a.o.due)+'</em>'+(pt?' (<i class=mqp>'+esc(pt)+'</i>)':'')+' '+esc(x.from||'--')+'-'+esc(x.to||'--')+(d==null?'':' (OUTSTANDING SINCE '+d+(d===1?' DAY':' DAYS')+')')+'</span>'
+ }).join(''):'<span class=mqi><em>NO OUTSTANDING CHARGES - ALL PAID</em></span>';
  var secs=Math.max(24,Math.round((tx.replace(/<[^>]*>/g,'').length+70)*0.2));
- return '<div class=dmq title="OUTSTANDING CHARGES'+(D.fy?' | '+D.fy:'')+' (hover to pause)"><div class=mql><i></i>OUTSTANDING</div><div class=mqv><div class=mqt style="--d:'+secs+'s"><div class=mqs>'+tx+'</div><div class=mqs aria-hidden=true>'+tx+'</div></div></div></div>';
+ return '<div class=dmq title="OUTSTANDING CHARGES'+(D.fy?' | '+D.fy:'')+' (hover to pause)"><div class=mqt style="--d:'+secs+'s"><div class=mqs>'+tx+'</div><div class=mqs aria-hidden=true>'+tx+'</div></div></div>';
 }
 function dashBody(D){
  var h='<div class="dsec dmqrow"><span>INWARD RAKES'+(D.fy?' | '+D.fy:'')+(D.n?' | '+D.n+' RAKES | '+D.wg+' WAGONS':'')+'</span>'+dMarquee(D)+'</div><div class=dtiles>'
