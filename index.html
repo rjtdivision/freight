@@ -1255,7 +1255,7 @@ function render(s){
  var ks=Object.keys(icons);
  nav.querySelectorAll('button').forEach(function(b,i){b.classList.toggle('on',ks[i]===s.t)});
  title.textContent=s.t;show(s.t);
- if(s.t==='HOME'&&s.s==='wbv')showWbView();else if(s.s==='wb'&&(s.t==='ADMIN'||(s.t==='SUPER ADMIN'&&isAdm())))showWeighbridge();else if(s.t==='EDIT DATA'||(s.s==='ed'&&(s.t==='ADMIN'||s.t==='SUPER ADMIN')))showEditData();else if(s.s==='stamp')showStamp();else if(s.s==='bif')showBif();else if(s.s==='upload')showUpload();else if(s.s==='fh')showFreeHours();else if(s.s==='sp')showStationProfile();else if(s.s==='cc')showCommodityClass();else if(s.s==='tally')showTally();else if(s.s==='plc')showPlacement();else if(s.s==='wtr')showWtr();else if(s.s==='db')showDelivery();else if((s.t==='INWARD'||s.t==='OUTWARD')&&/^m[0-5]$/.test(s.s))showMemo(+s.s.slice(1));else if(s.s==='al'&&isAdm())showActLog();else if(s.s==='ud'&&isAdm())showUserList();else if(s.s==='dr'&&isAdm())showDemRate();else if(s.s==='sc'&&isAdm())showShuntRate();else if(s.s==='en'&&isAdm())showEntries();else if(s.s==='uf'&&isAdm())showUploadFigures();else if(s.s==='ax'&&isAdm())showAppAccess();else if(s.s==='imp'&&isAdm())showImport();else if(s.t==='FIGURES'&&s.s==='ap')showApPeriodical();else if(s.t==='FIGURES'&&s.s==='if')showInwardFig();else if(s.t==='FIGURES'&&s.s==='ic')showInwardFig('c');else if(s.t==='FIGURES'&&s.s==='as')showAdvStmt();else if(s.t==='FIGURES'&&/^(ds|ws|ss)$/.test(s.s))showChgStmt(s.s,s.fy);
+ if(s.t==='HOME'&&s.s==='wbv')showWbView();else if(s.s==='wb'&&(s.t==='ADMIN'||(s.t==='SUPER ADMIN'&&isAdm())))showWeighbridge();else if(s.t==='EDIT DATA'||(s.s==='ed'&&(s.t==='ADMIN'||s.t==='SUPER ADMIN')))showEditData();else if(s.s==='stamp')showStamp();else if(s.s==='bif')showBif();else if(s.s==='upload')showUpload();else if(s.s==='fh')showFreeHours();else if(s.s==='sp')showStationProfile();else if(s.s==='cc')showCommodityClass();else if(s.s==='tally')showTally();else if(s.s==='plc')showPlacement();else if(s.s==='wtr')showWtr();else if(s.s==='db')showDelivery();else if((s.t==='INWARD'||s.t==='OUTWARD')&&/^m[0-5]$/.test(s.s))showMemo(+s.s.slice(1));else if(s.s==='al'&&isAdm())showActLog();else if(s.s==='ud'&&isAdm())showUserList();else if(s.s==='dr'&&isAdm())showDemRate();else if(s.s==='sc'&&isAdm())showShuntRate();else if(s.s==='en'&&isAdm())showEntries();else if(s.s==='adj'&&isAdm())showAdjust();else if(s.s==='uf'&&isAdm())showUploadFigures();else if(s.s==='ax'&&isAdm())showAppAccess();else if(s.s==='imp'&&isAdm())showImport();else if(s.t==='FIGURES'&&s.s==='ap')showApPeriodical();else if(s.t==='FIGURES'&&s.s==='if')showInwardFig();else if(s.t==='FIGURES'&&s.s==='ic')showInwardFig('c');else if(s.t==='FIGURES'&&s.s==='as')showAdvStmt();else if(s.t==='FIGURES'&&/^(ds|ws|ss)$/.test(s.s))showChgStmt(s.s,s.fy);
  else if(s.s==='result'){if(UW.manual)processManual();else if(UW.rows.length&&UW.station)processWgn(UW.station);else showUpload()}
  NP=false;updateBack();
 }
@@ -2292,6 +2292,7 @@ function plTable(box,d,lines,warn,rid,edit){
    if(j&&j.notInward){bs.disabled=bc.disabled=false;msg('');plPop('INWARD TALLY PENDING',NOTIN,function(){go({t:SEC,s:'tally'})});return}
    if(!j||!j.ok)throw new Error('SRV:'+((j&&j.error)||'failed'));
    if(!j.saved)throw new Error('SRV:SCRIPT IS OUTDATED - DEPLOY THE NEW VERSION IN APPS SCRIPT');
+   if(j.shuntRemoved){try{delete SMV[rid];smSave()}catch(e){}['SHUNT_COMMENCE_DATE','SHUNT_COMMENCE_TIME','SHUNT_COMPLETE_DATE','SHUNT_COMPLETE_TIME','SHUNT_TIME_TAKEN','SHUNT_RO_HRS','SHUNT_RATE','SHUNT_CHARGE'].forEach(function(k){delete d[k]})}
    out.forEach(function(p,i){var x=w[i];if(x){x.PLACEMENT_DATE=p.DATE;x.PLACEMENT_TIME=p.TIME;x.LINE=p.LINE}});delete d.PLACEMENT;if(!edit)d.STATUS='PLACED';
    bs.disabled=bc.disabled=false;var ul={};out.forEach(function(p){ul[String(p.LINE).trim().toUpperCase()]=1});
    sokPop(edit?'UPDATED SUCCESSFULLY':'SUBMITTED SUCCESSFULLY','PLACEMENT OF '+out.length+' WAGON(S) SAVED TO GOOGLE SHEET.'+(edit?' STATUS NOT CHANGED.':' STATUS: PLACED. NEXT: W.T.R.'),function(){if(!edit)go({t:'INWARD',s:'wtr'})});msg('SAVED - PLACEMENT OF '+out.length+' WAGON(S)'+(edit?' - STATUS NOT CHANGED':' - STATUS: PLACED')+(Object.keys(ul).length<2?' | ONE LINE ONLY - NO SHUNTING CHARGE':''));
@@ -3259,6 +3260,86 @@ function showEditData(){
   if(!Array.isArray(j.items))throw new Error('SRV:SCRIPT IS OUTDATED - DEPLOY THE NEW VERSION IN APPS SCRIPT');
   items=relSortItems(j.items.slice().reverse());q.disabled=false;draw();M(items.length?'':'NO RAKE FOUND');
  }).catch(function(e){var m=String(e&&e.message||'');sel.innerHTML='<option value="" selected disabled>NOT AVAILABLE</option>';M(m.indexOf('SRV:')===0?m.slice(4).toUpperCase().slice(0,80):'COULD NOT LOAD - CHECK INTERNET AND TRY AGAIN',true)});
+}
+
+// ---- ADJUSTMENT (super admin): modify Demurrage / Shunting / Wharfage charge of a rake, with reason ----
+function showAdjust(){
+ var gl=document.getElementById('glist'),$=function(x){return document.getElementById(x)},tok=++EDT,items=[],cur='';
+ gl.classList.remove('wide');gl.classList.remove('pl');document.querySelector('main').classList.remove('top');
+ gl.innerHTML='<h3>ADJUSTMENT</h3><div class=gpanel><div class=stl>SEARCH (RAKE ID / INVOICE / RR NO.)</div><input id=adq class=gin type=text maxlength=30 autocomplete=off disabled><div class=stl>SELECT RAKE ID</div><select id=rkSel class=gin disabled><option value=\"\" selected disabled>LOADING...</option></select><div id=adm class=umsg></div><div id=adInfo class=wcw></div><div id=adBox class=wcw></div></div>';
+ gl.hidden=false;document.querySelector('.card').hidden=true;
+ var live=function(id){var s=$('rkSel');return tok===EDT&&s&&s.value===id};
+ var M=function(t,e){var m=$('adm');if(m&&tok===EDT){m.textContent=t;m.className='umsg'+(e?' err':'')}};
+ var sel=$('rkSel'),q=$('adq');
+ if(!isAdm()){sel.innerHTML='<option value=\"\" selected disabled>NOT AVAILABLE</option>';M('SUPER ADMIN ONLY',true);return}
+ if(!/^https:\/\//.test(RAKE_API)){sel.innerHTML='<option value=\"\" selected disabled>NOT AVAILABLE</option>';M((SEC+'_NO SHEET NOT CONNECTED'),true);return}
+ var CH=[['DEMURRAGE_AMOUNT','DEMMURAGE CHARGE'],['SHUNT_CHARGE','SHUNTING CHARGE'],['WHARFAGE_AMOUNT','WHARFAGE CHARGE']];
+ var cv=function(v){return (v==null||v==='')?'--':'Rs. '+fmtRs(Number(v)||0)};
+ var body=function(){
+  var id=cur,box=$('adBox'),info=$('adInfo');box.innerHTML='';info.innerHTML='';M('');
+  if(!id)return;
+  M('LOADING RAKE...');
+  fetch(RAKE_API+'?action=get&id='+encodeURIComponent(id)+'&t='+Date.now()).then(function(r){return r.json()}).then(function(k){
+   if(!live(id))return;
+   if(!k||!k.ok||!k.data)throw new Error('x');
+   var d=k.data;M('');
+   info.innerHTML=rakeInfo(d);
+   var og=function(c){var o=d['ORIG_'+c[0]];return (o!=null&&o!=='')?o:d[c[0]]},DEL={};
+   var h='<div style=\"overflow-x:auto;-webkit-overflow-scrolling:touch\"><table class=adt style=\"width:100%;min-width:560px;border-collapse:collapse;font-size:12px\"><thead><tr><th style=\"text-align:left;padding:6px\">TYPE OF CHARGE</th><th style=\"padding:6px\">ORIGINAL AMT.</th><th style=\"padding:6px\">NEW AMOUNT</th><th style=\"padding:6px\">REASON</th><th style=\"padding:6px\">DELETE CHARGE</th></tr></thead><tbody>';
+   CH.forEach(function(c,i){
+    h+='<tr id=adT'+i+' style=\"border-top:1px solid var(--line)\"><td style=\"padding:6px;font-weight:800\">'+c[1]+'</td><td style=\"padding:6px;text-align:center;white-space:nowrap\">'+esc(cv(og(c)))+'</td>'
+     +'<td style=\"padding:6px\"><input id=adV'+i+' class=gin type=text inputmode=decimal maxlength=11 autocomplete=off placeholder=\"'+enq(cv(d[c[0]]))+'\" style=\"min-width:90px\" aria-label=\"New '+enq(c[1])+'\"></td>'
+     +'<td style=\"padding:6px\"><input id=adR'+i+' class=gin type=text maxlength=120 autocomplete=off placeholder=\"REASON\" style=\"min-width:150px\" aria-label=\"Reason '+enq(c[1])+'\"></td>'
+     +'<td style=\"padding:6px;text-align:center\"><button type=button id=adD'+i+' class=pdn style=\"width:34px;height:34px;margin:auto\" aria-pressed=false aria-label=\"Delete '+enq(c[1])+'\"><svg viewBox=\"0 0 24 24\" width=18 height=18 fill=none stroke=currentColor stroke-width=2 stroke-linecap=round stroke-linejoin=round><path d=\"M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3\"/></svg></button></td></tr>';
+   });
+   h+='</tbody></table></div><div id=adm2 class=umsg></div><button type=button class=\"gbtn pri\" id=adS>SAVE ADJUSTMENT</button>';
+   box.innerHTML=h;
+   CH.forEach(function(c,i){
+    $('adD'+i).onclick=function(){
+     DEL[i]=!DEL[i];var v=$('adV'+i),r=$('adT'+i);
+     this.setAttribute('aria-pressed',DEL[i]?'true':'false');this.style.background=DEL[i]?'#c92a2a':'transparent';this.style.color=DEL[i]?'#fff':'';
+     v.disabled=DEL[i];if(DEL[i])v.value='';v.placeholder=DEL[i]?'DELETED (Rs. 0)':cv(d[c[0]]);r.style.opacity=DEL[i]?'.75':'1';r.style.textDecoration=DEL[i]?'line-through':'none';$('adR'+i).style.textDecoration='none';
+    };
+   });
+   $('adS').onclick=function(){
+    var m=$('adm2'),bad=function(t){m.textContent=t;m.className='umsg err'},it=[],err='';
+    CH.forEach(function(c,i){
+     var e=$('adV'+i),r=$('adR'+i),v=e.value.trim(),rs=r.value.trim().replace(/\s+/g,' ');e.classList.remove('bad');r.classList.remove('bad');
+     if(!DEL[i]&&!v&&!rs)return;
+     if(!DEL[i]&&!v){e.classList.add('bad');err=err||'ENTER NEW AMOUNT FOR '+c[1];return}
+     if(!DEL[i]&&!/^\d{1,8}(\.\d{1,2})?$/.test(v)){e.classList.add('bad');err=err||'ENTER AMOUNT IN NUMBERS ONLY (MAX 2 DECIMALS)';return}
+     if(rs.length<3){r.classList.add('bad');err=err||'ENTER REASON FOR '+c[1];return}
+     it.push({field:c[0],amount:DEL[i]?0:Number(v),del:!!DEL[i],reason:rs});
+    });
+    if(err)return bad(err);
+    if(!it.length)return bad('ENTER NEW AMOUNT OR DELETE AT LEAST ONE CHARGE');
+    var sb=$('adS');sb.disabled=true;m.textContent='SAVING...';m.className='umsg';
+    enPost({action:'adjustCharges',rakeId:id,items:it}).then(function(j){
+     if(typeof fcClear==='function')try{fcClear()}catch(e){}
+     it.forEach(function(x){if(x.field==='SHUNT_CHARGE'&&SMV[id]){SMV[id].charge=x.amount;smSave()}});
+     if(live(id)){body();M('SAVED - '+id+' CHARGES UPDATED EVERYWHERE')}
+    }).catch(function(e){sb.disabled=false;var t=spErr(e);bad(/UNKNOWN ACTION/i.test(t)?'SCRIPT IS OUTDATED - DEPLOY THE NEW VERSION IN APPS SCRIPT':'NOT SAVED - '+t)});
+   };
+  }).catch(function(){if(live(id))M('COULD NOT LOAD RAKE - TRY AGAIN',true)});
+ };
+ var draw=function(){
+  var f=q.value.trim().toUpperCase(),a=items.filter(function(x){
+   if(!f)return true;
+   return [x.id,x.from,x.to,x.inv,x.cnsg,x.cnsr].concat((x.rrs||[]).map(function(r){return r[0]})).join(' ').toUpperCase().indexOf(f)>-1;
+  }),has=a.some(function(x){return x.id===cur});
+  sel.innerHTML='<option value=\"\"'+(has?'':' selected')+' disabled>'+(a.length?'SELECT RAKE ID ('+a.length+')':'NO RAKE FOUND')+'</option>'
+   +a.map(function(x){return '<option value=\"'+enq(x.id)+'\"'+(x.id===cur?' selected':'')+'>'+esc(x.id+' | '+(x.from||'')+'-'+(x.to||'')+' | '+(x.inv||''))+'</option>'}).join('');
+  sel.disabled=!a.length;
+ };
+ q.oninput=draw;
+ sel.onchange=function(){cur=this.value;body()};
+ M('LOADING RAKES...');
+ fetch(recentUrl('')+'&t='+Date.now()).then(function(r){return r.json()}).then(function(j){
+  if(tok!==EDT||!$('rkSel'))return;
+  if(!j||!j.ok)throw new Error('SRV:'+((j&&j.error)||'failed'));
+  if(!Array.isArray(j.items))throw new Error('SRV:SCRIPT IS OUTDATED - DEPLOY THE NEW VERSION IN APPS SCRIPT');
+  items=relSortItems(j.items.slice().reverse());q.disabled=false;draw();M(items.length?'':'NO RAKE FOUND');
+ }).catch(function(e){var m=String(e&&e.message||'');sel.innerHTML='<option value=\"\" selected disabled>NOT AVAILABLE</option>';M(m.indexOf('SRV:')===0?m.slice(4).toUpperCase().slice(0,80):'COULD NOT LOAD - CHECK INTERNET AND TRY AGAIN',true)});
 }
 function showEntries(){
  var gl=document.getElementById('glist'),$=function(x){return document.getElementById(x)};
@@ -5061,7 +5142,7 @@ function show(k){
   gl.hidden=false;card.hidden=true;return;
  }
  if(k==="SUPER ADMIN"){
-  var ai=[['FREE HOURS','<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>','fh'],['STATION PROFILE','<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>','sp'],['COMMODITY CLASS','<path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 12l9 4 9-4"/><path d="M3 17l9 4 9-4"/>','cc'],['ACTIVITY LOG','<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h6M9 16h6"/>','al'],['USER DETAILS','<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5c2 .7 3.5 2.6 3.5 5.5"/>','ud'],['DEMURRAGE RATE','<path d="M6 3h12M6 8h12M9 8c5 0 5 7 0 7H6l8 6"/>','dr'],['SHUNTING CHARGE','<path d="M4 8h14m0 0l-4-4m4 4l-4 4M20 16H6m0 0l4-4m-4 4l4 4"/>','sc'],['STAMP','<rect x="4" y="14" width="16" height="6" rx="1"/><path d="M8 14v-2.5a4 4 0 0 1 8 0V14M4 20h16"/>','stamp'],['EDIT / DELETE ENTRIES','<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/>','en'],['EDIT DATA','<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/>','ed'],['UPLOAD FIGURES','<path d="M12 16V4m0 0l-4 4m4-4l4 4M4 20h16"/>','uf'],['IMPORT OLD DATA','<path d="M12 4v12m0 0l-4-4m4 4l4-4M4 20h16"/>','imp'],['SPLASH / LOGIN','<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>','ax']];
+  var ai=[['FREE HOURS','<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>','fh'],['STATION PROFILE','<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>','sp'],['COMMODITY CLASS','<path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 12l9 4 9-4"/><path d="M3 17l9 4 9-4"/>','cc'],['ACTIVITY LOG','<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h6M9 16h6"/>','al'],['USER DETAILS','<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5c2 .7 3.5 2.6 3.5 5.5"/>','ud'],['DEMURRAGE RATE','<path d="M6 3h12M6 8h12M9 8c5 0 5 7 0 7H6l8 6"/>','dr'],['SHUNTING CHARGE','<path d="M4 8h14m0 0l-4-4m4 4l-4 4M20 16H6m0 0l4-4m-4 4l4 4"/>','sc'],['STAMP','<rect x="4" y="14" width="16" height="6" rx="1"/><path d="M8 14v-2.5a4 4 0 0 1 8 0V14M4 20h16"/>','stamp'],['EDIT / DELETE ENTRIES','<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/>','en'],['EDIT DATA','<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/>','ed'],['ADJUSTMENT','<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>','adj'],['UPLOAD FIGURES','<path d="M12 16V4m0 0l-4 4m4-4l4 4M4 20h16"/>','uf'],['IMPORT OLD DATA','<path d="M12 4v12m0 0l-4-4m4 4l4-4M4 20h16"/>','imp'],['SPLASH / LOGIN','<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>','ax']];
   ai.push(WB_ITEM);
   gl.innerHTML='<h3>SUPER ADMIN</h3>'+ai.map(function(i){return '<button class="gbtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+i[1]+'</svg><span>'+i[0]+'</span></button>'}).join("");
   gl.querySelectorAll(".gbtn").forEach(function(g,k){g.onclick=function(){go({t:'SUPER ADMIN',s:ai[k][2]})}});
@@ -5337,7 +5418,7 @@ function cpOpen(){
 
 // ---- ACTIVITY LOG (client side) ----
 var _fetch=window.fetch.bind(window);
-var SUBN={ap:'AP - PERIODICAL',if:'INWARD FIGURES',ic:'INWARD FIGURES',as:'ADVANCE STATEMENT',ds:'DEMMURAGE STATEMENT',ws:'WHARFAGE STATEMENT',ss:'SHUNTING CHARGE STATEMENT',stamp:'STAMP',bif:'COMMODITY BIFURCATION',fh:'FREE HOURS',sp:'STATION PROFILE',cc:'COMMODITY CLASS',al:'ACTIVITY LOG',ud:'USER DETAILS',dr:'DEMURRAGE RATE',sc:'SHUNTING CHARGE',db:'DELIVERY BOOK',m0:'WAGON NO. PRINT',m1:'PLACEMENT MEMO',m2:'DEMMURAGE BILL',m3:'RELEASE MEMO',m4:'SHUNTING CHARGE MEMO',en:'EDIT / DELETE ENTRIES',ed:'EDIT DATA',uf:'UPLOAD FIGURES',imp:'IMPORT OLD DATA',upload:'UPLOAD WGN NO.',tally:'INWARD TALLY',plc:'PLACEMENT PARTICULARS',wtr:'W.T.R.',result:'WGN RESULT'};
+var SUBN={ap:'AP - PERIODICAL',if:'INWARD FIGURES',ic:'INWARD FIGURES',as:'ADVANCE STATEMENT',ds:'DEMMURAGE STATEMENT',ws:'WHARFAGE STATEMENT',ss:'SHUNTING CHARGE STATEMENT',stamp:'STAMP',bif:'COMMODITY BIFURCATION',fh:'FREE HOURS',sp:'STATION PROFILE',cc:'COMMODITY CLASS',al:'ACTIVITY LOG',ud:'USER DETAILS',dr:'DEMURRAGE RATE',sc:'SHUNTING CHARGE',db:'DELIVERY BOOK',m0:'WAGON NO. PRINT',m1:'PLACEMENT MEMO',m2:'DEMMURAGE BILL',m3:'RELEASE MEMO',m4:'SHUNTING CHARGE MEMO',en:'EDIT / DELETE ENTRIES',ed:'EDIT DATA',adj:'ADJUSTMENT',uf:'UPLOAD FIGURES',imp:'IMPORT OLD DATA',upload:'UPLOAD WGN NO.',tally:'INWARD TALLY',plc:'PLACEMENT PARTICULARS',wtr:'W.T.R.',result:'WGN RESULT'};
 function logAct(ev,detail){
  if(!AU.sess)return;
  try{_fetch(AUTH_API,{method:'POST',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'logActivity',sess:AU.sess,ip:AU.ip,event:ev,detail:String(detail||'').slice(0,300)})}).catch(function(){})}catch(e){}
@@ -5353,6 +5434,8 @@ function actDetail(u,b){
  if(b.wharfage!=null)p.push('WHARFAGE '+b.wharfage);
  if(b.rates)p.push('RATES '+b.rates.join(', '));
  if(b.rakeId)p.push('RAKE '+b.rakeId);
+ if(b.items&&b.rakeId&&b.items[0]&&b.items[0].field)p.push(b.items.map(function(x){return x.field+'='+(x.del?'DELETED':x.amount)+' ('+x.reason+')'}).join('; '));
+ if(b.reason)p.push('REASON '+b.reason);
  if(b.origDn)p.push('DELIVERY '+b.origDn);
  if(b.data&&b.data.STATION_CODE)p.push('STATION '+b.data.STATION_CODE);
  if(b.items&&b.items.length){
