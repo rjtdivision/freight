@@ -1082,6 +1082,7 @@ em.prov{display:block;font-style:normal;font-size:9px;font-weight:800;letter-spa
 @media(max-width:480px){.wbv table.c9 th{font-size:6.5px;padding:6px 0;letter-spacing:-.01em}.wbv table.c9 td{font-size:8.5px;padding:5px 1px;letter-spacing:-.02em}.wbv table.c9 td:first-child{font-size:9px}.wbv table.c9 td small{font-size:7.5px}.wbv table.c9 a.wbi svg{width:20px;height:20px}}
 @media(max-width:480px){.wbv table{min-width:0}.wbv table.c7 th{font-size:7px;padding:6px 0}.wbv table.c7 td{font-size:9px;padding:5px 1px;letter-spacing:-.01em}.wbv table.c7 td:first-child{font-size:9.5px}.wbv table.c7 td small{font-size:8px}.wbv table.c7 td:nth-child(2){white-space:nowrap}}
 </style>
+<style>.mrk{padding:6px 12px;font-size:8.4px;font-weight:400;line-height:1.4;text-transform:uppercase;background:#fff8e1;color:#7a4b00;border-top:1px solid #f0d58a}.mrk div+div{margin-top:4px}</style>
 </head>
 <body>
 
@@ -3541,7 +3542,9 @@ function showMemo(n){
      if(shv){shv.textContent=nl===1?'NA':(nm(r.d.SHUNT_CHARGE)>0?nm(r.d.SHUNT_RO_HRS)+' Hrs. '+rs(nm(r.d.SHUNT_CHARGE)):'--');shv.parentNode.classList.toggle('z',nl===1||!(nm(r.d.SHUNT_CHARGE)>0))}
      ex.classList.toggle('m4',showW);try{payPaint(c,items[i],r.bk)}catch(e){}
     }
-    if(n===4){var na=smNA(r.d),sn=c.querySelector('.smn');c.dataset.na=na?'1':'';c.style.opacity=na?'.55':'';if(sn){sn.style.display=na?'':'none';sn.textContent=na?smNAmsg(r.d):''}}
+    if(n===2||n===5){var mk=c.querySelector('.mrk');if(mk)mk.remove();
+     try{var rl=r.bk?[]:chgRemarks(items[i],n===2?'D':'');if(rl.length){var dv=document.createElement('div');dv.className='mrk';dv.innerHTML=rl.map(function(t){return '<div>'+esc(t)+'</div>'}).join('');c.appendChild(dv)}}catch(e){}}
+     if(n===4){var na=smNA(r.d),sn=c.querySelector('.smn');c.dataset.na=na?'1':'';c.style.opacity=na?'.55':'';if(sn){sn.style.display=na?'':'none';sn.textContent=na?smNAmsg(r.d):''}}
     if(c.querySelector('.dh')){c.querySelector('.dh').textContent=r.bk?'--':String(r.d.DEMURRAGE_HRS)+':00 HRS.';
     c.querySelector('.da').textContent=r.bk?'--':'Rs. '+fmtRs(Number(r.d.DEMURRAGE_AMOUNT)||0)+'/-'}
   };
@@ -5834,6 +5837,16 @@ bindAuth();
  scan();
 })();
 
+/* Amended-charge remarks (old amount -> new amount + reason) for the ALL REPORT cards */
+function chgRemarks(x,only){
+ var o=[],a=x&&x.ar;if(!a)return o;
+ var nv=function(v){v=Number(v);return isNaN(v)?0:v};
+ [['D','DEMMURAGE',x.da],['W','WHARFAGE',x.wh],['S','SHUNTING',x.shc]].forEach(function(t){
+  var r=a[t[0]];if(!r||(only&&only!==t[0]))return;
+  o.push('REMARK: '+t[1]+' CHARGE CHANGED FROM Rs. '+fmtRs(nv(r[0]))+' TO Rs. '+fmtRs(nv(t[2]))+(r[1]?' - REASON: '+r[1]:''));
+ });
+ return o;
+}
 /* ===== CHARGE STATEMENTS (Demmurage / Wharfage / Shunting) ===== */
 function showChgStmt(k,fy0){
  var C={ds:{t:'DEMMURAGE STATEMENT',ty:'DEM',hr:1,a:function(x){return x.da},h:function(x){return x.dh}},ws:{t:'WHARFAGE STATEMENT',ty:'WHF',hr:0,a:function(x){return x.wh}},ss:{t:'SHUNTING CHARGE STATEMENT',ty:'SHT',hr:1,a:function(x){return x.shc},h:function(x){return x.shh}}}[k];
@@ -5856,15 +5869,14 @@ function showChgStmt(k,fy0){
  var draw=function(){
   var r=rows(),tot=0,pt=0,h='<table class=cst><tr><th rowspan=2>SN</th><th rowspan=2>FROM</th><th rowspan=2>TO</th><th rowspan=2>RR NO.</th><th rowspan=2>RELEASE DATE</th><th rowspan=2>INV NO.</th>'+(C.hr?'<th colspan=2>'+(k==='ss'?'SHUNTING CHARGE':'DEMMURAGE')+'</th>':'<th rowspan=2>WHARFAGE AMT.</th>')+'<th colspan=3>PAYMENT</th><th rowspan=2>STATUS</th>'+(k==='ss'?'<th rowspan=2 class=rz>RAISED IN SYSTEM</th>':'')+'</tr><tr>'+(C.hr?'<th>HRS.</th><th>AMT.</th>':'')+'<th>AMT.</th><th>GST</th><th>DATE</th></tr>';
   var cc='',cn=k==='ss'?'SHUNTING':k==='ws'?'WHARFAGE':'DEMMURAGE',fl=function(l,v){return '<div><b>'+l+'</b><span>'+v+'</span></div>'};
-  r.forEach(function(o,i){var x=o.x;tot+=nm(C.a(x));pt+=o.pa;
+  var AK={DEM:'D',WHF:'W',SHT:'S'}[C.ty],CS=6+(C.hr?2:1)+4+(k==='ss'?1:0);
+  var rmk=function(x){return ''}; /* amended-charge REMARK now shows in ALL REPORT cards (see chgRemarks) */
+  r.forEach(function(o,i){var x=o.x;tot+=nm(C.a(x));pt+=o.pa;var rk=rmk(x);
    var sc=o.pend?'pd':o.st.indexOf('PART')===0?'pp':'pk',rr=((x.rrs||[]).map(function(a){return esc(a[0]||'--')}).join(', ')||'--');
-   cc+='<div class="cc ed" data-i="'+i+'"><div class=ch><span>'+(i+1)+'. '+esc(x.from||'--')+' &#10140; '+esc(x.to||'--')+'</span><span>'+dtTxt(x.rd||x.pd)+'</span></div><div class=cg>'+fl('RR NO.',rr)+fl('INV NO.',esc(x.inv||'--'))+(C.hr?fl(cn+' HRS.',nm(C.h(x))||'--'):'')+fl(cn+' AMT.',fmtRs(nm(C.a(x))))+fl('PAYMENT AMT.',o.pa?fmtRs(o.pa):'--')+fl('GST',nm(o.p.gst)?fmtRs(nm(o.p.gst)):'--')+fl('PAYMENT DATE',o.p.date?esc(o.p.date):'--')+'</div><div class="cs2 '+sc+'">'+o.st+'</div>'+(k==='ss'?rzRow(o,i):'')+'</div>';
-   h+='<tr class=ed data-i="'+i+'"><td>'+(i+1)+'</td><td>'+esc(x.from||'--')+'</td><td>'+esc(x.to||'--')+'</td><td>'+((x.rrs||[]).map(function(a){return esc(a[0]||'--')}).join(', ')||'--')+'</td><td>'+dtTxt(x.rd||x.pd)+'</td><td>'+esc(x.inv||'--')+'</td>'+(C.hr?'<td>'+(nm(C.h(x))||'--')+'</td>':'')+'<td class=n>'+fmtRs(nm(C.a(x)))+'</td><td class=n>'+(o.pa?fmtRs(o.pa):'--')+'</td><td class=n>'+(nm(o.p.gst)?fmtRs(nm(o.p.gst)):'--')+'</td><td>'+(o.p.date?esc(o.p.date):'--')+'</td><td class='+(o.pend?'pd':o.st.indexOf('PART')===0?'pp':'pk')+'>'+o.st+'</td>'+(k==='ss'?rzCell(o,i):'')+'</tr>'});
+   cc+='<div class="cc ed" data-i="'+i+'"><div class=ch><span>'+(i+1)+'. '+esc(x.from||'--')+' &#10140; '+esc(x.to||'--')+'</span><span>'+dtTxt(x.rd||x.pd)+'</span></div><div class=cg>'+fl('RR NO.',rr)+fl('INV NO.',esc(x.inv||'--'))+(C.hr?fl(cn+' HRS.',nm(C.h(x))||'--'):'')+fl(cn+' AMT.',fmtRs(nm(C.a(x))))+fl('PAYMENT AMT.',o.pa?fmtRs(o.pa):'--')+fl('GST',nm(o.p.gst)?fmtRs(nm(o.p.gst)):'--')+fl('PAYMENT DATE',o.p.date?esc(o.p.date):'--')+'</div><div class="cs2 '+sc+'">'+o.st+'</div>'+(k==='ss'?rzRow(o,i):'')+(rk?'<div class=csrem style="margin-top:6px;font-size:12px;font-weight:700;line-height:1.4;text-transform:uppercase">'+esc(rk)+'</div>':'')+'</div>';
+   h+='<tr class=ed data-i="'+i+'"><td>'+(i+1)+'</td><td>'+esc(x.from||'--')+'</td><td>'+esc(x.to||'--')+'</td><td>'+((x.rrs||[]).map(function(a){return esc(a[0]||'--')}).join(', ')||'--')+'</td><td>'+dtTxt(x.rd||x.pd)+'</td><td>'+esc(x.inv||'--')+'</td>'+(C.hr?'<td>'+(nm(C.h(x))||'--')+'</td>':'')+'<td class=n>'+fmtRs(nm(C.a(x)))+'</td><td class=n>'+(o.pa?fmtRs(o.pa):'--')+'</td><td class=n>'+(nm(o.p.gst)?fmtRs(nm(o.p.gst)):'--')+'</td><td>'+(o.p.date?esc(o.p.date):'--')+'</td><td class='+(o.pend?'pd':o.st.indexOf('PART')===0?'pp':'pk')+'>'+o.st+'</td>'+(k==='ss'?rzCell(o,i):'')+'</tr>'+(rk?'<tr class=csrr><td colspan='+CS+' style="text-align:left;font-size:12px;font-weight:700;padding:4px 8px;text-transform:uppercase">'+esc(rk)+'</td></tr>':'')});
   if(!r.length)h+='<tr><td colspan='+(k==='ss'?13:12)+'>NO ENTRIES</td></tr>';
-  var AK={DEM:'D',WHF:'W',SHT:'S'}[C.ty],rm='';
-  r.forEach(function(o,i){var a=o.x.ar&&o.x.ar[AK];if(!a)return;
-   rm+='<li>SN '+(i+1)+' ('+esc(o.x.from||'--')+' &#10140; '+esc(o.x.to||'--')+(o.x.inv?' | INV '+esc(o.x.inv):'')+'): '+esc(cn)+' CHARGE CHANGED FROM Rs. '+fmtRs(nm(a[0]))+' TO Rs. '+fmtRs(nm(C.a(o.x)))+(a[1]?' - REASON: '+esc(a[1]):'')+'</li>'});
-  $('cst').innerHTML='<div class=cstt>'+h+'</table></div><div class=csc>'+(cc||'<div class=umsg>NO ENTRIES</div>')+'</div>'+(rm?'<div class=csrem style="margin-top:12px;font-size:12px;font-weight:700;line-height:1.5"><div style="font-weight:900;letter-spacing:.06em">REMARKS</div><ol style="margin:4px 0 0;padding-left:20px">'+rm+'</ol></div>':'');
+  $('cst').innerHTML='<div class=cstt>'+h+'</table></div><div class=csc>'+(cc||'<div class=umsg>NO ENTRIES</div>')+'</div>';
   var sumR=function(){return r.length?r.length+' ENTRIES | TOTAL Rs. '+fmtRs(tot)+' | PAID Rs. '+fmtRs(pt)+(k==='ss'?' | NOT RAISED IN SYSTEM: '+r.filter(function(o){return !shRaised(o.x)}).length:'')+' | TAP A ROW TO ENTER PAYMENT':''};M(sumR());
   Array.prototype.forEach.call($('cst').querySelectorAll('tr.ed,.cc.ed'),function(tr){tr.onclick=function(){ask(r[+tr.getAttribute('data-i')])}});
   if(k==='ss'){
