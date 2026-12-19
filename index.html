@@ -1083,6 +1083,31 @@ em.prov{display:block;font-style:normal;font-size:9px;font-weight:800;letter-spa
 @media(max-width:480px){.wbv table{min-width:0}.wbv table.c7 th{font-size:7px;padding:6px 0}.wbv table.c7 td{font-size:9px;padding:5px 1px;letter-spacing:-.01em}.wbv table.c7 td:first-child{font-size:9.5px}.wbv table.c7 td small{font-size:8px}.wbv table.c7 td:nth-child(2){white-space:nowrap}}
 </style>
 <style>.mrk{padding:6px 12px;font-size:8.4px;font-weight:400;line-height:1.4;text-transform:uppercase;background:#fff8e1;color:#7a4b00;border-top:1px solid #f0d58a}.mrk div+div{margin-top:4px}</style>
+<style>#dhv{position:fixed;z-index:9999;max-width:min(430px,92vw);max-height:62vh;overflow:auto;background:var(--surface,#fff);color:var(--ink,#0a1f4d);border:1px solid var(--line,#cfd8e6);border-radius:12px;box-shadow:0 10px 28px rgba(0,40,100,.28);padding:10px 12px;font-size:11px;line-height:1.35}
+#dhv h4{margin:0 0 6px;font-size:11px;letter-spacing:.04em;color:#c0392b}
+#dhv .dhp{display:flex;justify-content:space-between;gap:10px;margin-top:8px;padding-top:6px;border-top:1px solid var(--line,#e3e8f0);font-size:12px;font-weight:800}
+#dhv h4+.dhp{margin-top:0;border-top:0;padding-top:0}
+#dhv .dhl{display:flex;justify-content:space-between;gap:10px;padding:2px 0;font-weight:500;color:#44546a}
+#dhv .dhl b{white-space:nowrap;color:inherit;font-weight:700}#dhv .dhl small{font-size:9px;font-weight:500}
+#dhv .dhn{margin-top:6px;font-size:10px;color:#7a8799}</style>
+<style>.dmqrow{flex-wrap:wrap}.dmqrow::after{display:none}
+.dmq{flex:1 1 300px;min-width:0;height:38px;display:flex;align-items:stretch;overflow:hidden;background:linear-gradient(90deg,#0A1F4D,#10296a);border:1px solid #27428a;border-radius:10px;box-shadow:0 2px 8px rgba(10,31,77,.25);color:#dbe7ff;font-size:11.5px;font-weight:500;letter-spacing:.04em}
+.mql{flex:none;display:flex;align-items:center;gap:7px;padding:0 14px;background:#d6336c;color:#fff;font-size:10px;font-weight:800;letter-spacing:.14em}
+.mql i{width:7px;height:7px;border-radius:50%;background:#fff;animation:mqp 1.4s ease-in-out infinite}
+@keyframes mqp{50%{opacity:.25}}
+.mqv{flex:1;min-width:0;overflow:hidden;display:flex;align-items:center;container-type:inline-size;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22px,#000 calc(100% - 22px),transparent);mask-image:linear-gradient(90deg,transparent,#000 22px,#000 calc(100% - 22px),transparent)}
+.mqt{display:flex;width:max-content;animation:dmq var(--d,40s) linear infinite}
+.dmq:hover .mqt{animation-play-state:paused}
+.mqs{flex:none;white-space:nowrap;padding-left:600px;padding-left:100cqw}
+.mqi{display:inline-flex;align-items:center;gap:9px;margin-right:26px;padding-right:26px;border-right:1px solid rgba(255,255,255,.16)}
+.mqn{font-style:normal;font-size:10px;font-weight:700;min-width:18px;height:18px;border-radius:9px;background:rgba(255,255,255,.14);color:#fff;display:inline-flex;align-items:center;justify-content:center;padding:0 5px}
+.mqc{background:var(--c,#0b7285);color:#fff;font-size:10px;font-weight:700;letter-spacing:.08em;padding:3px 8px;border-radius:6px}
+.mqa{color:#ffd43b;font-size:12.5px;font-weight:800}
+.mqp{color:#fff;font-weight:700;background:rgba(255,255,255,.12);padding:2px 8px;border-radius:6px}
+.mqr{color:#8fb3ff;font-weight:600}
+.mqd{color:#ffa8a8;background:rgba(255,107,107,.15);border:1px solid rgba(255,107,107,.4);font-size:10px;font-weight:700;letter-spacing:.06em;padding:2px 8px;border-radius:20px}
+.mqok{color:#69db7c;font-weight:700;letter-spacing:.08em}
+@media (prefers-reduced-motion:reduce){.mqv{overflow-x:auto}.mqt{animation:none}.mql i{animation:none}}</style>
 </head>
 <body>
 
@@ -5860,7 +5885,7 @@ function showChgStmt(k,fy0){
   var rzf=$('csR')?$('csR').value:'',f=$('csS')?$('csS').value:'',fr=$('csF')?$('csF').value:'',to=$('csT')?$('csT').value:'',td=new Date();td=new Date(td.getFullYear(),td.getMonth(),td.getDate());
   return items.filter(function(x){return !x.bk&&nm(C.a(x))>0}).map(function(x){
    var p=pay[x.id]||{},pa=nm(p.amt),has=pa>0||!!p.date,k=rdKey(x.rd)||rdKey(x.pd),d='';
-   if(k){d=Math.max(0,Math.round((td-new Date(+k.slice(0,4),+k.slice(4,6)-1,+k.slice(6,8)))/864e5))}
+   if(k){d=Math.max(0,Math.round((td-new Date(+k.slice(0,4),+k.slice(4,6)-1,+k.slice(6,8)))/864e5))+1}
    var pk=rdKey(p.date),w='';if(has&&k&&pk){var nd=Math.max(0,Math.round((new Date(+pk.slice(0,4),+pk.slice(4,6)-1,+pk.slice(6,8))-new Date(+k.slice(0,4),+k.slice(4,6)-1,+k.slice(6,8)))/864e5));w=nd===0?' ON SAME DAY':' WITHIN '+nd+(nd===1?' DAY':' DAYS')}
    var st=has?(pa>0&&pa<nm(C.a(x))?'PART PAID':'PAID')+w:'PENDING SINCE '+(d===''?'--':d)+(d===1?' DAY':' DAYS');
    return {x:x,p:p,pa:pa,st:st,k:k,pend:!has,rz:C.ty==='SHT'?shRaised(x):true}
@@ -5992,7 +6017,7 @@ function fyOf(x){var k=dKey(x.pd)||dKey(x.invd)||dKey(x.at);if(!k)return '';var 
 function fyLbl(f){return 'FY '+f+'-'+String(+f+1).slice(2)}
 function dashCalc(items,fy){
  var D={n:0,wg:0,S:{PENDING:0,INWARD:0,PLACED:0,RELEASED:0,DELIVERED:0},T:{},old:[],od:!!(items.length&&items[0].dpg===undefined)};
- DTY.forEach(function(t){D.T[t]={cnt:0,amt:0,paid:0,out:0,no:0,nr:0}});
+ DTY.forEach(function(t){D.T[t]={cnt:0,amt:0,paid:0,out:0,no:0,nr:0,list:[]}});
  var td=new Date();td=new Date(td.getFullYear(),td.getMonth(),td.getDate());
  items.forEach(function(x){
   var s=String(x.status||'').trim().toUpperCase(),fx=fyOf(x),inF=!fy||fx===fy||(fx===''&&fy===String(curFy()));
@@ -6003,15 +6028,29 @@ function dashCalc(items,fy){
    var o=D.T[t],pa=dNm(x[f[1]]),has=pa>0||!!x[f[2]],due=0;
    if(inF){o.cnt++;o.amt+=amt}
    if(has){if(inF)o.paid+=(pa>0?Math.min(pa,amt):amt);if(pa>0&&pa<amt)due=amt-pa}else due=amt;
-   if(due>0){if(inF){o.out+=due;o.no++}var k=dKey(x.rd)||dKey(x.pd),d=null;if(k)d=Math.max(0,Math.round((td-new Date(+k.slice(0,4),+k.slice(4,6)-1,+k.slice(6,8)))/864e5));if(DGO[t])D.old.push({t:t,x:x,due:due,d:d})}
+   if(due>0){var k=dKey(x.rd)||dKey(x.pd),d=null;if(k)d=Math.max(0,Math.round((td-new Date(+k.slice(0,4),+k.slice(4,6)-1,+k.slice(6,8)))/864e5))+1;if(inF){o.out+=due;o.no++;o.list.push({x:x,due:due,d:d,pa:pa,amt:amt})}if(DGO[t])D.old.push({t:t,x:x,due:due,d:d})}
    if(inF&&t==='SHT'&&!shRaised(x))o.nr++;
   });
  });
  D.old.sort(function(a,b){return (b.d==null?-1:b.d)-(a.d==null?-1:a.d)});
  return D;
 }
+/* Dashboard marquee: outstanding charges of the selected financial year */
+function dMarquee(D){
+ var L=[],NM={DEM:'DEMURRAGE CHARGE',WHF:'WHARFAGE CHARGE',SHT:'SHUNTING CHARGE',STB:'STABLING CHARGE',DTN:'DETENTION CHARGE'};
+ DTY.forEach(function(t){((D.T[t]&&D.T[t].list)||[]).forEach(function(o){L.push({t:t,o:o})})});
+ L.sort(function(a,b){return (b.o.d==null?-1:b.o.d)-(a.o.d==null?-1:a.o.d)});
+ var tx=L.length?L.map(function(a,i){
+  var x=a.o.x,pt=String(x.cnsg||x.cnsr||'').trim().toUpperCase(),d=a.o.d;
+  return '<span class=mqi><i class=mqn>'+(i+1)+'</i><span class=mqc style="--c:'+DCOL[a.t]+'">'+NM[a.t]+'</span><b class=mqa>Rs. '+fmtRs(a.o.due)+'</b>'
+   +(pt?'<span class=mqp>'+esc(pt)+'</span>':'')+'<span class=mqr>'+esc(x.from||'--')+' &#10140; '+esc(x.to||'--')+'</span>'
+   +(d==null?'':'<span class=mqd>OUTSTANDING SINCE '+d+(d===1?' DAY':' DAYS')+'</span>')+'</span>'
+ }).join(''):'<span class=mqi><span class=mqok>&#10003; NO OUTSTANDING CHARGES - ALL PAID</span></span>';
+ var secs=Math.max(24,Math.round((tx.replace(/<[^>]*>/g,'').length+70)*0.2));
+ return '<div class=dmq title="OUTSTANDING CHARGES'+(D.fy?' | '+D.fy:'')+' (hover to pause)"><div class=mql><i></i>OUTSTANDING</div><div class=mqv><div class=mqt style="--d:'+secs+'s"><div class=mqs>'+tx+'</div><div class=mqs aria-hidden=true>'+tx+'</div></div></div></div>';
+}
 function dashBody(D){
- var h='<div class=dsec>INWARD RAKES'+(D.fy?' | '+D.fy:'')+(D.n?' | '+D.n+' RAKES | '+D.wg+' WAGONS':'')+'</div><div class=dtiles>'
+ var h='<div class="dsec dmqrow"><span>INWARD RAKES'+(D.fy?' | '+D.fy:'')+(D.n?' | '+D.n+' RAKES | '+D.wg+' WAGONS':'')+'</span>'+dMarquee(D)+'</div><div class=dtiles>'
   +'<div class=dt data-go="INWARD|m5" style="--c:#0A1F4D"><b>'+D.n+'</b><span>TOTAL</span><small>ALL RAKES</small></div>'
   +DST.map(function(a){return '<div class=dt data-go="INWARD|'+a[3]+'" style="--c:'+a[1]+'"><b>'+D.S[a[0]]+'</b><span>'+a[0]+'</span><small>'+a[2]+'</small></div>'}).join('')+'</div>';
  if(D.n){h+='<div class=dbar>'+DST.map(function(a){var w=D.S[a[0]]/D.n*100;return w>0?'<i title="'+a[0]+'" style="width:'+w+'%;background:'+a[1]+'"></i>':''}).join('')+'</div>'
@@ -6023,17 +6062,17 @@ function dashBody(D){
   if(!DGO[t]&&!o.cnt)return '<div class="dc2 up" style="--c:'+DCOL[t]+'"><div class=dch><b>'+DNAME[t]+'</b><em>UNDER PROCESS</em></div><div class=dup>UNDER PROCESS</div></div>';
   if(!o.cnt)tags='<em class="ptag na">NO ENTRIES</em>';
   else{
-   tags+=o.no?'<em class="ptag out">'+o.no+' OUTSTANDING</em>':'<em class="ptag paid">ALL PAID</em>';
+   tags+=o.no?'<em class="ptag out" data-hv="out|'+t+'">'+o.no+' OUTSTANDING</em>':'<em class="ptag paid">ALL PAID</em>';
    if(t==='SHT')tags+=o.nr?'<em class="ptag off">'+o.nr+' NOT RAISED IN SYSTEM</em>':'<em class="ptag on">ALL RAISED IN SYSTEM</em>';
   }
   return '<div class=dc2'+(DGO[t]?' data-go="FIGURES|'+DGO[t]+'" data-fy="'+(D.fyv||'')+'"':'')+' style="--c:'+DCOL[t]+'"><div class=dch><b>'+DNAME[t]+'</b><em>'+o.cnt+' ENTRIES</em></div>'
    +'<div class=dbd><div class="ring'+(o.amt>0?'':' none')+'" style="--p:'+pct+'"><span>'+(o.amt>0?pct+'%':'--')+'<small>PAID</small></span></div>'
-   +'<div class=dnum><div><span>TOTAL</span><b>Rs. '+fmtRs(o.amt)+'</b></div><div class=p><span>PAID</span><b>Rs. '+fmtRs(o.paid)+'</b></div><div class=o><span>OUTSTANDING</span><b>Rs. '+fmtRs(o.out)+'</b></div></div></div>'
+   +'<div class=dnum><div><span>TOTAL</span><b>Rs. '+fmtRs(o.amt)+'</b></div><div class=p><span>PAID</span><b>Rs. '+fmtRs(o.paid)+'</b></div><div class=o data-hv="out|'+t+'"><span>OUTSTANDING</span><b>Rs. '+fmtRs(o.out)+'</b></div></div></div>'
    +'<div class=dfoot>'+tags+'</div></div>';
  }).join('')+(USER?wbTile():'')+'</div>';
  if(D.old.length){
-  h+='<div class=dsec>OLDEST OUTSTANDING | ALL YEARS | '+D.old.length+'</div><div class=dold>'+D.old.map(function(a){
-   var x=a.x;return '<div class=r data-go="FIGURES|'+DGO[a.t]+'" style="--c:'+DCOL[a.t]+'"><i>'+a.t+'</i><span>'+esc(x.from||'--')+' &#10140; '+esc(x.to||'--')+'<small>INV '+esc(x.inv||'--')+'</small></span><b>Rs. '+fmtRs(a.due)+'<small>'+(a.d==null?'--':a.d+(a.d===1?' DAY':' DAYS'))+'</small></b></div>'}).join('')+'</div>';
+  h+='<div class=dsec>OLDEST OUTSTANDING | ALL YEARS | '+D.old.length+'</div><div class=dold>'+D.old.map(function(a,ix){
+   var x=a.x;return '<div class=r data-hv="old|'+ix+'" data-go="FIGURES|'+DGO[a.t]+'" style="--c:'+DCOL[a.t]+'"><i>'+a.t+'</i><span>'+esc(x.from||'--')+' &#10140; '+esc(x.to||'--')+'<small>INV '+esc(x.inv||'--')+'</small></span><b>Rs. '+fmtRs(a.due)+'<small>'+(a.d==null?'--':a.d+(a.d===1?' DAY':' DAYS'))+'</small></b></div>'}).join('')+'</div>';
  }
  return h;
 }
@@ -6046,7 +6085,7 @@ function dashDraw(){
  else if(DASH.items&&DASH.items.length){
   var cf=String(curFy()),cv=DASH.fy==='ALL'?'ALL':(DASH.fy&&DASH.fy!=='CUR'?DASH.fy:cf),fs={};fs[cf]=1;
   DASH.items.forEach(function(x){var f=fyOf(x);if(f)fs[f]=1});
-  var fk=Object.keys(fs).sort().reverse(),D0=dashCalc(DASH.items,cv==='ALL'?'':cv);D0.fy=cv==='ALL'?'ALL YEARS':fyLbl(cv);D0.fyv=cv;
+  var fk=Object.keys(fs).sort().reverse(),D0=dashCalc(DASH.items,cv==='ALL'?'':cv);D0.fy=cv==='ALL'?'ALL YEARS':fyLbl(cv);D0.fyv=cv;DASH.cur=D0;
   body='<div class=dfy><span>FINANCIAL YEAR</span><select id=dFy class=gin>'+fk.map(function(f){return '<option value="'+f+'"'+(f===cv?' selected':'')+'>'+fyLbl(f)+(f===cf?' (CURRENT)':'')+'</option>'}).join('')+'<option value="ALL"'+(cv==='ALL'?' selected':'')+'>ALL YEARS</option></select></div>'+dashBody(D0);
  }
  else if(DASH.items)body='<div class=dmsg>NO RAKE DATA YET</div>';
@@ -6054,6 +6093,55 @@ function dashDraw(){
  b.innerHTML='<div class=dh><div><h3>DASHBOARD</h3><small>'+esc(sc)+(DASH.items?' | '+DASH.items.length+' RAKES':'')+tm+'</small></div><button type=button id=dRf aria-label="Refresh" title="Refresh"'+(DASH.busy?' disabled':'')+'><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.9-3M4 4v4h4M4 13a8 8 0 0 0 14.9 3M20 20v-4h-4"/></svg></button></div>'
   +(DASH.err&&DASH.items?'<div class="dmsg err">'+esc(DASH.err)+'</div>':'')+body+(USER&&body.indexOf('data-go="HOME|wbv"')<0?'<div class=dcards style="margin-top:12px">'+wbTile()+'</div>':'');
 }
+
+/* Dashboard: hover on any OUTSTANDING figure shows who still has to pay */
+(function(){
+ var tip=null,tm=0;
+ function box(){if(!tip){tip=document.createElement('div');tip.id='dhv';tip.hidden=true;document.body.appendChild(tip);tip.onmouseenter=function(){clearTimeout(tm)};tip.onmouseleave=hide}return tip}
+ function hide(){clearTimeout(tm);tm=setTimeout(function(){if(tip)tip.hidden=true},150)}
+ function dayTxt(d){return d==null?'':d+(d===1?' DAY':' DAYS')}
+ function line(o){
+  var x=o.x,rr=(x.rrs||[]).map(function(a){return a[0]}).filter(Boolean).join(', ');
+  return '<div class=dhl><span>'+esc(x.from||'--')+' &#10140; '+esc(x.to||'--')+' | INV '+esc(x.inv||'--')+(rr?' | RR '+esc(rr):'')+' | '+dtTxt(x.rd||x.pd)+(o.d!=null?' | '+dayTxt(o.d):'')+'</span><b>Rs. '+fmtRs(o.due)+(o.pa>0?'<small> OF '+fmtRs(o.amt)+'</small>':'')+'</b></div>';
+ }
+ function build(spec){
+  var D=DASH.cur;if(!D)return '';var p=spec.split('|');
+  if(p[0]==='old'){
+   var a=D.old[+p[1]];if(!a)return '';var x=a.x;
+   return '<h4>'+DNAME[a.t]+' | OUTSTANDING</h4><div class=dhp><b>'+esc(x.cnsg||x.cnsr||'--')+'</b></div>'+line({x:x,due:a.due,d:a.d,pa:dNm(x[PAYF[a.t][1]]),amt:dNm(x[PAYF[a.t][0]])})
+    +(x.cnsr&&x.cnsg?'<div class=dhn>CONSIGNER: '+esc(x.cnsr)+'</div>':'');
+  }
+  var t=p[1],L=(D.T[t]&&D.T[t].list)||[];if(!L.length)return '';
+  var by={},ord=[];
+  L.forEach(function(o){var n=String(o.x.cnsg||o.x.cnsr||'--').trim().toUpperCase()||'--';if(!by[n]){by[n]={n:n,tot:0,l:[]};ord.push(by[n])}by[n].tot+=o.due;by[n].l.push(o)});
+  ord.sort(function(a,b){return b.tot-a.tot});
+  var shown=0,MAX=14,h='<h4>'+DNAME[t]+' | OUTSTANDING Rs. '+fmtRs(D.T[t].out)+'</h4>';
+  ord.forEach(function(g){
+   if(shown>=MAX)return;
+   h+='<div class=dhp><b>'+esc(g.n)+'</b><b>Rs. '+fmtRs(g.tot)+'</b></div>';
+   g.l.sort(function(a,b){return (b.d==null?-1:b.d)-(a.d==null?-1:a.d)}).forEach(function(o){if(shown<MAX){h+=line(o);shown++}});
+  });
+  if(L.length>shown)h+='<div class=dhn>+'+(L.length-shown)+' MORE ENTRIES - CLICK THE CARD TO OPEN THE STATEMENT</div>';
+  return h;
+ }
+ function place(el){
+  var b=box(),r=el.getBoundingClientRect();
+  b.style.left='0px';b.style.top='0px';b.hidden=false;
+  var w=b.offsetWidth,h=b.offsetHeight,x=Math.min(Math.max(8,r.left),window.innerWidth-w-8),y=r.bottom+6;
+  if(y+h>window.innerHeight-8)y=Math.max(8,r.top-h-6);
+  b.style.left=x+'px';b.style.top=y+'px';
+ }
+ document.addEventListener('mouseover',function(e){
+  var t=e.target.closest&&e.target.closest('[data-hv]'),d=document.getElementById('dash');if(!t||!d||!d.contains(t))return;
+  if(window.matchMedia&&!window.matchMedia('(hover:hover)').matches)return;
+  var h=build(t.getAttribute('data-hv'));if(!h)return;
+  clearTimeout(tm);box().innerHTML=h;place(t);
+ });
+ document.addEventListener('mouseout',function(e){
+  var t=e.target.closest&&e.target.closest('[data-hv]');if(t&&!(e.relatedTarget&&(t.contains(e.relatedTarget)||(tip&&tip.contains(e.relatedTarget)))))hide();
+ });
+ window.addEventListener('scroll',function(){if(tip)tip.hidden=true},true);
+})();
 function dashLoad(force){try{wbLoad()}catch(e){}
  var b=document.getElementById('dash');if(!b)return;
  if(!USER){DASH.items=null;DASH.err='';dashDraw();return}
