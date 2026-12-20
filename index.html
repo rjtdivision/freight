@@ -902,6 +902,20 @@ em.prov{display:block;font-style:normal;font-size:9px;font-weight:800;letter-spa
 #glist .wbf #wbp_wl .umsg{font-size:9.5px;line-height:1.2}
 #glist .wbf #wbp_wl .wbact{gap:6px}
 #glist .wbf #wbp_wl .wbact .gbtn{height:30px;font-size:11px;border-radius:8px}
+#glist .wbf .wdh{margin-top:4px;padding-top:6px;border-top:1px dashed var(--line)}
+#glist .wbf .wdbs{display:flex;flex-direction:column;gap:4px}
+#glist .wbf .wdb.wdz{background:transparent;border:1.5px solid #00a8d0;color:#0096c0}
+#glist .wbf .wdr{display:flex;align-items:center;gap:6px;padding:5px 0;border-bottom:1px solid var(--line)}
+#glist .wbf .wdi{flex:1;min-width:0}
+#glist .wbf .wdi b{display:block;font-size:11px;letter-spacing:.03em}
+#glist .wbf .wdi small{display:block;font-size:9.5px;font-weight:700;color:var(--muted)}
+#glist .wbf .wdb{height:28px;padding:0 9px;border:0;border-radius:8px;background:linear-gradient(90deg,#00bfe6,#0096c0);color:#fff;font-family:inherit;font-size:9.5px;font-weight:800;letter-spacing:.05em;cursor:pointer;white-space:nowrap}
+#glist .wbf .wdr a.wbi{display:inline-flex;color:#0F3F82;padding:3px}
+#glist .wbf .wdr a.wbi svg{width:20px;height:20px}
+:root[data-theme="dark"] #glist .wbf .wdr a.wbi{color:var(--cyan)}
+#glist .wbf .wdn{font-size:10px;font-weight:700;color:var(--muted);text-align:center;padding:6px 0}
+#glist .wbf .wdbox{display:flex;flex-direction:column;gap:4px;padding:8px;border:1.5px solid var(--cyan);border-radius:10px;background:rgba(0,190,230,.05)}
+#glist .wbf .wdbox[hidden]{display:none}
 
 #glist .wbf #wbp_wr{padding:6px;gap:6px}
 #glist .wbf #wrSum{font-size:9.5px;font-weight:800;letter-spacing:.06em;color:var(--muted);text-align:center}
@@ -1292,7 +1306,7 @@ var WB_ITEM=['WEIGHBRIDGE','<path d="M12 3v3M5 7h14M7 7l-3.5 7a3.5 3.5 0 0 0 7 0
 var WB_API='https://script.google.com/macros/s/AKfycbxEXi0g_yfYSk_rU-tdi41o8fbnRpRXcQWhUsUWqjIkBZgXVqFffE84FCKCeEIVWDPMAg/exec';   // Web app URL of weighbridge_api.gs
 function wbApiOn(){return /^https:\/\//.test(WB_API)}
 var WB_ROWS=wbApiOn()?[]:[{n:'HAPA',v:'31/12/2027',s:'WORKING',l:'12/12/2026',r:'TCLS - QRP'}];
-function wbLoad(){if(!wbApiOn())return;fetch(WB_API+'?action=get&t='+Date.now()).then(function(r){return r.json()}).then(function(j){if(j&&j.ok&&j.rows){WB_ROWS=j.rows;WB_FAILS=j.fails||[];WB_LOG=j.weighments||[];try{dashDraw()}catch(e){}try{wbViewDraw()}catch(e){}try{if(window._wbRpt)window._wbRpt()}catch(e){}if(window._wbSync)try{window._wbSync()}catch(e){}}}).catch(function(){})}
+function wbLoad(){if(!wbApiOn())return;fetch(WB_API+'?action=get&t='+Date.now()).then(function(r){return r.json()}).then(function(j){if(j&&j.ok&&j.rows){WB_ROWS=j.rows;WB_FAILS=j.fails||[];WB_LOG=j.weighments||[];try{dashDraw()}catch(e){}try{wbViewDraw()}catch(e){}try{if(window._wdDraw)window._wdDraw()}catch(e){}try{if(window._wbRpt)window._wbRpt()}catch(e){}if(window._wbSync)try{window._wbSync()}catch(e){}}}).catch(function(){})}
 function wbDt(x){var m=/^(\d{2})\/(\d{2})\/(\d{4})$/.exec(x);if(!m)return null;var d=+m[1],mo=+m[2],y=+m[3],t=new Date(y,mo-1,d);return(y<2000||t.getFullYear()!==y||t.getMonth()!==mo-1||t.getDate()!==d)?null:t}
 function wbToast(m){var t=document.getElementById('toast');if(!t)return;if(!wbToast.o)wbToast.o=t.textContent;t.textContent=m;toast();clearTimeout(wbToast.t);wbToast.t=setTimeout(function(){t.textContent=wbToast.o},2200)}
 function wbStat(){var td=new Date();td.setHours(0,0,0,0);var S={n:WB_ROWS.length,w:0,o:0,e:0};WB_ROWS.forEach(function(x){if(x.s==='WORKING')S.w++;else S.o++;var vd=wbDt(x.v);if(vd&&vd<td)S.e++});return S}
@@ -1382,15 +1396,17 @@ function showWeighbridge(){
    ['wa','LOAD ADJ. / OFF LOAD','<path d="M7 4v13m0 0-3-3m3 3 3-3M17 20V7m0 0-3 3m3-3 3 3"></path>','LOAD ADJUSTMENT / OFF LOAD'],
    ['wr','REPORT','<path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h6M9 17h6"></path>','REPORT']],
   sec=function(k,body){var id=TABS[k][0];return '<section class=wbp id=wbp_'+id+' role=tabpanel aria-labelledby=wbt_'+id+' hidden>'+body+'<div id='+id+'M class=umsg role=status></div><div class=wbact><button type=button class=gbtn id='+id+'C>CLEAR</button><button type=button class="gbtn pri" id='+id+'S>SUBMIT</button></div></section>'};
+var WDP='<div class=wdh><div class=stl>DETENTION PENDING (FILL AFTER SHEET IS SUBMITTED)</div><div id=wdList></div></div><div id=wdBox class=wdbox hidden><div class=stl id=wdT>ADD DETENTION</div>'
+   +'<div class="wb2 wbd">'+dfld('DETENTION FROM DATE','wlFd','wlFdp',true)+'<div class=fld><div class=stl>FROM TIME (24 HRS)</div><input id=wlFt class=gin type=text inputmode=numeric maxlength=5 autocomplete=off placeholder="HH:MM"></div></div>'
+   +'<div class="wb2 wbd">'+dfld('DETENTION TO DATE','wlTd','wlTdp',true)+'<div class=fld><div class=stl>TO TIME (24 HRS)</div><input id=wlTt class=gin type=text inputmode=numeric maxlength=5 autocomplete=off placeholder="HH:MM"></div></div>'
+   +'<div class=wb2><div class=fld><div class=stl>DETENTION HH:MM</div><input id=wlDf class="gina" style="text-align:center" type=text readonly placeholder="--:--"></div><div class=fld><div class=stl>R/OFF HRS.</div><input id=wlH class="gina" style="text-align:center" type=text readonly placeholder="--"></div></div>'
+   +'<div id=wdM class=umsg role=status></div><div class=wbact><button type=button class=gbtn id=wdC>CANCEL</button><button type=button class="gbtn pri" id=wdS>SAVE DETENTION</button></div></div>';
  gl.innerHTML='<div class=wbf><div class=wbhd><h3>WEIGHBRIDGE</h3><label class=wbstn><span>STATION</span><input id=wbN class="'+(adm?'gin':'gina')+'" type=text maxlength=4 autocomplete=off autocapitalize=characters value="'+esc(stn)+'"'+(adm?' placeholder="ENTER"':' readonly')+'></label></div>'
   +'<div class=wbtabs role=tablist>'+TABS.map(function(t){return '<button type=button role=tab id=wbt_'+t[0]+' data-k='+t[0]+' aria-controls=wbp_'+t[0]+' title="'+t[3]+'">'+ic(t[2])+'<span>'+t[1]+'</span></button>'}).join('')+'</div>'
   +sec(0,ffld('CALIBRATION CERTIFICATE','wc')+dfld('CALIBRATION VALID UPTO','wcV','wcVp',false))
   +sec(1,'<div class=fld><div class=stl>CURRENT STATUS</div><div class=wbst>'+ropts('wbs',['WORKING','OUT OF ORDER'],0)+'</div></div><div id=wsX class=wbx hidden><div class=wb2>'+dfld('FAILURE DATE','wsD','wsDp',true)+'<div class=fld><div class=stl>TIME (24 HRS)</div><input id=wsT class=gin type=text inputmode=numeric maxlength=5 autocomplete=off placeholder="HH:MM"></div></div><div class=fld><div class=stl>REASON OF FAILURE</div><textarea id=wsR class=gin rows=3 maxlength=200 autocapitalize=characters placeholder="WRITE REASON"></textarea></div></div><div id=wsY class=wbx hidden><div class=wb2>'+dfld('WORKING RESTORED DATE','wsRd','wsRdp',true)+'<div class=fld><div class=stl>TIME (24 HRS)</div><input id=wsRt class=gin type=text inputmode=numeric maxlength=5 autocomplete=off placeholder="HH:MM"></div></div></div>')
   +sec(2,dfld('DATE OF WEIGHMENT','wlD','wlDp',true)+'<div class="wb2 wb3">'+sfld('STATION FROM','wlF','E.G. TCLS')+sfld('STATION TO','wlT','E.G. QRP')+'<div class=fld><div class=stl>TOTAL WAGONS</div><input id=wlTw class=gin type=text inputmode=numeric maxlength=3 autocomplete=off placeholder="E.G. 59"></div></div>'
-   +'<div class="wb2 wbd">'+dfld('DETENTION FROM DATE','wlFd','wlFdp',true)+'<div class=fld><div class=stl>FROM TIME (24 HRS)</div><input id=wlFt class=gin type=text inputmode=numeric maxlength=5 autocomplete=off placeholder="HH:MM"></div></div>'
-   +'<div class="wb2 wbd">'+dfld('DETENTION TO DATE','wlTd','wlTdp',true)+'<div class=fld><div class=stl>TO TIME (24 HRS)</div><input id=wlTt class=gin type=text inputmode=numeric maxlength=5 autocomplete=off placeholder="HH:MM"></div></div>'
-   +'<div class=wb2><div class=fld><div class=stl>DETENTION HH:MM</div><input id=wlDf class="gina" style="text-align:center" type=text readonly placeholder="--:--"></div><div class=fld><div class=stl>R/OFF HRS.</div><input id=wlH class="gina" style="text-align:center" type=text readonly placeholder="--"></div></div>'
-   +ffld('WEIGHMENT SHEET','wl'))
+   +ffld('WEIGHMENT SHEET','wl')).replace(/<\/section>$/,WDP+'</section>')
   +'<section class=wbp id=wbp_wa role=tabpanel aria-labelledby=wbt_wa hidden><div class=stl>LOAD ADJUSTMENT / OFF LOAD</div><div id=waSum role=status></div><div class=wbv><div class=wbvw id=waBody></div></div><div id=waM class=umsg role=status></div></section>'
   +'<section class=wbp id=wbp_wr role=tabpanel aria-labelledby=wbt_wr hidden><div class=wb2>'+dfld('FROM DATE','wrF','wrFp',true)+dfld('TO DATE','wrT','wrTp',true)+'</div><div id=wrSum role=status></div><div class=wbv><div class=wbvw id=wrBody></div></div></section></div>';
  gl.hidden=false;document.querySelector('.card').hidden=true;
@@ -1520,7 +1536,7 @@ function showWeighbridge(){
     if(WB_NEW[p.station]&&!WB_ROWS.some(function(x){return x.n===p.station}))WB_ROWS.push(WB_NEW[p.station]);
     ok(j);seen=curSt();try{dashDraw()}catch(e){}try{wbLoad()}catch(e){}
     M(id,'SAVED TO GOOGLE SHEET'+(j.fileName?' | FILE: '+j.fileName:''));wbToast('WEIGHBRIDGE DATA SAVED');
-   }).catch(function(e){M(id,'NOT SAVED - '+String(e&&e.message||e).slice(0,80).toUpperCase(),true)})
+   }).catch(function(e){M(id,'NOT SAVED - '+String(e&&e.message||e).slice(0,80).toUpperCase(),true);if(id==='wd'&&$('wdBox').hidden)wbToast('NOT SAVED - '+String(e&&e.message||e).slice(0,60).toUpperCase())})
    .then(function(){busy[id]=0;$(id+'S').disabled=false});
   };
  var seen=curSt();window._wbSync=function(){var c=curSt();if(c!==seen){seen=c;stSync()}};wbLoad();
@@ -1557,7 +1573,7 @@ function showWeighbridge(){
   wbSave('ws',{action:'status',station:n,status:'OUT OF ORDER',failDate:fd,failTime:ft,reason:rs},null,function(){o.s='OUT OF ORDER';o.fd=fd;o.ft=ft;o.rs=rs;stSync()});
  };
  // 3 WEIGHMENT
- $('wlC').onclick=function(){['wlF','wlT','wlTw','wlD','wlDp','wlH','wlFd','wlFdp','wlFt','wlTd','wlTdp','wlTt','wlDf'].forEach(function(i){$(i).value=''});dflt();fclr('wl');M('wl','')};
+ $('wlC').onclick=function(){['wlF','wlT','wlTw','wlD','wlDp'].forEach(function(i){$(i).value=''});setD('wlD','wlDp');fclr('wl');M('wl','')};
  $('wlS').onclick=function(){
   var n=name('wl');if(!n)return;
   var f=$('wlF').value.trim(),t=$('wlT').value.trim(),dt=$('wlD').value.trim();
@@ -1568,16 +1584,51 @@ function showWeighbridge(){
   var d=wbDt(dt),t0=new Date();t0.setHours(0,0,0,0);
   if(!d){M('wl','ENTER DATE OF WEIGHMENT AS DD/MM/YYYY',true);return}
   if(d>t0){M('wl','WEIGHMENT DATE CANNOT BE IN FUTURE',true);return}
-  var dm=wlDet();
-  if(dm===null){M('wl','ENTER DETENTION FROM AND TO DATE AND TIME',true);return}
-  if(dm<0){M('wl','DETENTION TO CANNOT BE BEFORE FROM',true);return}
   if(!FL.wl){M('wl','UPLOAD WEIGHMENT SHEET (JPG OR PHOTO)',true);return}
   var v=function(i){return $(i).value.trim()||'0'},o=wbRow(n);
-  wbSave('wl',{action:'weighment',station:n,date:dt,from:f,to:t,totalWgns:tw,detFromDate:$('wlFd').value.trim(),detFromTime:$('wlFt').value.trim(),detToDate:$('wlTd').value.trim(),detToTime:$('wlTt').value.trim(),detention:$('wlDf').value,roundHrs:Math.ceil(dm/60),ow:'0',ot:'0',aw:'0',at:'0',xw:'0',xt:'0'},FL.wl,function(j){
+  wbSave('wl',{action:'weighment',station:n,date:dt,from:f,to:t,totalWgns:tw,detFromDate:'',detFromTime:'',detToDate:'',detToTime:'',detention:'',roundHrs:'',ow:'0',ot:'0',aw:'0',at:'0',xw:'0',xt:'0'},FL.wl,function(j){
    (window._wbFiles=window._wbFiles||{})[[n,dt,f+' - '+t].join('|')]=FL.wl;
    var nd=wbDt(dt),od=wbDt(o.l);if(!od||nd>=od){o.l=dt;o.r=f+' - '+t;o.lu=j.fileUrl}
-   $('wlC').onclick()});
+   if(!WB_LOG.some(function(e){return e.n===n&&e.l===dt&&e.r===f+' - '+t}))WB_LOG.unshift({n:n,l:dt,r:f+' - '+t,tw:tw,lu:j.fileUrl});
+   wdDraw();
+   $('wlC').onclick();M('wl','SHEET SAVED. NOW ADD DETENTION FROM THE LIST BELOW')});
  };
+ // 3b DETENTION - entered later, after the weighment sheet photo is already submitted
+ var WD=null,wdHas=function(v){return v!=null&&String(v).trim()!==''},
+  wdClose=function(){WD=null;$('wdBox').hidden=true;['wlFt','wlTt','wlDf','wlH'].forEach(function(i){$(i).value=''});M('wd','')},
+  wdOpen=function(x){
+   WD=x;M('wd','');$('wdBox').hidden=false;
+   $('wdT').textContent='ADD DETENTION - '+x.n+' | '+x.l+' | '+(x.r||'');
+   ['wlFd','wlTd'].forEach(function(i){$(i).value=x.l});
+   var m=/^(\d{2})\/(\d{2})\/(\d{4})$/.exec(x.l||'');if(m){$('wlFdp').value=$('wlTdp').value=m[3]+'-'+m[2]+'-'+m[1]}
+   ['wlFt','wlTt'].forEach(function(i){$(i).value=''});wlDet();
+   try{$('wdBox').scrollIntoView({behavior:'smooth',block:'center'})}catch(e){}
+  },
+  wdDraw=function(){
+   var Lh=$('wdList');if(!Lh)return;
+   var n=($('wbN').value||'').trim().toUpperCase();
+   var P=wbWghList().filter(function(x){return x.lu&&x.l&&x.l!=='--'&&!wdHas(x.dh)&&!wdHas(x.dm)&&(!n||x.n===n)}).slice(0,30);
+   Lh.innerHTML=P.length?P.map(function(x,i){return '<div class=wdr><div class=wdi><b>'+esc(x.n)+' | '+esc(wbSD(x.l))+'</b><small>'+esc(x.r||'--')+' | '+esc(x.tw||'--')+' WGNS</small></div>'+wbIcon(x.lu,'OPEN WEIGHMENT SHEET')+'<div class=wdbs><button type=button class=wdb data-i='+i+'>ADD DETENTION</button><button type=button class="wdb wdz" data-i='+i+'>NO DETENTION</button></div></div>'}).join(''):'<div class=wdn>NO ENTRY WAITING FOR DETENTION</div>';
+   Lh.querySelectorAll('.wdb').forEach(function(b){b.onclick=function(){
+    var x=P[+this.getAttribute('data-i')];
+    if(!this.classList.contains('wdz')){wdOpen(x);return}
+    if(!confirm('NO DETENTION FOR '+x.n+' | '+wbSD(x.l)+' ?\nENTRY WILL BE REMOVED FROM PENDING LIST.'))return;
+    wbSave('wd',{action:'detention',none:true,station:x.n,date:x.l,route:x.r,lu:x.lu},null,function(){x.dh='0';x.dm='00:00';wdClose();wdDraw()});
+   }});
+   if(WD&&!P.some(function(x){return x.n===WD.n&&x.l===WD.l&&x.r===WD.r}))wdClose();
+  };
+ $('wdC').onclick=wdClose;
+ $('wdS').onclick=function(){
+  if(!WD){M('wd','SELECT AN ENTRY FROM THE LIST',true);return}
+  var dm=wlDet();
+  if(dm===null){M('wd','ENTER DETENTION FROM AND TO DATE AND TIME',true);return}
+  if(dm<0){M('wd','DETENTION TO CANNOT BE BEFORE FROM',true);return}
+  var x=WD,hm=$('wlDf').value;
+  wbSave('wd',{action:'detention',station:x.n,date:x.l,route:x.r,lu:x.lu,detFromDate:$('wlFd').value.trim(),detFromTime:$('wlFt').value.trim(),detToDate:$('wlTd').value.trim(),detToTime:$('wlTt').value.trim(),detention:hm,roundHrs:Math.ceil(dm/60)},null,function(j){
+   x.dh=String(Math.ceil(dm/60));x.dm=hm;wdClose();wdDraw()});
+ };
+ window._wdDraw=wdDraw;wdDraw();
+ $('wbN').addEventListener('input',wdDraw);
 }
 var UW={rows:[]};
 function stmsg(t){umsg(t,true)}
