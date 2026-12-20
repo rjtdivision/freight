@@ -1613,7 +1613,7 @@ var WDP='<div class=wdh><div class=stl>DETENTION PENDING (FILL AFTER SHEET IS SU
     var x=P[+this.getAttribute('data-i')];
     if(!this.classList.contains('wdz')){wdOpen(x);return}
     if(!confirm('NO DETENTION FOR '+x.n+' | '+wbSD(x.l)+' ?\nENTRY WILL BE REMOVED FROM PENDING LIST.'))return;
-    wbSave('wd',{action:'detention',none:true,station:x.n,date:x.l,route:x.r,lu:x.lu},null,function(){x.dh='0';x.dm='00:00';wdClose();wdDraw()});
+    wbSave('wd',{action:'detention',none:true,station:x.n,date:x.l,route:x.r,lu:x.lu},null,function(){x.dh='0';x.dm='N.A.';wdClose();wdDraw()});
    }});
    if(WD&&!P.some(function(x){return x.n===WD.n&&x.l===WD.l&&x.r===WD.r}))wdClose();
   };
