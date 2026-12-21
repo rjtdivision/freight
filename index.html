@@ -1389,7 +1389,7 @@ function showWeighbridge(){
   nin=function(i,ph,lb){return '<input id='+i+' class=gin type=text inputmode=decimal maxlength=7 autocomplete=off aria-label="'+lb+'" placeholder="'+ph+'">'},
   qrow=function(l,w,t){return '<b>'+l+'</b>'+nin(w,'0',l+' WAGONS')+nin(t,'0.00',l+' TONNES')},
   sfld=function(l,i,ph){return '<div class=fld><div class=stl>'+l+'</div><input id='+i+' class=gin type=text maxlength=4 autocomplete=off autocapitalize=characters placeholder="'+ph+'"></div>'},
-  ffld=function(l,i){return '<div class=fld><div class=stl>'+l+'</div><div class=wbup><button type=button id='+i+'_cb>'+ic('<path d="M4 8h3l2-3h6l2 3h3v11H4z"></path><circle cx=12 cy=13 r=3.5></circle>')+'<span>TAKE PHOTO</span></button><button type=button id='+i+'_fb>'+ic('<path d="M6 3h9l4 4v14H6zM14 3v5h5M12 17v-6m-3 3 3-3 3 3"></path>')+'<span>'+(i==='wl'?'JPG':'PDF / JPG')+'</span></button></div><input type=file id='+i+'_cam class=vh accept="image/jpeg" capture=environment><input type=file id='+i+'_file class=vh accept="'+(i==='wl'?'.jpg,.jpeg,image/jpeg':'.pdf,.jpg,.jpeg,application/pdf,image/jpeg')+'"><div id='+i+'_n class=wbfn>NO FILE SELECTED</div>'+(i==='wa'?'<button type=button id=wa_vs class=wsvb hidden>VIEW GENERATED SHEET</button>':'')+'</div>'},
+  ffld=function(l,i){return '<div class=fld><div class=stl>'+l+'</div><div class=wbup><button type=button id='+i+'_cb'+(i==='wl'?' style="display:none"':'')+'>'+ic('<path d="M4 8h3l2-3h6l2 3h3v11H4z"></path><circle cx=12 cy=13 r=3.5></circle>')+'<span>TAKE PHOTO</span></button><button type=button id='+i+'_fb'+(i==='wl'?' style="grid-column:1/-1;flex:1"':'')+'>'+ic('<path d="M6 3h9l4 4v14H6zM14 3v5h5M12 17v-6m-3 3 3-3 3 3"></path>')+'<span>'+(i==='wl'?'EXCEL (XLS / XLSX)':'PDF / JPG')+'</span></button></div><input type=file id='+i+'_cam class=vh accept="image/jpeg" capture=environment><input type=file id='+i+'_file class=vh accept="'+(i==='wl'?'.xlsx,.xls,.xlsm':'.pdf,.jpg,.jpeg,application/pdf,image/jpeg')+'"><div id='+i+'_n class=wbfn>NO FILE SELECTED</div>'+(i==='wa'?'<button type=button id=wa_vs class=wsvb hidden>VIEW GENERATED SHEET</button>':'')+'</div>'},
   TABS=[['wc','CALIBRATION','<circle cx=12 cy=9 r=6></circle><path d="m9.5 9 1.8 1.8L15 7.5M8.5 14 7 22l5-3 5 3-1.5-8"></path>','CALIBRATION DETAILS'],
    ['ws','STATUS','<path d="M3 12h4l3-8 4 16 3-8h4"></path>','WEIGHBRIDGE STATUS'],
    ['wl','WEIGHMENT','<path d="M12 3v3M5 7h14M7 7l-3.5 7a3.5 3.5 0 0 0 7 0zM17 7l-3.5 7a3.5 3.5 0 0 0 7 0zM8 21h8M12 6v15"></path>','WEIGHMENT'],
@@ -1419,7 +1419,7 @@ var WDP='<div class=wdh><div class=stl>DETENTION PENDING (FILL AFTER SHEET IS SU
   FL={},none='NO FILE SELECTED',
   fbind=function(id){
    ['_cam','_file'].forEach(function(k){$(id+k).onchange=function(){var f=this.files[0];if(!f)return;
-    if(!(id==='wl'?(/[.]jpe?g$/i.test(f.name)||/^image\/jpe?g$/i.test(f.type)):(/[.](pdf|jpe?g)$/i.test(f.name)||/^(application\/pdf|image\/jpe?g)$/i.test(f.type)))){this.value='';M(id,id==='wl'?'ONLY JPG FILE IS ALLOWED':'ONLY PDF OR JPG FILE IS ALLOWED',true);return}
+    if(!(id==='wl'?/[.](xlsx|xls|xlsm)$/i.test(f.name):(/[.](pdf|jpe?g)$/i.test(f.name)||/^(application\/pdf|image\/jpe?g)$/i.test(f.type)))){this.value='';M(id,id==='wl'?'ONLY EXCEL (XLS / XLSX) FILE IS ALLOWED':'ONLY PDF OR JPG FILE IS ALLOWED',true);return}
     FL[id]=f;M(id,'');$(id+'_n').textContent=f.name||'PHOTO CAPTURED';$(id+(k==='_cam'?'_file':'_cam')).value='';
     if(id==='wa')wsAuto(f,{n:($('wbN').value||'').trim().toUpperCase(),r:($('wlF').value||'')+' - '+($('wlT').value||''),l:$('wlD').value})}});
    $(id+'_cb').onclick=function(){$(id+'_cam').click()};$(id+'_fb').onclick=function(){$(id+'_file').click()};
@@ -1476,7 +1476,7 @@ var WDP='<div class=wdh><div class=stl>DETENTION PENDING (FILL AFTER SHEET IS SU
    waList=WB_LOG.filter(function(x){return !n||x.n===n}).sort(function(a,b){return (wbDt(b.l)||0)-(wbDt(a.l)||0)});
    $('waSum').textContent=(n||'ALL STATIONS')+' | WEIGHMENTS: '+waList.length+(waList.length?' | TAP THE ICON TO READ THE SHEET':'');
    B.innerHTML='<table class=c7><thead><tr><th style="width:20%">RAKE<br>NO.</th><th style="width:20%">WEIGH.<br>DATE</th><th style="width:22%">FROM<br>- TO</th><th style="width:14%">TOTAL<br>WGNS</th><th style="width:24%">SHEET</th></tr></thead><tbody>'
-    +(waList.map(function(x,i){waFill(x);return '<tr><td>'+esc(waRk(x))+'</td><td>'+esc(wbSD(x.l))+'<small>'+esc(x.n)+'</small></td><td>'+esc(x.r||'--')+'</td><td>'+esc(x.tw||'--')+'</td><td class=wsc><button type=button class=wsgo data-i='+i+' title="READ WEIGHMENT SHEET" aria-label="READ WEIGHMENT SHEET">'+waIco+'</button>'+(waSaved(x)?'<button type=button class="wsgo sv" data-i='+i+' title="OPEN SAVED SHEET DATA" aria-label="OPEN SAVED SHEET DATA">'+waSv+'</button><button type=button class="wsgo la" data-i='+i+' title="LOAD ADJUSTMENT / OFF LOAD" aria-label="LOAD ADJUSTMENT / OFF LOAD">'+waLa+'</button>':'')+'</td></tr>'}).join('')||'<tr><td colspan=5>NO WEIGHMENT ENTRY YET</td></tr>')+'</tbody></table>'},
+    +(waList.map(function(x,i){waFill(x);return '<tr><td>'+esc(waRk(x))+'</td><td>'+esc(wbSD(x.l))+'<small>'+esc(x.n)+'</small></td><td>'+esc(x.r||'--')+'</td><td>'+esc(x.tw||'--')+'</td><td class=wsc><button type=button class=wsgo data-i='+i+' title="READ WEIGHMENT SHEET" aria-label="READ WEIGHMENT SHEET">'+waIco+'</button><button type=button class="wsgo xl" data-i='+i+' title="UPLOAD EXCEL SHEET" aria-label="UPLOAD EXCEL SHEET"><svg viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2 stroke-linecap=round stroke-linejoin=round aria-hidden=true><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 12l7 6m0-6-7 6"></path></svg></button>'+(waSaved(x)?'<button type=button class="wsgo sv" data-i='+i+' title="OPEN SAVED SHEET DATA" aria-label="OPEN SAVED SHEET DATA">'+waSv+'</button><button type=button class="wsgo la" data-i='+i+' title="LOAD ADJUSTMENT / OFF LOAD" aria-label="LOAD ADJUSTMENT / OFF LOAD">'+waLa+'</button>':'')+'</td></tr>'}).join('')||'<tr><td colspan=5>NO WEIGHMENT ENTRY YET</td></tr>')+'</tbody></table>'},
   waRead=function(x,b){
    var info={n:x.n,r:x.r,l:x.l,lu:x.lu},key=[x.n,x.l,x.r].join('|'),C=window._wbFiles=window._wbFiles||{};
    if(C[key]){M('wa','');wsAuto(C[key],info);return}
@@ -1509,7 +1509,7 @@ var WDP='<div class=wdh><div class=stl>DETENTION PENDING (FILL AFTER SHEET IS SU
     var S=JSON.parse(j.data);S.wn=[];C[key]=S;M('wa','');wsOpen(info,S,true)})
    .catch(function(){M('wa','SAVED DATA COULD NOT BE LOADED',true)})
    .then(function(){b.disabled=false})};
- $('waBody').onclick=function(e){var b=e.target.closest('.wsgo');if(!b)return;var x=waList[+b.getAttribute('data-i')];if(!x)return;if(b.classList.contains('la'))waAdj(x,b);else if(b.classList.contains('sv'))waOpenSaved(x,b);else waRead(x,b)};
+ $('waBody').onclick=function(e){var b=e.target.closest('.wsgo');if(!b)return;var x=waList[+b.getAttribute('data-i')];if(!x)return;if(b.classList.contains('la'))waAdj(x,b);else if(b.classList.contains('sv'))waOpenSaved(x,b);else if(b.classList.contains('xl')){var fi=document.createElement('input');fi.type='file';fi.accept='.xlsx,.xls,.xlsm';fi.onchange=function(){var f=fi.files[0];if(!f)return;M('wa','');wsAuto(f,{n:x.n,r:x.r,l:x.l,lu:x.lu})};fi.click()}else waRead(x,b)};
  window._wbRpt=function(){rptDraw();waDraw()};
  $('wrBody').onclick=function(e){var k=e.target.closest('.ermb');if(k&&rptList[+k.getAttribute('data-i')])ermOpen(rptList[+k.getAttribute('data-i')])};
  ['wrF','wrT'].forEach(function(i){dfmt(i,i+'p');var o=$(i).oninput;$(i).oninput=function(){o.call(this);rptDraw()};$(i+'p').addEventListener('change',rptDraw)});
@@ -1584,7 +1584,7 @@ var WDP='<div class=wdh><div class=stl>DETENTION PENDING (FILL AFTER SHEET IS SU
   var d=wbDt(dt),t0=new Date();t0.setHours(0,0,0,0);
   if(!d){M('wl','ENTER DATE OF WEIGHMENT AS DD/MM/YYYY',true);return}
   if(d>t0){M('wl','WEIGHMENT DATE CANNOT BE IN FUTURE',true);return}
-  if(!FL.wl){M('wl','UPLOAD WEIGHMENT SHEET (JPG OR PHOTO)',true);return}
+  if(!FL.wl){M('wl','UPLOAD WEIGHMENT SHEET (EXCEL FILE)',true);return}
   var v=function(i){return $(i).value.trim()||'0'},o=wbRow(n);
   wbSave('wl',{action:'weighment',station:n,date:dt,from:f,to:t,totalWgns:tw,detFromDate:'',detFromTime:'',detToDate:'',detToTime:'',detention:'',roundHrs:'',ow:'0',ot:'0',aw:'0',at:'0',xw:'0',xt:'0'},FL.wl,function(j){
    (window._wbFiles=window._wbFiles||{})[[n,dt,f+' - '+t].join('|')]=FL.wl;
@@ -4127,10 +4127,45 @@ function wsLoad(t,pc){var l=document.getElementById('wsl');
  l.querySelector('b').textContent=t;l.querySelector('u').style.width=(pc||0)+'%'}
 /* LAST WEIGHMENT form: sheet photo chosen -> generate and show the sheet before SUBMIT (nothing is saved) */
 function wsBtn(){var b=document.getElementById('wa_vs');if(!b)return;var L=window._wsLast;b.hidden=!L;b.onclick=function(){var L=window._wsLast;if(L)wsOpen(L.x,L.S)}}
+/* EXCEL weighment sheet (.xlsx / .xls): same data as the photo reader, no OCR */
+function xlParse(wb){
+ var key=function(v){return String(v==null?'':v).toUpperCase().replace(/[^A-Z0-9]/g,'')},
+  C={no:/^(WAGON|WGN)(NO|NUMBER)$/,ty:/^((WAGON|WGN))?TYPE$/,ry:/^(OWNING)?(RLY|RAILWAY)$/,pc:/^(PCC|CC|PERMISSIBLE(CC|CARRYINGCAPACITY))(T|MT|TONNES?)?$/,
+   g:/^GROSS(WT|WEIGHT)?(T|MT)?$/,ta:/^TARE(WT|WEIGHT)?(T|MT)?$/,n:/^NET(WT|WEIGHT|LOAD)?(T|MT)?$/,o:/^(O|OVER)(LOAD|LD)(ED)?(T|MT)?$/,u:/^(U|UNDER)(LOAD|LD)(ED)?(T|MT)?$/};
+ for(var s=0;s<wb.SheetNames.length;s++){
+  var A=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[s]],{header:1,raw:true,defval:''}),h=-1,c={};
+  for(var i=0;i<A.length&&h<0;i++){var m={};A[i].forEach(function(v,j){var k=key(v);for(var f in C)if(m[f]===undefined&&C[f].test(k))m[f]=j});
+   if(m.no!==undefined&&m.pc!==undefined&&(m.n!==undefined||(m.g!==undefined&&m.ta!==undefined))){h=i;c=m}}
+  if(h<0)continue;
+  var W=[],seen={},num=function(r,f){var v=c[f]===undefined?'':String(r[c[f]]).replace(/,/g,'').trim();return v===''||isNaN(+v)?null:Math.round(+v*100)/100},
+   txt=function(r,f){return c[f]===undefined?'':String(r[c[f]]).toUpperCase().trim()};
+  A.slice(h+1).forEach(function(r){
+   var no=String(r[c.no]).replace(/\D/g,'');if(no.length===10)no='0'+no;if(no.length!==11||seen[no])return;seen[no]=1;
+   var pc=num(r,'pc'),g=num(r,'g'),ta=num(r,'ta'),n=num(r,'n'),o=num(r,'o'),u=num(r,'u'),bad=pc===null||(n===null&&(g===null||ta===null));
+   g=g||0;ta=ta||0;pc=pc||0;if(n===null)n=Math.round(Math.max(0,g-ta)*100)/100;
+   if(o===null)o=Math.round(Math.max(0,n-pc)*100)/100;if(u===null)u=n>0?Math.round(Math.max(0,pc-n)*100)/100:0;
+   W.push([txt(r,'ty'),txt(r,'ry'),no,g,ta,n,o,u,pc,bad])});
+  if(!W.length)continue;
+  /* header details above the table: "LABEL : VALUE" in one cell, or value in the next cell */
+  var T=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[s]],{header:1,raw:false,defval:''}).slice(0,h),
+   G=function(re){for(var i=0;i<T.length;i++)for(var j=0;j<T[i].length;j++){var t=String(T[i][j]).trim(),m=re.exec(t);if(m){var v=t.slice(m[0].length).replace(/^[\s:;-]+/,'');if(v)return v;for(var k=j+1;k<T[i].length;k++){v=String(T[i][k]).replace(/^[\s:;-]+/,'').trim();if(v)return v}}}return ''},
+   sum=function(k){return W.reduce(function(a,w){return a+w[k]},0).toFixed(2)},
+   cnt=function(k){return String(W.filter(function(w){return w[k]>0&&w[5]>0}).length)};
+  var S={W:W,xl:true,pw:0,pnet:null,pul:null,rake:G(/^rake\s*no\.?/i),fois:G(/^(fois\s*)?rake\s*id/i),stn:G(/^weighbridge/i).toUpperCase(),dt:G(/^date( of weighment)?/i),
+   src:G(/^source/i).toUpperCase(),dst:G(/^destination/i).toUpperCase(),prod:G(/^(product|commodity)/i).toUpperCase(),ln:G(/^direction/i),tin:G(/^time\s*in/i),tout:G(/^(drawn\s*out|time\s*out)/i),
+   ow:cnt(6),uw:cnt(7),tot:[sum(8),sum(3),sum(4),sum(5),sum(6),sum(7)]};
+  S.wn=wsWarn(S);return S}
+ return null}
+function xlRead(file,x){
+ wsLoad('READING EXCEL...',40);
+ loadJs(LIB_XLSX).then(function(){return file.arrayBuffer()}).then(function(b){var S=xlParse(XLSX.read(b,{type:'array'}));wsLoad(null);
+  if(!S){wbToast('EXCEL NEEDS COLUMNS: WAGON NO, PCC, NET (OR GROSS AND TARE)');return}
+  window._wsLast={S:S,x:x};wsBtn();wsOpen(x,S)})
+ .catch(function(){wsLoad(null);wbToast('EXCEL NOT READ - CHECK THE FILE AND INTERNET')})}
 function wsAuto(f,x){
  window._wsLast=null;wsBtn();
- if(!/^image\/(jpe?g|png)$/i.test(f.type||'')&&!/[.](jpe?g|png)$/i.test(f.name||'')){wbToast('SHEET VIEW IS AVAILABLE FOR JPG PHOTO ONLY');return}
- wsRead(f,x)}
+ if(/[.](xlsx|xlsm|xls)$/i.test(f.name||'')){xlRead(f,x);return}
+ wbToast('THIS ENTRY HAS A PHOTO - UPLOAD ITS EXCEL SHEET WITH THE XLS BUTTON')}
 function wsRead(file,x){
  wsLoad('LOADING READER...',3);var wk=null;
  loadJs(WS_TESS).then(function(){wsLoad('PREPARING PHOTO...',8);return wsImg(file)}).then(function(cv){
@@ -4286,7 +4321,7 @@ function wsOpen(x,S,saved){
     +'<td><button type=button class=wsed data-i='+i+' title="EDIT WAGON" aria-label="EDIT WAGON '+esc(w[2])+'">'+ico+'</button></td>'};
  var info=[['RAKE NO',nz(S.rake)],['FOIS RAKE ID',nz(S.fois)],['WEIGHBRIDGE',nz(S.stn,x.n)],['DATE',nz(S.dt,x.l)],['SOURCE',nz(S.src,fr[0])],['DESTINATION',nz(S.dst,fr[1])],['PRODUCT',nz(S.prod)],['DIRECTION',nz(S.ln)],['TIME IN',nz(S.tin)],['DRAWN OUT',nz(S.tout)]];
  var th=['WAGON','PCC','GROSS','TARE','NET','O/LOAD','U/LOAD','EDIT'];
- m.innerHTML='<div class=wsh><b>WEIGHMENT SHEET</b><span>'+(saved?'SAVED DATA':'FROM PHOTO')+'</span><button type=button class=wsx aria-label=CLOSE>&#10005;</button></div>'
+ m.innerHTML='<div class=wsh><b>WEIGHMENT SHEET</b><span>'+(saved?'SAVED DATA':S.xl?'FROM EXCEL':'FROM PHOTO')+'</span><button type=button class=wsx aria-label=CLOSE>&#10005;</button></div>'
   +'<div class=wsinf>'+info.map(function(r){return r[0]==='RAKE NO'?'<div><small>RAKE NO (UNIQUE KEY)</small><input class=gin id=wsRk type=text maxlength=10 autocomplete=off value="'+esc(S.rake||'')+'" style="width:100%;font-weight:800;text-transform:uppercase"></div>':'<div><small>'+r[0]+'</small>'+esc(r[1])+'</div>'}).join('')+'</div>'
   +'<div class=wschp><div><b id=wsC0>'+S.W.length+'</b><small>WAGONS</small></div><div><b id=wsC1>'+esc(S.ow)+'</b><small>OVERLOADED</small></div><div><b id=wsC2>'+esc(S.uw)+'</b><small>UNDERLOADED</small></div><div><b id=wsC3>'+esc(S.tot[3])+'</b><small>NET (T)</small></div></div>'
   +'<div class=wslg><span><i class=r></i>OVERLOADED</span><span><i class=g></i>UNDERLOADED</span><span><i class=y></i>BRAKE VAN (BVCM)</span></div>'
