@@ -4872,7 +4872,7 @@ function showStabling(){
  +(adm?'<div class=fld><div class=stl>STATION CODE *</div><select id=sbs class=gin disabled><option value="" selected disabled>LOADING...</option></select></div>':'')
  +'<div class=fld><div class=stl>CUSTOMER CODE *</div><select id=sbc class=gin disabled><option value="" selected disabled>LOADING...</option></select></div>'
  +'<div class=fld><div class=stl>CUSTOMER NAME</div><input id=sbn class=gin type=text readonly tabindex=-1 placeholder="AUTOMATIC"></div>'
- +chgDtHtml('sbf','STABLING FROM DATE *')+chgDtHtml('sbt','STABLING TO DATE *')
+ +chgDtHtml('sba_d','ACCRUAL DATE *')+chgDtHtml('sbf','STABLING FROM DATE *')+chgDtHtml('sbt','STABLING TO DATE *')
  +'<div class=fld><div class=stl>NO. OF DAYS (FROM AND TO DATE BOTH COUNTED)</div><input id=sbd class=gin type=text readonly tabindex=-1 placeholder="AUTOMATIC"></div>'
  +'<div class=fld><div class=stl>NO. OF UNITS / WAGONS (MAX 2 DIGITS) *</div><input id=sbu class=gin type=text inputmode=numeric maxlength=2 autocomplete=off placeholder="E.G. 25"></div>'
  +'<div class=fld><div class=stl>RATE PER DAY / PER UNIT (Rs.)</div><input id=sbr class=gin type=text readonly tabindex=-1 placeholder="AUTOMATIC"></div>'
@@ -4902,6 +4902,8 @@ function showStabling(){
   if(cur.months.length>1)$('sbx').innerHTML='MONTHWISE ENTRIES:<br>'+cur.months.map(function(x){return esc(x.from+' TO '+x.to+' | '+x.days+' DAYS x '+u+' x '+x.rate+' = Rs. '+chgMoney(x.amount))}).join('<br>');
   ready();
  };
+ var today=function(){var n=new Date(),z=function(v){return ('0'+v).slice(-2)};return z(n.getDate())+'/'+z(n.getMonth()+1)+'/'+n.getFullYear()};
+ $('sba_d').value=today();chgDtWire('sba_d',function(){});
  chgDtWire('sbf',calc);chgDtWire('sbt',calc);
  $('sbu').oninput=function(){this.value=this.value.replace(/[^0-9]/g,'').slice(0,2);calc()};
  var custFill=function(){
@@ -4914,16 +4916,22 @@ function showStabling(){
  sel.onchange=function(){var r=rows[+this.value];$('sbn').value=r?r.name:'';eid='';ready()};
  $('sbsub').onclick=function(){
   var c=rows[+sel.value],b=this;if(!cur||!c)return;
+  var acc=$('sba_d').value.trim();if(cpDt(acc)===null){M('ENTER A VALID ACCRUAL DATE (DD/MM/YYYY)',true);return}
   eid=eid||('STB'+Date.now()+Math.floor(Math.random()*1000));
   var list=cur.months,id=eid,n=0,saved=0,skip=0;
   b.disabled=true;
   var next=function(){
    if(n>=list.length){
     if(!saved){M('NOT SAVED - SAME ENTRY ALREADY SAVED',true);ready();return}
-    $('sbclr').onclick();M('SAVED '+saved+' MONTHWISE ENTRIES'+(skip?' | '+skip+' ALREADY SAVED':''));return;
+    var done='SAVED '+saved+' MONTHWISE ENTRIES'+(skip?' | '+skip+' ALREADY SAVED':'');
+    $('sbclr').onclick();M(done);
+    spPost({action:'listStabling'}).then(function(j){
+     var lost=(j.rows||[]).some(function(x){return !x.accrual&&x.station===c.station&&x.code===c.code&&list.some(function(m){return m.from===x.from&&m.to===x.to})});
+     if(lost)M(done+' - BUT ACCRUAL DATE IS NOT STORED IN THE SHEET. APPS SCRIPT NEEDS UPDATE',true);
+    }).catch(function(){});return;
    }
    M('SAVING '+(n+1)+' OF '+list.length+'...');
-   var d={id:id+'-'+n,station:c.station,code:c.code,name:c.name,by:(USER&&USER.email)||''};for(var k in list[n])d[k]=list[n][k];
+   var d={id:id+'-'+n,station:c.station,code:c.code,name:c.name,accrual:acc,by:(USER&&USER.email)||''};for(var k in list[n])d[k]=list[n][k];
    spPost({action:'saveStabling',data:d}).then(function(j){
     if(!j.saved)throw new Error('SRV:NOT SAVED');saved++;n++;next();
    }).catch(function(e){
@@ -4934,7 +4942,7 @@ function showStabling(){
   next();
  };
  $('sbclr').onclick=function(){
-  cur=null;eid='';$('sbsub').disabled=true;if(adm){$('sbs').selectedIndex=0;custFill()}else sel.selectedIndex=0;['sbn','sbf','sbt','sbu','sbd','sbr'].forEach(function(i){$(i).value=''});
+  cur=null;eid='';$('sbsub').disabled=true;if(adm){$('sbs').selectedIndex=0;custFill()}else sel.selectedIndex=0;['sbn','sbf','sbt','sbu','sbd','sbr'].forEach(function(i){$(i).value=''});$('sba_d').value=today();
   $('sbx').textContent='';$('sba').textContent='-';$('sbf2').textContent='';M('');
  };
  M('LOADING...');
