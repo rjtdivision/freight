@@ -812,6 +812,8 @@ em.prov{display:block;font-style:normal;font-size:9px;font-weight:800;letter-spa
 .dc2:active{transform:scale(.99)}
 .dc2 .dch{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;background:linear-gradient(135deg,#0A1F4D,#0F3F82);color:#fff;border-bottom:3px solid var(--c)}
 .dc2 .dch b{font-size:12.5px;letter-spacing:.14em}
+.dc2 .dnm{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;min-width:0}
+.dc2 .dnm i{font-style:normal;font-size:10px;font-weight:900;letter-spacing:.04em;color:#FFD400;white-space:nowrap}
 .dc2 .dch em{font-style:normal;font-size:9.5px;font-weight:800;letter-spacing:.06em;background:rgba(255,255,255,.16);border-radius:999px;padding:2px 9px;white-space:nowrap}
 .dc2 .dbd{display:flex;align-items:center;gap:14px;padding:12px}
 .ring{--p:0;width:92px;height:92px;border-radius:50%;flex:none;position:relative;display:grid;place-items:center;background:conic-gradient(var(--okc) calc(var(--p)*1%),var(--badc) 0)}
@@ -847,6 +849,8 @@ em.prov{display:block;font-style:normal;font-size:9px;font-weight:800;letter-spa
 .stbtabs button{flex:1;min-height:42px;border:1.5px solid var(--ct);border-radius:10px;background:transparent;color:var(--ct);font:inherit;font-size:12px;font-weight:900;letter-spacing:.1em;cursor:pointer}
 .stbtabs button.on{background:#0F3F82;border-color:#0F3F82;color:#fff}
 #stx.cstw{max-height:none;min-width:0;overflow-x:auto;overflow-y:hidden;border:0}
+#stx .cst{border:2px solid #0b2a66}
+#stx .cst td{border:1px solid #0b2a66}
 @media(max-width:380px){.dc2 .dbd{flex-direction:column;align-items:stretch}.ring{margin:0 auto}}
 .wbt{width:100%;border-collapse:collapse}.wbt th,.wbt td{padding:9px 6px;font-size:11px;font-weight:800;text-align:center;border-bottom:1px solid var(--line);white-space:nowrap}.wbt th{font-size:9.5px;letter-spacing:.05em;color:var(--muted)}.wbt tr:last-child td{border-bottom:0}.wbt .ok{color:#2b8a3e}.wbt .bad{color:#E5484D}.wbt small{display:block;font-size:9px;color:var(--muted);font-weight:700}
 /* WEIGHBRIDGE form - 3 tabs, one mobile screen */
@@ -4830,7 +4834,7 @@ function chgDtWire(id,fn){
  pk.onclick=function(){try{this.showPicker()}catch(e){}};
  pk.onchange=function(){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(this.value);if(m){i.value=m[3]+'/'+m[2]+'/'+m[1];fn()}};
 }
-function chgMoney(n){return (Math.round(n*100)/100).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function chgMoney(n){return (Math.round(n*100)/100).toLocaleString('en-IN',{minimumFractionDigits:0,maximumFractionDigits:2})}
 function chgRates(name){return spPost({action:'getChargeRates',charge:name}).then(function(j){return j.rates||[]})}
 // days of [f,t] (both counted) split by the rate that was running on each day
 function chgPeriods(rates,f,t){
@@ -5029,14 +5033,14 @@ function showStablingStmt(){
     os=l.bal;
     if(f!==null&&l.z<f){open=l.bal;return}
     ac+=l.amt;pd+=l.paid;n++;var lg=0;l.pays.forEach(function(p){lg+=+p.p.gst||0});gs+=lg;
-    var x=l.x,d=new Date(l.f),mn=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'][d.getUTCMonth()]+'-'+String(d.getUTCFullYear()).slice(2);
-    h+='<tr class=ed data-k="'+esc(k)+'">'+td([mn,x?esc(x.from):'--',x?esc(x.to):'--',x?esc(x.days):'--',x?esc(x.rate):'--',x?esc(x.units):'--',chgMoney(l.amt),chgMoney(l.paid),stbRs(lg),l.pays.map(function(p){return esc(p.p.date)}).join('<br>')||'---',money(l.bal)])+'<td class='+l.c+'>'+l.st+'</td></tr>';
+    var x=l.x;
+    h+='<tr class=ed data-k="'+esc(k)+'">'+td([x&&x.accrual?esc(x.accrual):'---',x?esc(x.from):'--',x?esc(x.to):'--',x?esc(x.days):'--',x?esc(x.rate):'--',x?esc(x.units):'--',chgMoney(l.amt),chgMoney(l.paid),stbRs(lg),l.pays.map(function(p){return esc(p.p.date)}).join('<br>')||'---',money(l.bal)])+'<td class='+l.c+'>'+l.st+'</td></tr>';
    });
    if(f!==null)h=foot(10,'OPENING BALANCE',money(open))+h;
    
    h+='<tr>'+'<td colspan=6><b>TOTAL</b></td>'+td(['<b>'+chgMoney(ac)+'</b>','<b>'+chgMoney(pd)+'</b>','<b>'+stbRs(gs)+'</b>','--','<b>'+money(os)+'</b>',''])+'</tr>';
    var last=L.length?L[L.length-1].z:0,upto=last?new Date(last).toISOString().slice(0,10).split('-').reverse().join('/'):'';
-   $('stx').innerHTML='<div class=umsg style="text-align:center">A MONTHWISE STATEMENT SHOWING - STABLING CHARGE OF PARTY M/s. '+esc(k.split(' | ')[1])+' AT '+esc(k.split(' | ')[0])+' STATION'+(upto?' (UPTO '+upto+')':'')+'</div>'+table('<tr><th rowspan=2>MONTH</th><th rowspan=2>FROM DATE</th><th rowspan=2>TO DATE</th><th rowspan=2>DAYS</th><th rowspan=2>RATE<br><span style="font-size:7px;font-weight:600">PER UNIT</span></th><th rowspan=2>UNIT</th><th rowspan=2>CHARGE ACCRUED</th><th colspan=3>PAYMENT DETAILS</th><th rowspan=2>CHARGE O/S</th><th rowspan=2>PAYMENT STATUS</th></tr><tr><th>AMOUNT</th><th>G.S.T.</th><th>DATE</th></tr>',h);
+   $('stx').innerHTML='<div class=umsg style="text-align:center">A MONTHWISE STATEMENT SHOWING - STABLING CHARGE OF PARTY M/s. '+esc(k.split(' | ')[1])+' AT '+esc(k.split(' | ')[0])+' STATION'+(upto?' (UPTO '+upto+')':'')+'</div>'+table('<tr><th rowspan=2>ACCRUAL DATE</th><th rowspan=2>FROM DATE</th><th rowspan=2>TO DATE</th><th rowspan=2>DAYS</th><th rowspan=2>RATE<br><span style="font-size:7px;font-weight:600">PER UNIT</span></th><th rowspan=2>UNIT</th><th rowspan=2>CHARGE ACCRUED</th><th colspan=3>PAYMENT DETAILS</th><th rowspan=2>CHARGE O/S</th><th rowspan=2>PAYMENT STATUS</th></tr><tr><th>AMOUNT</th><th>G.S.T.</th><th>DATE</th></tr>',h);
    M('CUSTOMER '+k.split(' | ')[1]+' | STATION '+k.split(' | ')[0]+' | '+n+' ROWS | OUTSTANDING Rs. '+money(os));
   }
   Array.prototype.forEach.call($('stx').querySelectorAll('tr.ed'),function(e){e.onclick=function(){var q=e.getAttribute('data-k');if($('stc').value)ask(q);else{$('stc').value=q;draw()}}});
@@ -6963,8 +6967,8 @@ function dashBody(D){
  if(D.od){h+='<div class="dmsg err">PAYMENT FIGURES NEED THE LATEST APPS SCRIPT - DEPLOY THE NEW VERSION</div>';return h}
  h+='<div class=dcards>'+DTY.map(function(t){
   var o=D.T[t],pct=o.amt>0?Math.round(o.paid/o.amt*100):0,tags='';
-  if(t==='STB'&&!DASH.stb)return '<div class=dc2 data-go="FIGURES|sts" style="--c:'+DCOL[t]+'"><div class=dch><b>'+DNAME[t]+'</b><em>'+(DASH.stbErr?'NOT LOADED':'LOADING')+'</em></div><div class=dup>'+esc(DASH.stbErr||'LOADING...')+'</div></div>';
-  if(!DGO[t]&&!o.cnt)return '<div class="dc2 up" style="--c:'+DCOL[t]+'"><div class=dch><b>'+DNAME[t]+'</b><em>UNDER PROCESS</em></div><div class=dup>UNDER PROCESS</div></div>';
+  if(t==='STB'&&!DASH.stb)return '<div class=dc2 data-go="FIGURES|sts" style="--c:'+DCOL[t]+'"><div class=dch><span class=dnm><b>'+DNAME[t]+'</b><i>'+(D.fy||'ALL YEARS')+'</i></span><em>'+(DASH.stbErr?'NOT LOADED':'LOADING')+'</em></div><div class=dup>'+esc(DASH.stbErr||'LOADING...')+'</div></div>';
+  if(!DGO[t]&&!o.cnt)return '<div class="dc2 up" style="--c:'+DCOL[t]+'"><div class=dch><span class=dnm><b>'+DNAME[t]+'</b><i>'+(D.fy||'ALL YEARS')+'</i></span><em>UNDER PROCESS</em></div><div class=dup>UNDER PROCESS</div></div>';
   if(!o.cnt)tags='<em class="ptag na">NO ENTRIES</em>';
   else{
    tags+=o.no?'<em class="ptag out" data-hv="out|'+t+'">'+o.no+' OUTSTANDING</em>':'<em class="ptag paid">ALL PAID</em>';
@@ -6972,7 +6976,7 @@ function dashBody(D){
    if(t==='STB'&&DASH.stbErr)tags+='<em class="ptag na">OLD DATA - REFRESH FAILED</em>';
    if(t==='SHT')tags+=o.nr?'<em class="ptag off">'+o.nr+' NOT RAISED IN SYSTEM</em>':'<em class="ptag on">ALL RAISED IN SYSTEM</em>';
   }
-  return '<div class=dc2'+(DGO[t]?' data-go="FIGURES|'+DGO[t]+'" data-fy="'+(D.fyv||'')+'"':'')+' style="--c:'+DCOL[t]+'"><div class=dch><b>'+DNAME[t]+'</b><em>'+o.cnt+' ENTRIES</em></div>'
+  return '<div class=dc2'+(DGO[t]?' data-go="FIGURES|'+DGO[t]+'" data-fy="'+(D.fyv||'')+'"':'')+' style="--c:'+DCOL[t]+'"><div class=dch><span class=dnm><b>'+DNAME[t]+'</b><i>'+(D.fy||'ALL YEARS')+'</i></span><em>'+o.cnt+' ENTRIES</em></div>'
    +'<div class=dbd><div class="ring'+(o.amt>0?'':' none')+'" style="--p:'+pct+'"><span>'+(o.amt>0?pct+'%':'--')+'<small>PAID</small></span></div>'
    +'<div class=dnum><div><span>TOTAL</span><b>Rs. '+fmtRs(o.amt)+'</b></div><div class=p><span>PAID</span><b>Rs. '+fmtRs(o.paid)+'</b></div><div class=o data-hv="out|'+t+'"><span>OUTSTANDING</span><b>Rs. '+fmtRs(o.out)+'</b></div></div></div>'
    +'<div class=dfoot>'+tags+'</div></div>';
