@@ -897,6 +897,7 @@ em.prov{display:block;font-style:normal;font-size:9px;font-weight:800;letter-spa
 .wsb.has{background:#2b8a3e;border-color:#2b8a3e;color:#fff}
 .wsadj{border:1.5px solid var(--cyan);background:transparent;color:var(--text);border-radius:8px;padding:4px 7px;cursor:pointer;line-height:0}
 .wsadj svg{width:16px;height:16px}
+.wsadj.done{background:#2b8a3e;border-color:#2b8a3e;color:#fff}
 #wsx{position:fixed;inset:0;z-index:9000;background:rgba(4,14,40,.6);display:flex;align-items:center;justify-content:center;padding:8px}
 #wsx .wsxc{background:var(--surface);color:var(--text);width:100%;max-width:900px;max-height:100%;display:flex;flex-direction:column;gap:8px;border-radius:14px;padding:10px;min-width:0}
 #wsx .wsxh{display:flex;justify-content:space-between;align-items:center;gap:8px}
@@ -1050,6 +1051,14 @@ em.prov{display:block;font-style:normal;font-size:9px;font-weight:800;letter-spa
 #ermm .ermbtn .ermok{background:#0A1F4D;border-color:#0A1F4D;color:#fff}
 .wbv .ermb{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;padding:0;border:0;border-radius:7px;background:#E2574C;color:#fff;cursor:pointer}
 .wbv .ermb svg{width:17px;height:17px}
+.wbv .ermb.jrb{background:#0A6FD8}
+.wbv table.rpt{width:100%;table-layout:auto}
+.wbv table.rpt th{position:static;border:1px solid rgba(255,255,255,.25)}
+.wbv table.rpt th,.wbv table.rpt td{text-align:center;padding:6px 3px}
+.wbv table.rpt th{font-size:11px;font-weight:900;letter-spacing:.03em}
+.wbv table.rpt td,.wbv table.rpt td:first-child{font-size:14px;font-weight:900;letter-spacing:0;line-height:1.3;border:1px solid var(--line);vertical-align:middle;white-space:normal;word-break:normal}
+.wbv table.rpt td small{font-size:11px;font-weight:800}
+@media(max-width:600px){.wbv table.rpt th{font-size:9px;letter-spacing:0;padding:5px 1px}.wbv table.rpt td,.wbv table.rpt td:first-child{font-size:12px;padding:6px 1px}.wbv table.rpt td small{font-size:9.5px}.wbv table.rpt .ermb{width:24px;height:24px}}
 #wsm{position:fixed;inset:0;z-index:40;background:var(--bg);color:var(--text);display:flex;flex-direction:column}
 #wsm .wsh{display:flex;align-items:center;gap:8px;padding:10px 12px;background:#0A1F4D;color:#fff;border-bottom:3px solid #00C2E8}
 #wsm .wsh b{flex:1;font-size:13px;letter-spacing:.12em}
@@ -1200,6 +1209,28 @@ em.prov{display:block;font-style:normal;font-size:9px;font-weight:800;letter-spa
 .wbv table.c9 a.wbi{margin:0}
 @media(max-width:480px){.wbv table.c9 th{font-size:6.5px;padding:6px 0;letter-spacing:-.01em}.wbv table.c9 td{font-size:8.5px;padding:5px 1px;letter-spacing:-.02em}.wbv table.c9 td:first-child{font-size:9px}.wbv table.c9 td small{font-size:7.5px}.wbv table.c9 a.wbi svg{width:20px;height:20px}}
 @media(max-width:480px){.wbv table{min-width:0}.wbv table.c7 th{font-size:7px;padding:6px 0}.wbv table.c7 td{font-size:9px;padding:5px 1px;letter-spacing:-.01em}.wbv table.c7 td:first-child{font-size:9.5px}.wbv table.c7 td small{font-size:8px}.wbv table.c7 td:nth-child(2){white-space:nowrap}}
+#wsx .wsad{position:relative;min-height:44px}
+#wsx #wsaSum{position:absolute;left:12px;top:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 10px;border:2px solid #00A0C8;border-radius:10px;background:var(--surface);color:var(--text);font:900 9px inherit;font-family:inherit;cursor:pointer}
+#wsx #wsaSum[hidden]{display:none}#wsaSum svg{width:22px;height:22px}
+#wsum{position:fixed;inset:0;z-index:9500;background:rgba(4,14,40,.6);display:flex;align-items:center;justify-content:center;padding:6px}
+#wsum .smc{background:var(--surface);color:var(--text);border-radius:12px;border-top:4px solid #00C2E8;padding:8px 6px;width:100%;max-width:460px;max-height:100%;overflow:auto;box-sizing:border-box}
+#wsum .smh{display:flex;justify-content:space-between;align-items:center;font-size:12px;letter-spacing:.08em}
+#wsum .smh button{width:30px;height:30px;border:0;border-radius:50%;background:#0A1F4D;color:#fff;cursor:pointer}
+#wsum .sms{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:5px;align-items:start;margin-top:6px}
+#wsum h4{margin:0;padding:4px 2px;text-align:center;font-size:10.5px;color:#fff;border-radius:6px 6px 0 0}
+#wsum h4 small{display:block;font-size:10px;font-weight:800}
+#wsum .su h4{background:#8a4b08}#wsum .sl h4{background:#14633a}
+#wsum table{width:100%;border-collapse:collapse;font-size:11px;line-height:1.25;font-weight:700;text-align:center;font-variant-numeric:tabular-nums}
+#wsum th,#wsum td{border:1px solid var(--line);padding:2px 1px}
+#wsum th{font-size:9px}#wsum td.q{font-size:12px;font-weight:900}
+#wsum p{margin:6px 0 0;text-align:center;font-size:11px;font-weight:900;color:#d92d20}
+@media(max-width:600px){#wsx .wsad{padding-left:76px}#wsx #wsaSum{left:4px}}
+#wsx #wsaRm{flex:none;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--text);font-size:12.5px;font-weight:700;line-height:1.45;text-align:left}
+#wsx #wsaRm[hidden]{display:none}
+#wsaRm>div{padding:6px 12px}
+#wsaRm>div+div{border-top:1px solid var(--line)}
+#wsaRm b{font-weight:900}
+@media(max-width:600px){#wsx #wsaRm{font-size:11px}#wsaRm>div{padding:5px 8px}}
 </style>
 <style>.mrk{padding:6px 12px;font-size:8.4px;font-weight:400;line-height:1.4;text-transform:uppercase;background:#fff8e1;color:#7a4b00;border-top:1px solid #f0d58a}.mrk div+div{margin-top:4px}</style>
 <style>#dhv{position:fixed;z-index:9999;max-width:min(430px,92vw);max-height:62vh;overflow:auto;background:var(--surface,#fff);color:var(--ink,#0a1f4d);border:1px solid var(--line,#cfd8e6);border-radius:12px;box-shadow:0 10px 28px rgba(0,40,100,.28);padding:10px 12px;font-size:11px;line-height:1.35}
@@ -1218,15 +1249,6 @@ em.prov{display:block;font-style:normal;font-size:9px;font-weight:800;letter-spa
 @keyframes dmq{to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.dmq{overflow-x:auto}.mqt{animation:none}}</style>
 <style>
-#dtp{position:fixed;inset:0;z-index:99999;background:rgba(4,12,36,.65);display:flex;align-items:center;justify-content:center;padding:12px}
-#dtp .dtc{background:#fff;color:#0A1F4D;border-radius:16px;padding:18px;width:100%;max-width:420px;max-height:100%;overflow:auto;box-sizing:border-box}
-#dtp small{display:block;opacity:.7}#dtp h4{margin:14px 0 6px}
-#dtp .dtr,#dtp .dtf{display:flex;gap:10px}#dtp label{flex:1;min-width:0;font-size:11px;font-weight:700}
-#dtp input{display:block;width:100%;box-sizing:border-box;margin-top:4px;padding:10px;font:700 16px inherit;font-family:inherit;border:1.5px solid #00A0C8;border-radius:10px;background:#fff;color:#0A1F4D;text-align:center}
-#dtp .dtot{margin-top:16px;text-align:center;background:#DDF6FC;border-radius:12px;padding:10px;font-size:12px;font-weight:700}
-#dtp strong{display:block;font-size:28px}#dtp p{color:#B3261E;font-weight:700;font-size:12px;min-height:16px;margin:8px 0}
-#dtp button{flex:1;height:48px;border-radius:12px;border:1.5px solid #0A1F4D;background:#fff;color:#0A1F4D;font-weight:800;font-family:inherit}
-#dtp #dts{background:#00C2E8;border-color:#00C2E8}
 </style>
 </head>
 <body>
@@ -1457,6 +1479,18 @@ function wbWghTable(W,memo){
   var ic='<svg viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2 stroke-linecap=round stroke-linejoin=round aria-hidden=true><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h6M9 17h6"></path></svg>';
   h=h.replace(/width:([\d.]+)%/g,function(a,n){return 'width:'+(n*0.91).toFixed(2)+'%'}).replace('</th></tr></thead>','</th><th style="width:9%">MEMO</th></tr></thead>').replace('colspan=9','colspan=10');
   return h.replace(/<tr data-i="(\d+)">([\s\S]*?)<\/tr>/g,function(a,i,c){return '<tr>'+c+'<td><button type=button class=ermb data-i="'+i+'" title="PLACEMENT / RELEASE MEMO" aria-label="PLACEMENT / RELEASE MEMO">'+ic+'</button></td></tr>'})}
+/* REPORT tab table. sm = {k: bag weight in kg (0 = loose), l: loaded T, o: off loaded T} from the saved adjustment */
+function wbRptTable(L){
+ var pdf='<svg viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=1.8 stroke-linejoin=round aria-hidden=true><path d="M6 2h9l4 4v16H6zM15 2v4h4"/><text x=12.500 y=17.500 text-anchor=middle font-size=6.500 font-weight=900 fill=currentColor stroke=none>PDF</text></svg>';
+ var pair=function(x,key){
+  var m=x.sm;if(!m)return '<td>--</td><td>--</td>';
+  var t=+m[key]||0;if(!t)return '<td colspan=2>NIL</td>';
+  return '<td>'+(m.k>0?Math.round(t*1000/m.k*100)/100:'--')+'</td><td>'+t.toFixed(2)+'</td>'};
+ var btn=function(cls,i,title){return '<td><button type=button class="'+cls+'" data-i='+i+' title="'+title+'" aria-label="'+title+'">'+pdf+'</button></td>'};
+ return '<table class=rpt><thead><tr><th rowspan=2>STN.</th><th rowspan=2>FROM &amp;<br>TO STN.</th><th rowspan=2>WAG&shy;ONS</th><th colspan=2>ADJUSTMENT</th><th colspan=2>OFF LOAD</th><th rowspan=2>DET.<br>HRS.</th><th rowspan=2>RELEASE<br>MEMO</th><th rowspan=2>JOINT<br>REPORT</th></tr><tr><th>BAGS</th><th>WEIGHT</th><th>BAGS</th><th>WEIGHT</th></tr></thead><tbody>'
+  +(L.map(function(x,i){return '<tr><td>'+esc(x.n)+'</td><td>'+esc(x.r||'--')+'</td><td>'+esc(x.tw||'--')+'</td>'+pair(x,'l')+pair(x,'o')
+   +'<td>'+(x.dh?esc(x.dh)+(x.dm?'<small>'+esc(x.dm)+'</small>':''):'--')+'</td>'+btn('ermb',i,'RELEASE MEMO')+btn('ermb jrb',i,'JOINT REPORT')+'</tr>'}).join('')||'<tr><td colspan=10>NO WEIGHBRIDGE DATA YET</td></tr>')+'</tbody></table>';
+}
 function wbViewDraw(){
  var el=document.getElementById('wbv');if(!el)return;
  var td=new Date();td.setHours(0,0,0,0);var S=wbStat(),now=new Date(),body='';
@@ -1599,33 +1633,36 @@ function detCalc(d1,t1,d2,t2){
  return{hm:p(Math.floor(n/60))+':'+p(n%60),hrs:Math.ceil(n/60)}
 }
 function detAsk(x){
- var o=document.createElement('div');o.id='dtp';
- var inp=function(id,l,v,ph,max){return '<label>'+l+'<input id='+id+' value="'+esc(v)+'" placeholder="'+ph+'" maxlength='+max+' inputmode=numeric autocomplete=off></label>'};
- var sec=function(t,p,d,tm){return '<h4>'+t+'</h4><div class=dtr>'+inp(p+'d','DATE',wbDt(d)?d:x.l,'DD/MM/YYYY',10)+inp(p+'t','TIME (24 HRS)',/^\d\d:\d\d$/.test(tm||'')?tm:'','HH:MM',5)+'</div>'};
- o.innerHTML='<div class=dtc role=dialog aria-modal=true aria-label="DETENTION"><b>DETENTION</b><small>'+esc(x.n)+' | '+esc(x.l)+' | '+esc(x.r||'')+'</small>'
-  +sec('PLACEMENT','dtp',x.d1,x.t1)+sec('RELEASE','dtr',x.d2,x.t2)
-  +'<div class=dtot>TOTAL DETENTION<strong id=dtv>--</strong><span id=dth></span></div><p id=dtm role=status></p>'
-  +'<div class=dtf><button type=button id=dtx>CLOSE</button><button type=button id=dts>SAVE</button></div></div>';
- document.body.appendChild(o);
+ var o=document.getElementById('tcf');
+ if(!o){o=document.createElement('div');o.id='tcf';document.body.appendChild(o)}
+ var ip=function(i,ph,ml,v){return '<input id='+i+' class=gin type=text inputmode=numeric maxlength='+ml+' autocomplete=off placeholder="'+ph+'" value="'+esc(v)+'">'};
+ var pair=function(p,d,tm){return ip(p+'d','DD/MM/YYYY',10,wbDt(d)?d:x.l)+ip(p+'t','HH:MM',5,/^\d\d:\d\d$/.test(tm||'')?tm:'')};
+ o.innerHTML='<div class=dc role=dialog aria-modal=true aria-labelledby=dtT><h3 id=dtT>DETENTION DETAILS</h3><p>'+esc(x.n)+' | '+esc(x.l)+' | '+esc(x.r||'')+'</p>'
+  +'<div class=smg><b>PLACEMENT DATE &amp; TIME</b>'+pair('dtp',x.d1,x.t1)+'<b>RELEASE DATE &amp; TIME</b>'+pair('dtr',x.d2,x.t2)+'</div>'
+  +'<p>TOTAL DETENTION: <span id=dtv>--</span> <span id=dth></span></p><div id=dtm class=umsg role=status></div>'
+  +'<div class=urow><button type=button class=gbtn id=dtx>CANCEL</button><button type=button class="gbtn pri" id=dts>OK</button></div></div>';
+ o.style.zIndex=99999;o.hidden=false;o.onclick=null;
+ var close=function(){o.hidden=true;o.style.zIndex='';o.innerHTML=''};
  var q=function(c){return o.querySelector(c)},val=function(i){return q('#'+i).value};
  var get=function(){return detCalc(val('dtpd'),val('dtpt'),val('dtrd'),val('dtrt'))};
- var show=function(){var r=get();q('#dtv').textContent=r?r.hrs+' HRS':'--';q('#dth').textContent=r?'ACTUAL '+r.hm:'';q('#dtm').textContent=''};
- o.addEventListener('input',function(e){
+ var msg=function(t,err){q('#dtm').textContent=t;q('#dtm').className='umsg'+(err?' err':'')};
+ var show=function(){var r=get();q('#dtv').textContent=r?r.hrs+' HRS':'--';q('#dth').textContent=r?'ACTUAL '+r.hm:'';msg('')};
+ o.firstChild.addEventListener('input',function(e){
   var el=e.target,date=el.id.slice(-1)==='d',v=el.value.replace(/\D/g,'').slice(0,date?8:4);
   el.value=date?v.replace(/^(\d{2})(\d)/,'$1/$2').replace(/^(\d{2}\/\d{2})(\d)/,'$1/$2'):v.replace(/^(\d{2})(\d)/,'$1:$2');
   show()});
- q('#dtx').onclick=function(){o.remove()};
+ q('#dtx').onclick=close;
  q('#dts').onclick=function(){
   var b=this,r=get();
-  if(!r){q('#dtm').textContent='ENTER VALID DATE AND TIME. RELEASE MUST BE AFTER PLACEMENT.';return}
-  b.disabled=true;q('#dtm').textContent='SAVING...';
+  if(!r){msg('ENTER VALID DATE AND TIME. RELEASE MUST BE AFTER PLACEMENT.',true);return}
+  b.disabled=true;msg('SAVING...');
   var d={action:'detention',station:x.n,id:x.id,lu:x.lu||'',detFromDate:val('dtpd'),detFromTime:val('dtpt'),detToDate:val('dtrd'),detToTime:val('dtrt'),detention:r.hm,roundHrs:r.hrs};
   fetch(WB_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)})
   .then(function(z){return z.json()}).then(function(j){
    if(!j||!j.ok)throw new Error((j&&j.error)||'SAVE FAILED');
    x.d1=d.detFromDate;x.t1=d.detFromTime;x.d2=d.detToDate;x.t2=d.detToTime;x.dm=r.hm;x.dh=String(r.hrs);
-   o.remove();wbToast('DETENTION SAVED');wbLoad();
-  }).catch(function(e){b.disabled=false;q('#dtm').textContent='NOT SAVED - '+String(e&&e.message||e).toUpperCase()});
+   close();wbToast('DETENTION SAVED');wbLoad();
+  }).catch(function(e){b.disabled=false;msg('NOT SAVED - '+String(e&&e.message||e).toUpperCase(),true)});
  };
  show();
 }
@@ -1633,14 +1670,39 @@ function wshAdj(x){
  wshClose();
  var o=document.createElement('div');o.id='wsx';o.className='adj';
  o.innerHTML='<div class=wsxc role=dialog aria-modal=true aria-label="ADJUSTMENT / OFF LOAD"><div class=wsxh><div><b>ADJUSTMENT / OFF LOAD</b><small>'+esc(x.n)+' | '+esc(x.l)+' | '+esc(x.r||'')+'</small></div><button type=button id=wsxX aria-label=CLOSE>&#10005;</button></div>'
-  +'<div class=wsad><span class=wsseg><label><input type=radio name=wsam value=loose checked><span>LOOSE</span></label><label><input type=radio name=wsam value=bag><span>BAG</span></label></span><span class=wsbw hidden>1 BAG WEIGHT <input id=wsaKg value=50 inputmode=decimal maxlength=6 autocomplete=off aria-label="1 BAG WEIGHT IN KG"> K.G.</span></div>'
+  +'<div class=wsad><button type=button id=wsaSum hidden title="LOADING SUMMARY" aria-label="LOADING SUMMARY"><svg viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2 stroke-linecap=round stroke-linejoin=round aria-hidden=true><path d="M9 4h6v3H9zM9 5.500H6V21h12V5.500h-3M9 12h6M9 16h6"/></svg><span>SUMMARY</span></button><span class=wsseg><label><input type=radio name=wsam value=loose><span>LOOSE</span></label><label><input type=radio name=wsam value=bag checked><span>BAG</span></label></span><span class=wsbw>1 BAG WEIGHT <input id=wsaKg value=50 inputmode=decimal maxlength=6 autocomplete=off aria-label="1 BAG WEIGHT IN KG"> K.G.</span></div>'
   +'<div class=wssum hidden><div id=wsaSt><small>STATUS</small><b></b></div><div id=wsaOv><small>OVER LOAD WAGONS</small><b></b></div><div id=wsaBal><small></small><b></b></div></div>'
-  +'<div id=wsxI role=status>LOADING SAVED SHEET...</div><div class=wsxw></div>'
+  +'<div id=wsxI role=status>LOADING SAVED SHEET...</div><div id=wsaRm hidden></div><div class=wsxw></div>'
   +'<div class=wsxf><button type=button class=gbtn id=wsaC>CLOSE</button><button type=button class="gbtn pri" id=wsaS hidden>SAVE</button></div></div>';
  document.body.appendChild(o);
  var q=function(c){return o.querySelector(c)},msg=q('#wsxI'),box=q('.wsxw'),saveB=q('#wsaS'),S=null,rows=[],vals=[],bag=false,tol=null,dirty=false,busy=false,auto={},show=false; /* show: loading suggestions, eye closed on opening */
  var eye=function(on){return '<svg viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2 stroke-linecap=round stroke-linejoin=round aria-hidden=true><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx=12 cy=12 r=3 />'+(on?'':'<path d="M4 4l16 16"/>')+'</svg>'};
  var groups=['load','unload','off'];
+ var sumB=o.querySelector('#wsaSum');
+ /* temporary loading summary: built from the sheet on every click, never saved. SR = original sheet row */
+ var sumOpen=function(){
+  var k=bag?kg():null,un=[],sp=[],tu=0,ts=0,bu=0,bs=0;
+  rows.forEach(function(a,r){
+   if(r===rows.length-1)return;
+   var v=vals[r]||{},net=wshNum(a[6]),pcc=wshNum(a[3]);if(net===null||pcc===null)return;
+   var done=(wshNum(v.unload)||0)+(wshNum(v.off)||0),need=r3(Math.max(excess(a),done));
+   if(need>0){var b=k?Math.ceil(need*1000/k-1e-6):0;un.push([r+1,a[2],b,need]);tu+=need;bu+=b;return}
+   var room=r3(pcc-net-(wshNum(v.load)||0));
+   if(room>0){var c=k?Math.floor(room*1000/k+1e-6):0;sp.push([r+1,a[2],c,room]);ts+=room;bs+=c}
+  });
+  sp.sort(function(x,y){return y[3]-x[3]||x[0]-y[0]});
+  var side=function(cls,title,list,b,t){
+   return '<section class='+cls+'><h4>'+title+' ('+list.length+')<small>'+(k?b+' BAGS / ':'')+f2(t)+' T</small></h4><table><thead><tr><th>SR.</th><th>WAGON NO.</th><th>'+(k?'BAGS':'TONNES')+'</th></tr></thead><tbody>'
+    +(list.map(function(x){return '<tr><td>'+x[0]+'</td><td>'+esc(x[1])+'</td><td class=q>'+(k?x[2]:f2(x[3]))+'</td></tr>'}).join('')||'<tr><td colspan=3>NO WAGON</td></tr>')
+    +'</tbody></table></section>'};
+  var p=document.createElement('div');p.id='wsum';
+  p.innerHTML='<div class=smc role=dialog aria-modal=true aria-label="LOADING SUMMARY"><div class=smh><b>LOADING SUMMARY</b><button type=button aria-label=CLOSE>&#10005;</button></div><div class=sms>'
+   +side('su','UNLOAD FROM',un,bu,tu)+side('sl','SPACE TO LOAD',sp,bs,ts)+'</div>'
+   +(r3(tu-ts)>0?'<p>SPACE IS SHORT BY '+f2(tu-ts)+' T</p>':'')+'</div>';
+  p.onclick=function(e){if(e.target===p||e.target.closest('button'))p.remove()};
+  o.appendChild(p);
+ };
+ sumB.onclick=sumOpen;
  var f2=function(v){return (Math.round(v*100)/100).toFixed(2)},r3=function(v){return Math.round(v*1000)/1000};
  var kg=function(){var v=wshNum(q('#wsaKg').value);return v>0?v:null};
  var bags=function(w){var t=wshNum(w),k=kg();return t===null||t<0||!k?'':String(Math.round(t*1000/k*100)/100)};
@@ -1684,8 +1746,20 @@ function wshAdj(x){
   if(!done)say(bal>0?amt+' STILL TO BE LOADED IN OTHER WAGONS':amt+' EXTRA LOADED - REDUCE LOADED OR ADD UNLOADED',true);
   else if(bad)say('CHECK THE RED BOXES',true);
   else if(wrong)say(wrong+' WAGON(S) PENDING - ADJUST OR OFFLOAD THE EXTRA WEIGHT',true);
-  else say(dirty?'ALL WAGONS OK - PRESS SAVE':'ALL WAGONS OK',false);
+  else say('',false);
   saveB.hidden=!ready;
+  /* two line remarks, shown once every wagon is OK and balanced */
+  var rm=q('#wsaRm');rm.hidden=!ready;
+  if(ready){
+   var part=function(word,key,wg){
+    var w=0;rows.forEach(function(a,r){if(r<rows.length-1&&wshNum((vals[r]||{})[key])>0)w++});
+    var t=r3(T[key]);if(t%1===0)t=t.toFixed(1);
+    return w?'('+word+' '+w+' '+wg+' '+(bag&&kg()?Math.round(T[key+'B']*100)/100+' BAGS ':'')+t+' T)':''};
+   var line=function(label,text){return '<div><b>'+label+' :</b> '+(text?text+' IN YARD / GOODS SHED.':'NIL')+'</div>'};
+   rm.innerHTML=line('LOAD ADJUSTMENT',[part('UNLOADED','unload','WGNS.'),part('LOADED','load','WGNS.')].filter(Boolean).join(' '))
+    +line('OFF LOAD',part('UNLOADED','off','WAGONS'));
+  }
+  sumB.hidden=done&&!wrong;
  };
  var check=function(e){var t=e.value.trim(),ok=wshNum(t)!==null&&wshNum(t)>=0;e.classList.toggle('bad',!!t&&!ok)};
  var draw=function(){
@@ -1731,7 +1805,7 @@ function wshAdj(x){
     return get(); /* read back to make sure the adjustment was stored */
    }).then(function(back){
     if(!back.adj||JSON.stringify(back.adj)!==JSON.stringify(adj))throw new Error('GOOGLE SHEET DID NOT KEEP THE ADJUSTMENT DATA');
-    S=back;dirty=false;say('ADJUSTMENT SAVED TO GOOGLE SHEET');wbToast('ADJUSTMENT SAVED');if(o.isConnected)detAsk(x);
+    S=back;dirty=false;x.aj=1;x.sm={k:adj.mode==='bag'?adj.kg:0,l:0,o:0};adj.vals.forEach(function(v){x.sm.l+=wshNum(v.load)||0;x.sm.o+=wshNum(v.off)||0});if(window._wbRpt)window._wbRpt();say('ADJUSTMENT SAVED TO GOOGLE SHEET');wbToast('ADJUSTMENT SAVED');if(o.isConnected)detAsk(x);
    }).catch(function(e){say('NOT SAVED - '+String(e&&e.message||e).slice(0,80).toUpperCase(),true)})
    .then(function(){busy=false;saveB.disabled=false});
  };
@@ -1744,7 +1818,7 @@ function wshAdj(x){
   var a=d.adj;
   if(a){vals=(a.vals||[]).map(function(v){return Object.assign({},v)});if(a.kg)q('#wsaKg').value=a.kg}
   else rows.forEach(function(row,r){var e=r<rows.length-1?excess(row):0;if(e>0){vals[r]={unload:f2(e)};auto[r]=1}}); /* new adjustment: fill the over load in UNLOADED */
-  q('.wssum').hidden=false;setMode(!!a&&a.mode==='bag');
+  q('.wssum').hidden=false;setMode(true);
  }).catch(fail);
 }
 function showWeighbridge(){
@@ -1816,16 +1890,16 @@ function showWeighbridge(){
    var L=wbWghList().filter(function(x){var d=wbDt(x.l);return (!n||x.n===n)&&(!a||(d&&d>=a))&&(!b||(d&&d<=b))});
    L.forEach(function(x){tw+=+x.tw||0});rptList=L;
    $('wrSum').textContent=(n||'ALL STATIONS')+' | WEIGHMENTS: '+L.length+' | TOTAL WGNS: '+tw+(L.length?'':'');
-   $('wrBody').innerHTML=wbWghTable(L,true)};
+   $('wrBody').innerHTML=wbRptTable(L)};
  var waL=[],waDraw=function(){var B=$('waBody');if(!B)return;
    var n=$('wbN').value.trim().toUpperCase();
    var L=WB_LOG.filter(function(x){return !n||x.n===n}).sort(function(a,b){return (wbDt(b.l)||0)-(wbDt(a.l)||0)});
    waL=L;$('waSum').textContent=(n||'ALL STATIONS')+' | ENTRIES: '+L.length;
    B.innerHTML='<table class=c7><thead><tr><th style="width:18%">DATE OF<br>WEIGHMENT</th><th style="width:17%">WEIGHMENT<br>AT STATION</th><th style="width:12%">FROM<br>STATION</th><th style="width:12%">TO<br>STATION</th><th style="width:11%">NO. OF<br>WAGONS</th><th style="width:16%">WEIGHMENT<br>SHEET</th><th style="width:14%">ADJ. /<br>OFF LOAD</th></tr></thead><tbody>'
-    +(L.map(function(x,i){var r=String(x.r||'').split(' - ');return '<tr><td>'+esc(x.l||'--')+'</td><td>'+esc(x.n)+'</td><td>'+esc(r[0]||'--')+'</td><td>'+esc(r[1]||'--')+'</td><td>'+esc(x.tw||'--')+'</td><td><button type=button class="wsb'+(x.oc?' has':'')+'" data-i='+i+'>'+(x.oc?'OPEN':'ADD')+'</button></td><td>'+(x.oc?'<button type=button class=wsadj data-i='+i+' title="ADJUSTMENT / OFF LOAD" aria-label="ADJUSTMENT / OFF LOAD"><svg viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2 stroke-linecap=round stroke-linejoin=round aria-hidden=true><path d="M7 4v13m0 0-3-3m3 3 3-3M17 20V7m0 0-3 3m3-3 3 3"></path></svg></button>':'--')+'</td></tr>'}).join('')||'<tr><td colspan=7>NO ENTRY YET</td></tr>')+'</tbody></table>'};
+    +(L.map(function(x,i){var r=String(x.r||'').split(' - ');return '<tr><td>'+esc(x.l||'--')+'</td><td>'+esc(x.n)+'</td><td>'+esc(r[0]||'--')+'</td><td>'+esc(r[1]||'--')+'</td><td>'+esc(x.tw||'--')+'</td><td><button type=button class="wsb'+(x.oc?' has':'')+'" data-i='+i+'>'+(x.oc?'OPEN':'ADD')+'</button></td><td>'+(x.oc?'<button type=button class="wsadj'+(x.aj?' done':'')+'" data-i='+i+' title="'+(x.aj?'ADJUSTMENT / OFF LOAD DONE':'ADJUSTMENT / OFF LOAD')+'" aria-label="'+(x.aj?'ADJUSTMENT / OFF LOAD DONE':'ADJUSTMENT / OFF LOAD')+'"><svg viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2 stroke-linecap=round stroke-linejoin=round aria-hidden=true><path d="'+(x.aj?'M4 12.5l5 5L20 6.5':'M7 4v13m0 0-3-3m3 3 3-3M17 20V7m0 0-3 3m3-3 3 3')+'"></path></svg></button>':'--')+'</td></tr>'}).join('')||'<tr><td colspan=7>NO ENTRY YET</td></tr>')+'</tbody></table>'};
  window._wbRpt=function(){rptDraw();waDraw()};
  $('waBody').onclick=function(e){var a=e.target.closest('.wsadj');if(a){var y=waL[+a.getAttribute('data-i')];if(y)wshAdj(y);return}var b=e.target.closest('.wsb');if(b&&waL[+b.getAttribute('data-i')])sheetOpen(waL[+b.getAttribute('data-i')])};
- $('wrBody').onclick=function(e){var k=e.target.closest('.ermb');if(k&&rptList[+k.getAttribute('data-i')])ermOpen(rptList[+k.getAttribute('data-i')])};
+ $('wrBody').onclick=function(e){if(e.target.closest('.jrb')){wbToast('JOINT REPORT WILL BE ADDED NEXT');return}var k=e.target.closest('.ermb');if(k&&rptList[+k.getAttribute('data-i')])ermOpen(rptList[+k.getAttribute('data-i')])};
  ['wrF','wrT'].forEach(function(i){dfmt(i,i+'p');var o=$(i).oninput;$(i).oninput=function(){o.call(this);rptDraw()};$(i+'p').addEventListener('change',rptDraw)});
  var wbn=$('wbN').oninput;$('wbN').oninput=function(){wbn.call(this);stSync();window._wbRpt()};
  dflt();stSync();
