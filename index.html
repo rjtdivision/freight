@@ -1052,13 +1052,28 @@ em.prov{display:block;font-style:normal;font-size:9px;font-weight:800;letter-spa
 .wbv .ermb{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;padding:0;border:0;border-radius:7px;background:#E2574C;color:#fff;cursor:pointer}
 .wbv .ermb svg{width:17px;height:17px}
 .wbv .ermb.jrb{background:#0A6FD8}
-.wbv table.rpt{width:100%;table-layout:auto}
-.wbv table.rpt th{position:static;border:1px solid rgba(255,255,255,.25)}
-.wbv table.rpt th,.wbv table.rpt td{text-align:center;padding:6px 3px}
-.wbv table.rpt th{font-size:11px;font-weight:900;letter-spacing:.03em}
-.wbv table.rpt td,.wbv table.rpt td:first-child{font-size:14px;font-weight:900;letter-spacing:0;line-height:1.3;border:1px solid var(--line);vertical-align:middle;white-space:normal;word-break:normal}
-.wbv table.rpt td small{font-size:11px;font-weight:800}
-@media(max-width:600px){.wbv table.rpt th{font-size:9px;letter-spacing:0;padding:5px 1px}.wbv table.rpt td,.wbv table.rpt td:first-child{font-size:12px;padding:6px 1px}.wbv table.rpt td small{font-size:9.5px}.wbv table.rpt .ermb{width:24px;height:24px}}
+.wbv .ermb.fmb{background:#2b8a3e}
+#fmsg{position:fixed;inset:0;z-index:9500;background:rgba(4,14,40,.6);display:flex;align-items:center;justify-content:center;padding:8px}
+#fmsg .fmc{background:var(--surface);color:var(--text);border-radius:12px;border-top:4px solid #00C2E8;padding:12px;width:100%;max-width:700px;height:100%;max-height:640px;box-sizing:border-box;display:flex;flex-direction:column;gap:8px}
+#fmsg textarea{flex:1;min-height:0;width:100%;box-sizing:border-box;resize:none;white-space:pre;overflow:auto;font:13.33px/1.3 Arial,Helvetica,sans-serif;border:1.5px solid var(--line);border-radius:8px;padding:8px;background:var(--surface);color:var(--text)}
+@media(max-width:600px){#fmsg textarea{font-size:9.5px}}
+#fmsg label{font-size:12px;font-weight:900;display:flex;align-items:center;gap:6px}
+#fmsg input{width:16px;height:16px;min-width:0;margin:0}
+#fmsg .fmb2{display:flex;gap:10px;justify-content:center}
+#fmsg button{padding:9px 26px;border-radius:10px;border:2px solid #0A1F4D;background:var(--surface);color:var(--text);font-weight:900;cursor:pointer}
+#fmsg button.pri{background:#00C2E8;border-color:#00C2E8;color:#0A1F4D}
+#fmsg button:disabled{opacity:.5}
+.wbv table.rpt{width:100%;min-width:0;table-layout:fixed;border-collapse:collapse}
+.wbv table.rpt th{position:static;border:1px solid rgba(255,255,255,.25);text-align:center;vertical-align:middle;padding:6px 1px;font-size:9.5px;font-weight:900;letter-spacing:0;line-height:1.3}
+.wbv table.rpt td,.wbv table.rpt td:first-child{text-align:center;vertical-align:middle;padding:8px 1px;font-size:12.5px;font-weight:900;letter-spacing:0;line-height:1.3;border:1px solid var(--line);white-space:nowrap}
+.wbv table.rpt td small{font-size:10px;font-weight:800}
+.wbv table.rpt .ermb{width:28px;height:28px;padding:0;display:inline-flex;align-items:center;justify-content:center}
+.wbv #wrBody{overflow-x:hidden}
+.wbv table.rpt th,.wbv table.rpt td,.wbv table.rpt td:first-child{white-space:normal;overflow-wrap:anywhere;word-break:normal;overflow:hidden}
+.wbv table.rpt th{font-size:9px}
+.wbv table.rpt td,.wbv table.rpt td:first-child{font-size:12px}
+.wbv table.rpt i{font-style:normal}.wbv table.rpt i.sm{display:none}
+@media(max-width:600px){.wbv table.rpt th{font-size:7px!important;padding:5px 0}.wbv table.rpt td,.wbv table.rpt td:first-child{font-size:10px!important;padding:6px 0}.wbv table.rpt td small{font-size:8px}.wbv table.rpt .ermb{width:23px;height:23px;border-radius:6px}.wbv table.rpt .ermb svg{width:14px;height:14px}.wbv table.rpt i.lg{display:none}.wbv table.rpt i.sm{display:inline}}
 #wsm{position:fixed;inset:0;z-index:40;background:var(--bg);color:var(--text);display:flex;flex-direction:column}
 #wsm .wsh{display:flex;align-items:center;gap:8px;padding:10px 12px;background:#0A1F4D;color:#fff;border-bottom:3px solid #00C2E8}
 #wsm .wsh b{flex:1;font-size:13px;letter-spacing:.12em}
@@ -1231,6 +1246,11 @@ em.prov{display:block;font-style:normal;font-size:9px;font-weight:800;letter-spa
 #wsaRm>div+div{border-top:1px solid var(--line)}
 #wsaRm b{font-weight:900}
 @media(max-width:600px){#wsx #wsaRm{font-size:11px}#wsaRm>div{padding:5px 8px}}
+#wsx .wspl{display:flex;flex-direction:column;align-items:center;gap:3px;border:1.5px solid var(--line);border-radius:10px;padding:4px 10px}
+#wsx .wspl>b{font-size:14px;letter-spacing:.06em}
+#wsx .wspl>span{display:flex;gap:12px}
+#wsx .wspl label{display:flex;align-items:center;gap:5px;font-size:13px;font-weight:900;white-space:nowrap;cursor:pointer}
+#wsx .wspl input{width:16px;height:16px;min-width:0;margin:0;accent-color:#0A1F4D}
 </style>
 <style>.mrk{padding:6px 12px;font-size:8.4px;font-weight:400;line-height:1.4;text-transform:uppercase;background:#fff8e1;color:#7a4b00;border-top:1px solid #f0d58a}.mrk div+div{margin-top:4px}</style>
 <style>#dhv{position:fixed;z-index:9999;max-width:min(430px,92vw);max-height:62vh;overflow:auto;background:var(--surface,#fff);color:var(--ink,#0a1f4d);border:1px solid var(--line,#cfd8e6);border-radius:12px;box-shadow:0 10px 28px rgba(0,40,100,.28);padding:10px 12px;font-size:11px;line-height:1.35}
@@ -1487,9 +1507,9 @@ function wbRptTable(L){
   var t=+m[key]||0;if(!t)return '<td colspan=2>NIL</td>';
   return '<td>'+(m.k>0?Math.round(t*1000/m.k*100)/100:'--')+'</td><td>'+t.toFixed(2)+'</td>'};
  var btn=function(cls,i,title){return '<td><button type=button class="'+cls+'" data-i='+i+' title="'+title+'" aria-label="'+title+'">'+pdf+'</button></td>'};
- return '<table class=rpt><thead><tr><th rowspan=2>STN.</th><th rowspan=2>FROM &amp;<br>TO STN.</th><th rowspan=2>WAG&shy;ONS</th><th colspan=2>ADJUSTMENT</th><th colspan=2>OFF LOAD</th><th rowspan=2>DET.<br>HRS.</th><th rowspan=2>RELEASE<br>MEMO</th><th rowspan=2>JOINT<br>REPORT</th></tr><tr><th>BAGS</th><th>WEIGHT</th><th>BAGS</th><th>WEIGHT</th></tr></thead><tbody>'
-  +(L.map(function(x,i){return '<tr><td>'+esc(x.n)+'</td><td>'+esc(x.r||'--')+'</td><td>'+esc(x.tw||'--')+'</td>'+pair(x,'l')+pair(x,'o')
-   +'<td>'+(x.dh?esc(x.dh)+(x.dm?'<small>'+esc(x.dm)+'</small>':''):'--')+'</td>'+btn('ermb',i,'RELEASE MEMO')+btn('ermb jrb',i,'JOINT REPORT')+'</tr>'}).join('')||'<tr><td colspan=10>NO WEIGHBRIDGE DATA YET</td></tr>')+'</tbody></table>';
+ return '<table class=rpt><colgroup>'+[8.5,16,8,8,9,8,9,7.5,9.5,9,7.5].map(function(w){return '<col style="width:'+w+'%">'}).join('')+'</colgroup><thead><tr><th rowspan=2>STN.</th><th rowspan=2>FROM &amp;<br>TO STN.</th><th rowspan=2><i class=lg>WAGONS</i><i class=sm>WGN.</i></th><th colspan=2>ADJUSTMENT</th><th colspan=2>OFF LOAD</th><th rowspan=2>DET.<br>HRS.</th><th rowspan=2><i class=lg>RELEASE</i><i class=sm>REL.</i><br>MEMO</th><th rowspan=2>JOINT<br><i class=lg>REPORT</i><i class=sm>RPT.</i></th><th rowspan=2>FOIS<br>MSG</th></tr><tr><th>BAGS</th><th>WEIGHT</th><th>BAGS</th><th>WEIGHT</th></tr></thead><tbody>'
+  +(L.map(function(x,i){return '<tr><td>'+esc(x.n)+'</td><td>'+esc(x.r||'--').replace(' - ','<i class=lg> - </i><i class=sm><br></i>')+'</td><td>'+esc(x.tw||'--')+'</td>'+pair(x,'l')+pair(x,'o')
+   +'<td>'+(x.dh?esc(x.dh)+(x.dm?'<small>'+esc(x.dm)+'</small>':''):'--')+'</td>'+btn('ermb',i,'RELEASE MEMO')+btn('ermb jrb',i,'JOINT REPORT')+'<td><button type=button class="ermb fmb" data-i='+i+' title="FOIS MESSAGE" aria-label="FOIS MESSAGE"><svg viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2 stroke-linejoin=round aria-hidden=true><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg></button></td>'+'</tr>'}).join('')||'<tr><td colspan=11>NO WEIGHBRIDGE DATA YET</td></tr>')+'</tbody></table>';
 }
 function wbViewDraw(){
  var el=document.getElementById('wbv');if(!el)return;
@@ -1666,11 +1686,21 @@ function detAsk(x){
  };
  show();
 }
+/* two remark lines from the adjustment. vals = per wagon {load,unload,off}; kg = bag weight (0 = loose); place = 'yard' | 'shed' */
+function waRemarks(vals,kg,place){
+ var at=place==='shed'?' AT GOODS SHED.':' IN YARD.';
+ var part=function(word,key,wg){
+  var w=0,t=0;(vals||[]).forEach(function(v){var n=wshNum((v||{})[key])||0;if(n>0){w++;t+=n}});
+  if(!w)return '';t=Math.round(t*1000)/1000;
+  return '('+word+' '+w+' '+wg+' '+(kg>0?Math.round(t*1000/kg*100)/100+' BAGS ':'')+(t%1===0?t.toFixed(1):t)+' T)'};
+ var full=function(label,text){return label+' : '+(text?text+at:'NIL')};
+ return [full('LOAD ADJUSTMENT',[part('UNLOADED','unload','WGNS.'),part('LOADED','load','WGNS.')].filter(Boolean).join(' ')),full('OFF LOAD',part('UNLOADED','off','WAGONS'))];
+}
 function wshAdj(x){
  wshClose();
  var o=document.createElement('div');o.id='wsx';o.className='adj';
  o.innerHTML='<div class=wsxc role=dialog aria-modal=true aria-label="ADJUSTMENT / OFF LOAD"><div class=wsxh><div><b>ADJUSTMENT / OFF LOAD</b><small>'+esc(x.n)+' | '+esc(x.l)+' | '+esc(x.r||'')+'</small></div><button type=button id=wsxX aria-label=CLOSE>&#10005;</button></div>'
-  +'<div class=wsad><button type=button id=wsaSum hidden title="LOADING SUMMARY" aria-label="LOADING SUMMARY"><svg viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2 stroke-linecap=round stroke-linejoin=round aria-hidden=true><path d="M9 4h6v3H9zM9 5.500H6V21h12V5.500h-3M9 12h6M9 16h6"/></svg><span>SUMMARY</span></button><span class=wsseg><label><input type=radio name=wsam value=loose><span>LOOSE</span></label><label><input type=radio name=wsam value=bag checked><span>BAG</span></label></span><span class=wsbw>1 BAG WEIGHT <input id=wsaKg value=50 inputmode=decimal maxlength=6 autocomplete=off aria-label="1 BAG WEIGHT IN KG"> K.G.</span></div>'
+  +'<div class=wsad><button type=button id=wsaSum hidden title="LOADING SUMMARY" aria-label="LOADING SUMMARY"><svg viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2 stroke-linecap=round stroke-linejoin=round aria-hidden=true><path d="M9 4h6v3H9zM9 5.500H6V21h12V5.500h-3M9 12h6M9 16h6"/></svg><span>SUMMARY</span></button><span class=wsseg><label><input type=radio name=wsam value=loose><span>LOOSE</span></label><label><input type=radio name=wsam value=bag checked><span>BAG</span></label></span><span class=wsbw>1 BAG WEIGHT <input id=wsaKg value=50 inputmode=decimal maxlength=6 autocomplete=off aria-label="1 BAG WEIGHT IN KG"> K.G.</span><span class=wspl role=radiogroup aria-label="LOAD ADJUSTMENT DONE"><b>LOAD ADJUSTMENT DONE</b><span><label><input type=radio name=wspl value=yard checked> IN YARD</label><label><input type=radio name=wspl value=shed> AT GOODS SHED</label></span></span></div>'
   +'<div class=wssum hidden><div id=wsaSt><small>STATUS</small><b></b></div><div id=wsaOv><small>OVER LOAD WAGONS</small><b></b></div><div id=wsaBal><small></small><b></b></div></div>'
   +'<div id=wsxI role=status>LOADING SAVED SHEET...</div><div id=wsaRm hidden></div><div class=wsxw></div>'
   +'<div class=wsxf><button type=button class=gbtn id=wsaC>CLOSE</button><button type=button class="gbtn pri" id=wsaS hidden>SAVE</button></div></div>';
@@ -1678,6 +1708,7 @@ function wshAdj(x){
  var q=function(c){return o.querySelector(c)},msg=q('#wsxI'),box=q('.wsxw'),saveB=q('#wsaS'),S=null,rows=[],vals=[],bag=false,tol=null,dirty=false,busy=false,auto={},show=false; /* show: loading suggestions, eye closed on opening */
  var eye=function(on){return '<svg viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2 stroke-linecap=round stroke-linejoin=round aria-hidden=true><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx=12 cy=12 r=3 />'+(on?'':'<path d="M4 4l16 16"/>')+'</svg>'};
  var groups=['load','unload','off'];
+ var place=function(){var c=o.querySelector('input[name=wspl]:checked');return c?c.value:'yard'};
  var sumB=o.querySelector('#wsaSum');
  /* temporary loading summary: built from the sheet on every click, never saved. SR = original sheet row */
  var sumOpen=function(){
@@ -1751,13 +1782,7 @@ function wshAdj(x){
   /* two line remarks, shown once every wagon is OK and balanced */
   var rm=q('#wsaRm');rm.hidden=!ready;
   if(ready){
-   var part=function(word,key,wg){
-    var w=0;rows.forEach(function(a,r){if(r<rows.length-1&&wshNum((vals[r]||{})[key])>0)w++});
-    var t=r3(T[key]);if(t%1===0)t=t.toFixed(1);
-    return w?'('+word+' '+w+' '+wg+' '+(bag&&kg()?Math.round(T[key+'B']*100)/100+' BAGS ':'')+t+' T)':''};
-   var line=function(label,text){return '<div><b>'+label+' :</b> '+(text?text+' IN YARD / GOODS SHED.':'NIL')+'</div>'};
-   rm.innerHTML=line('LOAD ADJUSTMENT',[part('UNLOADED','unload','WGNS.'),part('LOADED','load','WGNS.')].filter(Boolean).join(' '))
-    +line('OFF LOAD',part('UNLOADED','off','WAGONS'));
+   rm.innerHTML=waRemarks(vals,bag?kg():0,place()).map(function(t){var i=t.indexOf(' : ');return '<div><b>'+t.slice(0,i)+' :</b> '+t.slice(i+3)+'</div>'}).join('');
   }
   sumB.hidden=done&&!wrong;
  };
@@ -1782,6 +1807,7 @@ function wshAdj(x){
   [].forEach.call(box.querySelectorAll('input'),check);
   calc();
  };
+ [].forEach.call(o.querySelectorAll('input[name=wspl]'),function(rd){rd.onchange=function(){dirty=true;if(rows.length)draw()}});
  var setMode=function(b){bag=b;q('input[name=wsam][value='+(b?'bag':'loose')+']').checked=true;q('.wsbw').hidden=!b;if(rows.length)draw()};
  [].forEach.call(o.querySelectorAll('input[name=wsam]'),function(rd){rd.onchange=function(){dirty=true;setMode(this.value==='bag')}});
  q('#wsaKg').oninput=function(){dirty=true;if(rows.length)calc()};
@@ -1797,7 +1823,7 @@ function wshAdj(x){
   if(busy)return;
   if(USER&&USER._g){say('GUEST LOGIN - VIEW ONLY, CANNOT SAVE',true);return}
   busy=true;saveB.disabled=true;say('SAVING... PLEASE WAIT');
-  var adj={mode:bag?'bag':'loose',kg:kg(),vals:rows.map(function(a,r){return vals[r]||{}})},d={};
+  var adj={mode:bag?'bag':'loose',kg:kg(),place:place(),vals:rows.map(function(a,r){return vals[r]||{}})},d={};
   Object.keys(S).forEach(function(k){d[k]=S[k]});d.adj=adj;
   fetch(WB_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'sheetsave',station:x.n,id:x.id,json:JSON.stringify(d),by:(USER&&USER.name)||'',email:(USER&&USER.email)||''})})
    .then(function(r){return r.json()}).then(function(j){
@@ -1816,7 +1842,7 @@ function wshAdj(x){
   S=d;tol=wshNum(d.tol);
   rows=d.rows.map(function(a){return [0,1,2,3,4,5,6].map(function(i){return String(a[i]==null?'':a[i])})});
   var a=d.adj;
-  if(a){vals=(a.vals||[]).map(function(v){return Object.assign({},v)});if(a.kg)q('#wsaKg').value=a.kg}
+  if(a){vals=(a.vals||[]).map(function(v){return Object.assign({},v)});if(a.kg)q('#wsaKg').value=a.kg;if(a.place==='shed')q('input[name=wspl][value=shed]').checked=true}
   else rows.forEach(function(row,r){var e=r<rows.length-1?excess(row):0;if(e>0){vals[r]={unload:f2(e)};auto[r]=1}}); /* new adjustment: fill the over load in UNLOADED */
   q('.wssum').hidden=false;setMode(true);
  }).catch(fail);
@@ -1899,7 +1925,7 @@ function showWeighbridge(){
     +(L.map(function(x,i){var r=String(x.r||'').split(' - ');return '<tr><td>'+esc(x.l||'--')+'</td><td>'+esc(x.n)+'</td><td>'+esc(r[0]||'--')+'</td><td>'+esc(r[1]||'--')+'</td><td>'+esc(x.tw||'--')+'</td><td><button type=button class="wsb'+(x.oc?' has':'')+'" data-i='+i+'>'+(x.oc?'OPEN':'ADD')+'</button></td><td>'+(x.oc?'<button type=button class="wsadj'+(x.aj?' done':'')+'" data-i='+i+' title="'+(x.aj?'ADJUSTMENT / OFF LOAD DONE':'ADJUSTMENT / OFF LOAD')+'" aria-label="'+(x.aj?'ADJUSTMENT / OFF LOAD DONE':'ADJUSTMENT / OFF LOAD')+'"><svg viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2 stroke-linecap=round stroke-linejoin=round aria-hidden=true><path d="'+(x.aj?'M4 12.5l5 5L20 6.5':'M7 4v13m0 0-3-3m3 3 3-3M17 20V7m0 0-3 3m3-3 3 3')+'"></path></svg></button>':'--')+'</td></tr>'}).join('')||'<tr><td colspan=7>NO ENTRY YET</td></tr>')+'</tbody></table>'};
  window._wbRpt=function(){rptDraw();waDraw()};
  $('waBody').onclick=function(e){var a=e.target.closest('.wsadj');if(a){var y=waL[+a.getAttribute('data-i')];if(y)wshAdj(y);return}var b=e.target.closest('.wsb');if(b&&waL[+b.getAttribute('data-i')])sheetOpen(waL[+b.getAttribute('data-i')])};
- $('wrBody').onclick=function(e){if(e.target.closest('.jrb')){wbToast('JOINT REPORT WILL BE ADDED NEXT');return}var k=e.target.closest('.ermb');if(k&&rptList[+k.getAttribute('data-i')])ermOpen(rptList[+k.getAttribute('data-i')])};
+ $('wrBody').onclick=function(e){var k=e.target.closest('.ermb');if(k&&rptList[+k.getAttribute('data-i')])(k.classList.contains('fmb')?fmOpen:ermOpen)(rptList[+k.getAttribute('data-i')],k.classList.contains('jrb'))};
  ['wrF','wrT'].forEach(function(i){dfmt(i,i+'p');var o=$(i).oninput;$(i).oninput=function(){o.call(this);rptDraw()};$(i+'p').addEventListener('change',rptDraw)});
  var wbn=$('wbN').oninput;$('wbN').oninput=function(){wbn.call(this);stSync();window._wbRpt()};
  dflt();stSync();
@@ -4448,9 +4474,9 @@ function showBif(){
  load();
 }
 /* EN-ROUTE WEIGHMENT RAKE - PLACEMENT / RELEASE MEMO (2 copies on one A4 page), filled from a weighment entry */
-var ERM_REM='OVERLOADED WAGONS WERE ADJUSTED / OFFLOADED BEFORE DEPARTURE.\nLOAD ADJUSTMENT / OFFLOAD WAS DONE IN YARD / GOODS SHED.';
-function ermKey(x){return 'ermrem|'+[x.n,x.l,x.r,x.d1,x.t1].join('|')}
-function ermRem(x){try{var v=localStorage.getItem(ermKey(x));if(v!==null)return v}catch(e){}return ERM_REM}
+/* remarks edited by hand are kept on this device; otherwise they come from the saved adjustment */
+function ermKey(x){return 'ermrem2|'+[x.n,x.l,x.r,x.id].join('|')}
+function ermRem(x){try{return localStorage.getItem(ermKey(x))}catch(e){return null}}
 /* en-route only when the weighbridge station is neither FROM nor TO of the rake */
 function ermType(d){var u=function(v){return String(v||'').trim().toUpperCase()},w=u(d.stn);return w!==u(d.from)&&w!==u(d.to)?'EN-ROUTE WEIGHMENT RAKE':'WEIGHMENT RAKE'}
 function ermDet(d){
@@ -4459,7 +4485,7 @@ function ermDet(d){
 }
 function ermData(x){
  var p=String(x.r||'').split(' - ');
- return {from:p[0]||'',to:p[1]||'',stn:x.n||'',wd:x.l&&x.l!=='--'?x.l:'',pd:x.d1||'',pt:x.t1||'',rd:x.d2||'',rt:x.t2||'',party:'TCLS',rem:ermRem(x)};
+ return {from:p[0]||'',to:p[1]||'',stn:x.n||'',wd:x.l&&x.l!=='--'?x.l:'',pd:x.d1||'',pt:x.t1||'',rd:x.d2||'',rt:x.t2||'',party:'TCLS',auto:'',rem:ermRem(x)||''};
 }
 /* stamp as ticked in ADMIN > STAMP; (cx) centre, (by) bottom edge */
 function ermStamp(g,k,st,cx,by){
@@ -4472,8 +4498,128 @@ function ermStamp(g,k,st,cx,by){
  L.forEach(function(l,i){g.font='bold '+l[1]+'px '+fam;g.fillText(l[0],0,-ht/2+10.5+i*8.6)});
  g.restore();
 }
+/* JOINT REPORT: one A4 portrait page, black and white. d.sheet = saved weighment sheet with adjustment */
+function jrTitle(d){return 'JOINT REPORT OF '+(ermType(d)==='WEIGHMENT RAKE'?'':'ENROUTE ')+'WEIGHMENT OF '+d.from+' - '+d.to+' DONE AT '+d.stn+' ON '+String(d.wd).replace(/\//g,'-')}
+function jrCanvas(d){
+ var S=3,cv=document.createElement('canvas');cv.width=Math.round(595.28*S);cv.height=Math.round(841.89*S);
+ var g=cv.getContext('2d'),fam='Calibri,Carlito,Helvetica,Arial,sans-serif';
+ g.scale(S,S);g.fillStyle='#fff';g.fillRect(0,0,596,842);
+ /* wide left margin (about 20 mm) so that punching for filing does not cut anything */
+ var M=58,CW=517,MID=M+CW/2;
+ var font=function(z,b){g.font=(b?'bold ':'')+z+'px '+fam},
+  T=function(t,x,y,z,b,align,maxw,col){t=String(t);font(z,b);while(maxw&&z>4&&g.measureText(t).width>maxw){z-=0.25;font(z,b)}g.fillStyle=col||'#000';g.textAlign=align||'center';g.fillText(t,x,y)},
+  box=function(x,y,w,h){g.strokeStyle='#000';g.lineWidth=0.6;g.strokeRect(x,y,w,h)},
+  cell=function(x,y,w,h,t,z,b){box(x,y,w,h);if(t!=='')T(t,x+w/2,y+h/2+z*0.34,z,b,'center',w-2)};
+ T(jrTitle(d),MID,34,12.5,true,'center',CW);
+ var J=d.sheet;if(!J){T('LOADING...',MID,120,11,true);return cv}
+ var rows=J.rows,a=J.adj,kg=a.mode==='bag'?+a.kg||0:0,
+  W=[20,56,22,62,34,36,34,34,26,32,26,32,26,32,42],sum=W.reduce(function(p,c){return p+c},0),X=[M];
+ W=W.map(function(w){return w*CW/sum});W.forEach(function(w,i){X.push(X[i]+w)});
+ var y=46,hh=13,
+  head=function(i,n,t,row,span){var x=X[i],w=X[i+n]-x,h=span*hh,top=y+row*hh;
+   g.fillStyle='#000';g.fillRect(x,top,w,h);g.strokeStyle='#fff';g.lineWidth=0.8;g.strokeRect(x,top,w,h);T(t,x+w/2,top+h/2+2.7,8,true,'center',w-2,'#fff')};
+ ['SR.','TYPE','RLY','WAGON NO.','PCC','GROSS','TARE','NET'].forEach(function(t,i){head(i,1,t,0,3)});
+ head(8,4,'ADJUSTMENT',0,1);head(8,2,'LOADED',1,1);head(10,2,'UNLOADED',1,1);head(12,2,'OFFLOADED',0,2);
+ [8,10,12].forEach(function(i){head(i,1,'BAGS',2,1);head(i+1,1,'WEIGHT',2,1)});
+ head(14,1,'FINAL WT.',0,3);
+ y+=3*hh;
+ /* row height shrinks for long rakes so that everything stays on one page */
+ var rh=Math.min(14,(668-y)/(rows.length+1)),z=Math.min(8.5,rh*0.68),tot={},
+  num=function(v){var n=wshNum(v);return n===null?'':n.toFixed(2)},
+  add=function(k,v){tot[k]=(tot[k]||0)+(wshNum(v)||0)},
+  bags=function(t){return t&&kg?Math.round(t*1000/kg*100)/100:''};
+ rows.forEach(function(r,i){
+  var v=(a.vals||[])[i]||{},bv=i===rows.length-1,net=wshNum(r[6]),
+   L=wshNum(v.load)||0,U=wshNum(v.unload)||0,O=wshNum(v.off)||0,fin=net===null?null:net+L-U-O;
+  var c=[bv?'BV':i+1,r[0]||'',r[1]||'',r[2]||'',num(r[3]),num(r[4]),num(r[5]),num(r[6]),
+   bags(L),L?L.toFixed(2):'',bags(U),U?U.toFixed(2):'',bags(O),O?O.toFixed(2):'',fin===null?'':fin.toFixed(2)];
+  c.forEach(function(t,k){cell(X[k],y,W[k],rh,t,z,false)});
+  add(4,r[3]);add(5,r[4]);add(6,r[5]);add(7,r[6]);add(9,L);add(11,U);add(13,O);add(14,fin);
+  y+=rh;
+ });
+ cell(X[0],y,X[4]-X[0],rh,'TOTAL',z,true);
+ for(var k=4;k<15;k++){var t=k===8||k===10||k===12?(kg?Math.round((tot[k+1]||0)*1000/kg*100)/100:''):(tot[k]||0).toFixed(2);cell(X[k],y,W[k],rh,t,z,true)}
+ y+=rh+8;
+ /* remarks, wrapped inside the box */
+ var lines=[];font(9,false);
+ String(d.rem||'').split('\n').filter(Boolean).forEach(function(p){var l='';p.split(/\s+/).forEach(function(w){var q=l?l+' '+w:w;if(l&&g.measureText(q).width>CW-14){lines.push(l);l=w}else l=q});if(l)lines.push(l)});
+ var bh=Math.max(48,20+lines.length*11);box(M,y,CW,bh);
+ T('REMARKS :',M+7,y+12,9,true,'left');lines.forEach(function(l,i){T(l,M+7,y+25+i*11,9,false,'left',CW-14)});
+ /* signatures at the foot, CGS stamp above the CGS line */
+ var by=806,C=[M+68,MID,M+CW-68];
+ ['RPF STAFF – '+d.stn,'SIGNATURE OF PARTY','CGS – '+d.stn].forEach(function(t,i){g.beginPath();g.moveTo(C[i]-66,by);g.lineTo(C[i]+66,by);g.lineWidth=0.8;g.stroke();T(t,C[i],by+14,10.5,true,'center',160)});
+ ermStamp(g,'CGS',d.stn,C[2],by-4);
+ return cv;
+}
 /* the whole page on a canvas: same picture is used for preview, PDF and print */
+/* The FOIS box uses Arial (not fixed width), so columns are padded by real letter widths (in em) */
+var FMW={A:.667,B:.667,C:.722,D:.722,E:.667,F:.611,G:.778,H:.722,I:.278,J:.5,K:.667,L:.556,M:.833,N:.722,O:.778,P:.667,Q:.778,R:.722,S:.667,T:.611,U:.722,V:.667,W:.944,X:.667,Y:.667,Z:.611,' ':.278,'.':.278,':':.278,'-':.333,'|':.26,'(':.333,')':.333,'/':.278};
+function fmW(t){return String(t).split('').reduce(function(n,c){return n+(FMW[c]||.556)},0)}
+/* one table line; positions are tracked from the line start so that rounding never adds up */
+function fmRow(cells,cols,fill){
+ var out='|',pos=.26,end=.26;
+ cells.forEach(function(v,k){
+  end+=cols[k][0];v=String(v);
+  var ch=fill||' ',n=Math.max(0,Math.round((end-pos-fmW(v))/fmW(ch))),pad=new Array(n+1).join(ch);
+  out+=(cols[k][1]?pad+v:v+pad)+'|';pos+=n*fmW(ch)+fmW(v)+.26;end+=.26;
+ });
+ return out;
+}
+/* FOIS message: plain text to paste in the FOIS message box, weights in tonnes, columns lined up with spaces */
+function fmText(x,J,all){
+ var a=J.adj,rows=J.rows,d=ermData(x),kg=a.mode==='bag'?+a.kg||0:0,tol=wshNum(J.tol),tot=[0,0,0,0,0,0,0,0],oc=0,ot=0,lines=[];
+ var clean=function(t){return String(t==null?'':t).toUpperCase().replace(/[^A-Z0-9]+/g,' ').trim()},K=function(t){return Math.round((wshNum(t)||0)*1000)},two=function(n){return (n<10?'0':'')+n},
+  t2=function(n){return (n/1000).toFixed(2)},t1=function(n){var v=Math.round(n)/1000;return v%1===0?v.toFixed(1):String(v)},
+  /* column widths in em, 1 = right aligned: SR RLY WAGON TYPE then the eight weights */
+  W=[[1.2,1],[2.2,0],[6.25,0],[5.9,0]].concat([1,2,3,4,5,6,7,8].map(function(){return [2.85,1]})),
+  row=function(c){return fmRow(c,W)},
+  cells=function(c){return c.map(function(n){return n?t2(n):'-'})},
+  dash=fmRow(W.map(function(){return ''}),W,'-');
+ rows.forEach(function(r,i){
+  var v=(a.vals||[])[i]||{},bv=i===rows.length-1,has=wshNum(r[6])!==null,
+   c=[K(r[3]),K(r[4]),K(r[5]),K(r[6]),K(v.load),K(v.unload),K(v.off)];
+  c.push(has?c[3]+c[4]-c[5]-c[6]:0);
+  c.forEach(function(n,k){tot[k]+=n});
+  if(!bv&&has&&wshNum(r[3])!==null){var e=c[3]-c[0]-Math.round((tol!==null?tol:wshHL(r[0])?WSH_TOL_HL:WSH_TOL)*1000);if(e>0){oc++;ot+=e}}
+  if(all||c[4]||c[5]||c[6])lines.push(row([bv?'BV':i+1,clean(r[1]),clean(r[2]),clean(r[0])].concat(cells(c))));
+ });
+ var part=function(word,key){var w=0,t=0;(a.vals||[]).forEach(function(v){var n=K((v||{})[key]);if(n>0){w++;t+=n}});
+  return w?'('+word+' '+w+' WGNS. '+(kg?Math.round(t/kg*100)/100+' BAGS ':'')+t1(t)+' T)':''};
+ var at=a.place==='shed'?' AT GOODS SHED.':' IN YARD.',full=function(t){return t?t+at:'NIL'},
+  day=function(t){return String(t||'').replace(/\//g,'-')},
+  when=function(dt,tm){return /\d/.test(dt||'')?day(dt)+' AT '+(tm||'-')+' HRS.':'NIL'},
+  det=/\d/.test(x.dm||'')?x.dm+' (ROUND OFF '+two(+x.dh||0)+' HRS.)':'NIL';
+ var lab=function(t){return t+new Array(Math.max(0,Math.round((12-fmW(t))/.278))+1).join(' ')+': '};
+ var head=(ermType(d)==='WEIGHMENT RAKE'?'':'ENROUTE ')+'WEIGHMENT OF '+clean(d.from)+' - '+clean(d.to)+' DONE AT '+clean(d.stn)+' ON '+day(d.wd);
+ return [head,'',(all?'WAGON DETAILS':'ADJUSTED WAGONS')+' (WEIGHT IN TONNE)',dash,row(['SR','RLY','WAGON NO.','TYPE','PCC','GRS','TARE','NET','LOAD','UNLD','OFF','FINAL']),dash].concat(lines,
+  [dash,'TOTAL PCC '+t2(tot[0])+'  GROSS '+t2(tot[1])+'  TARE '+t2(tot[2])+'  NET '+t2(tot[3]),
+  'TOTAL LOAD '+t2(tot[4])+'  UNLOAD '+t2(tot[5])+'  OFF LOAD '+t2(tot[6])+'  FINAL '+t2(tot[7]),dash,'',
+  lab('1. OVER LOAD')+(oc?'IN '+two(oc)+' WAGONS '+t1(ot)+' T.':'NIL'),
+  lab('2. LOAD ADJUSTMENT')+full([part('UNLOADED','unload'),part('LOADED','load')].filter(Boolean).join(' ')),
+  lab('3. OFF LOAD')+full(part('UNLOADED','off')),
+  lab('4. PLACEMENT')+when(x.d1,x.t1),
+  lab('5. RELEASE')+when(x.d2,x.t2),
+  lab('6. DETENTION HRS.')+det]).join('\n');
+}
+function fmOpen(x){
+ var m=document.createElement('div');m.id='fmsg';
+ m.innerHTML='<div class=fmc role=dialog aria-modal=true aria-label="FOIS MESSAGE"><b>FOIS MESSAGE</b><label><input type=checkbox checked> ALL WAGONS</label><textarea readonly wrap=off aria-label="MESSAGE TEXT">LOADING...</textarea><div class=fmb2><button type=button class=fmx>CLOSE</button><button type=button class="pri fmcp" disabled>COPY</button></div></div>';
+ document.body.appendChild(m);
+ var q=function(c){return m.querySelector(c)},t=q('textarea'),cp=q('.fmcp'),cb=q('input');
+ q('.fmx').onclick=function(){m.remove()};
+ cp.onclick=function(){
+  var old=function(){t.select();var ok=document.execCommand('copy');wbToast(ok?'MESSAGE COPIED':'SELECT THE TEXT AND COPY IT')};
+  if(navigator.clipboard)navigator.clipboard.writeText(t.value).then(function(){wbToast('MESSAGE COPIED')},old);else old();
+ };
+ if(!(x.id&&wbApiOn())){t.value='MESSAGE DATA NOT AVAILABLE';return}
+ fetch(WB_API+'?action=sheet&s='+encodeURIComponent(x.n)+'&id='+encodeURIComponent(x.id)+'&t='+Date.now()).then(function(r){return r.json()}).then(function(j){
+  var J=j&&j.ok&&j.data?JSON.parse(j.data):null;
+  if(!J||!J.adj){t.value='SAVE THE LOAD ADJUSTMENT FIRST';return}
+  var show=function(){t.value=fmText(x,J,cb.checked)};cb.onchange=show;show();cp.disabled=false;
+ }).catch(function(){t.value='MESSAGE NOT LOADED - CLOSE AND TRY AGAIN'});
+}
 function ermCanvas(d){
+ if(d.jr)return jrCanvas(d);
  var S=3,cv=document.createElement('canvas');cv.width=Math.round(595.28*S);cv.height=Math.round(841.89*S);
  var g=cv.getContext('2d'),fam='Calibri,Carlito,Helvetica,Arial,sans-serif',cgs=d.stn||'HAPA',cfg=stCfg(cgs),lbl=cyLbl(cgs);
  g.scale(S,S);g.fillStyle='#fff';g.fillRect(0,0,596,842);
@@ -4492,7 +4638,7 @@ function ermCanvas(d){
   /* rake details */
   var y=o+89;box(40,y,515,46);line(40,y+23,555,y+23);[150,297.5,407.5].forEach(function(x){line(x,y,x,y+46)});
   [['STATION FROM',d.from,'STATION TO',d.to],['WEIGHMENT DATE',d.wd,'WEIGHED AT',d.stn]].forEach(function(r,i){var b=y+15.5+i*23;
-   T(r[0],46,b,8.5,true,'left',100);T(r[1],156,b+0.5,12,true,'left',136);T(r[2],303.5,b,8.5,true,'left',100);T(r[3],413.5,b+0.5,12,true,'left',136)});
+   T(r[0],46,b,10,true,'left',100);T(r[1],156,b+0.5,12.5,true,'left',136);T(r[2],303.5,b,10,true,'left',100);T(r[3],413.5,b+0.5,12.5,true,'left',136)});
   /* placement / release */
   y=o+143;g.fillRect(40,y,515,18);
   g.save();font(13,true);g.fillStyle=g.strokeStyle='#fff';g.lineWidth=0.55;g.lineJoin='round';
@@ -4507,7 +4653,7 @@ function ermCanvas(d){
   var pts=String(d.rem||'').split('\n').filter(Boolean);
   if(!pts.length)[30,45,60].forEach(function(v){line(46,y+v,549,y+v,0.8,[0.9,2.1])});
   else{
-   var z=9.5,L,wrap=function(){L=[];pts.forEach(function(t,i){var n=pts.length>1?(i+1)+'. ':'',ind=n?wd(n):0,l='';
+   var z=9.5,L,wrap=function(){L=[];pts.forEach(function(t,i){var n=pts.length>1&&d.rem!==d.auto?(i+1)+'. ':'',ind=n?wd(n):0,l='';
      var push=function(){L.push([n&&!L.some(function(r){return r[2]===i})?n:'',l,i,ind]);l=''};
      t.split(/\s+/).forEach(function(w){var q=l?l+' '+w:w;if(l&&wd(q)>500-ind){push();l=w}else l=q});if(l)push()})};
    font(z);wrap();while(L.length*(z+2.5)>46&&z>5){z-=0.5;font(z);wrap()}
@@ -4530,9 +4676,9 @@ function ermPdf(d){
 }
 function ermClose(){var m=document.getElementById('ermm');if(m)m.remove();if(window._ermOff){window._ermOff();window._ermOff=null}}
 /* full screen viewer, same toolbar as the Inward memos */
-function ermOpen(x){
+function ermOpen(x,jr){
  ermClose();
- var d=ermData(x),m=document.createElement('div');m.id='ermm';
+ var d=ermData(x);d.jr=!!jr;var m=document.createElement('div');m.id='ermm';
  m.innerHTML='<div class=bbar>'+billEl().querySelector('.bbar').innerHTML.replace(/ id="?\w+"?/g,'')+'</div><div class=bmsg role=status></div><div class=bwrap><div class=bsz><div class=a4 style="padding:0"><img alt="Placement / release memo" style="display:block;width:100%;height:100%"></div><button type=button class=ermed title="EDIT REMARKS" aria-label="EDIT REMARKS"><svg viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2.2 stroke-linecap=round stroke-linejoin=round><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"></path></svg></button></div></div>'
   +'<div class=ermbox hidden><b>REMARKS</b><div class=ermls></div><button type=button class=ermadd>+ ADD REMARK</button><div class=ermbtn><button type=button class=ermx>CANCEL</button><button type=button class=ermdf>DEFAULT</button><button type=button class=ermok>OK</button></div></div>';
  document.body.appendChild(m);
@@ -4541,14 +4687,27 @@ function ermOpen(x){
   size=function(){var s=fit?Math.min(1.25,(q('.bwrap').clientWidth-20)/794):1;q('.bsz').style.width=794*s+'px';q('.bsz').style.height=1122*s+'px';q('.a4').style.transform='scale('+s+')';var k=s*794/595.28,b=q('.ermed');b.style.left=Math.min(533*k,794*s-32)+'px';b.style.top=(252*k-16)+'px'},
   draw=function(){img.src=ermCanvas(d).toDataURL('image/png')},
   key=function(e){if(e.key!=='Escape')return;if(q('.ermbox').hidden)ermClose();else q('.ermbox').hidden=true};
- M(!d.pd||!d.rd?'PLACEMENT / RELEASE TIME NOT RECEIVED - UPDATE APPS SCRIPT':'',true);
+ if(jr){q('.ermed').style.display='none';q('.a4 img').alt='Joint report'}
+ M(!jr&&(!d.pd||!d.rd)?'PLACEMENT / RELEASE TIME NOT RECEIVED - UPDATE APPS SCRIPT':'',true);
  draw();size();stampLoad(function(){if(m.isConnected)draw()});
  window.addEventListener('resize',size);document.addEventListener('keydown',key);
  window._ermOff=function(){window.removeEventListener('resize',size);document.removeEventListener('keydown',key)};
+ var noJr=function(t){M(t,true);[B[2],B[3]].forEach(function(b){b.disabled=true})};
+ if(jr&&!(x.id&&wbApiOn()))noJr('JOINT REPORT DATA NOT AVAILABLE');
+ if(x.id&&wbApiOn()){
+  var hold=function(h){[B[2],B[3],q('.ermed')].forEach(function(b){b.disabled=h})};hold(true);
+  fetch(WB_API+'?action=sheet&s='+encodeURIComponent(x.n)+'&id='+encodeURIComponent(x.id)+'&t='+Date.now()).then(function(r){return r.json()}).then(function(j){
+   if(!j||!j.ok)throw new Error('NF');
+   var J=j.data?JSON.parse(j.data):null,a=J&&J.adj;
+   if(a){d.auto=waRemarks(a.vals,a.mode==='bag'?+a.kg:0,a.place).join('\n');if(ermRem(x)===null)d.rem=d.auto;if(jr)d.sheet=J;if(m.isConnected)draw()}
+   if(jr&&!a)return noJr('SAVE THE LOAD ADJUSTMENT FIRST');
+   hold(false);
+  }).catch(function(){if(jr)return noJr('JOINT REPORT NOT LOADED - CLOSE AND TRY AGAIN');hold(false);M('ADJUSTMENT REMARKS NOT LOADED - CLOSE AND TRY AGAIN',true)});
+ }
  B[0].onclick=ermClose;
  B[1].onclick=function(){fit=!fit;B[1].querySelector('span').textContent=fit?'ZOOM 100%':'FIT SCREEN';size()};
  B[2].onclick=function(){
-  var btn=this,nm=((ermType(d)==='WEIGHMENT RAKE'?'':'EN-ROUTE ')+'RELEASE MEMO '+d.from+' TO '+d.to+' '+d.wd).replace(/[\\\/:*?"<>|]/g,'-').trim();
+  var btn=this,nm=(jr?jrTitle(d):(ermType(d)==='WEIGHMENT RAKE'?'':'EN-ROUTE ')+'RELEASE MEMO '+d.from+' TO '+d.to+' '+d.wd).replace(/[\\\/:*?"<>|]/g,'-').trim();
   btn.disabled=true;M('PREPARING PDF...');
   loadJs(LIB_PDF).then(function(){var blob=ermPdf(d);dlOpen(nm);return dlWrite(blob,nm).then(function(r){dlClose(900);M(r)})})
   .catch(function(e){dlClose(0);M(e&&e.name==='AbortError'?'DOWNLOAD CANCELLED':'PDF NOT CREATED - CHECK INTERNET AND TRY AGAIN',true)})
@@ -4564,16 +4723,16 @@ function ermOpen(x){
  B[4].onclick=B[5].onclick=function(){toast()};
  var box=q('.ermbox'),ls=q('.ermls'),add=q('.ermadd'),
   count=function(){add.disabled=ls.children.length>=5},
-  row=function(v){var r=document.createElement('div');r.className='ermrow';r.innerHTML='<textarea class=gin rows=2 maxlength=150 placeholder="WRITE REMARK"></textarea><button type=button aria-label="DELETE REMARK" title="DELETE">&#10005;</button>';
+  row=function(v){var r=document.createElement('div');r.className='ermrow';r.innerHTML='<textarea class=gin rows=2 maxlength=200 placeholder="WRITE REMARK"></textarea><button type=button aria-label="DELETE REMARK" title="DELETE">&#10005;</button>';
    r.querySelector('textarea').value=v;r.querySelector('button').onclick=function(){r.remove();count()};ls.appendChild(r);count();return r},
   fill=function(t){ls.innerHTML='';(t?t.split('\n'):['']).forEach(row)};
  q('.ermed').onclick=function(){fill(d.rem);box.hidden=false};
  add.onclick=function(){row('').querySelector('textarea').focus()};
  q('.ermx').onclick=function(){box.hidden=true};
- q('.ermdf').onclick=function(){fill(ERM_REM)};
+ q('.ermdf').onclick=function(){fill(d.auto)};
  q('.ermok').onclick=function(){
   d.rem=[].map.call(ls.querySelectorAll('textarea'),function(t){return t.value.replace(/\s+/g,' ').trim().toUpperCase()}).filter(Boolean).join('\n');
-  try{if(d.rem===ERM_REM)localStorage.removeItem(ermKey(x));else localStorage.setItem(ermKey(x),d.rem)}catch(e){}
+  try{if(d.rem===d.auto)localStorage.removeItem(ermKey(x));else localStorage.setItem(ermKey(x),d.rem)}catch(e){}
   box.hidden=true;draw()};
 }
 function showStamp(){
